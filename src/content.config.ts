@@ -5,7 +5,7 @@ import { parse } from "yaml";
 
 import { fetchQiitaArticles } from "./loaders/qiita";
 import { remoteLoader } from "./loaders/remote";
-import { fetchZennArticles } from "./loaders/zenn";
+import { fetchRssEntries } from "./loaders/rss";
 
 const parseWithUrlId =
   (getUrl: (entry: Record<string, unknown>) => unknown) =>
@@ -71,13 +71,18 @@ const outputs = defineCollection({
   }),
 });
 
+const articleSchema = z.object({
+  title: z.string(),
+  url: z.url(),
+  date: z.date(),
+});
+
 const zenn = defineCollection({
-  loader: remoteLoader("zenn", async () => await fetchZennArticles("bicstone")),
-  schema: z.object({
-    title: z.string(),
-    url: z.url(),
-    date: z.date(),
-  }),
+  loader: remoteLoader(
+    "zenn",
+    async () => await fetchRssEntries("https://zenn.dev/bicstone/feed?all=1"),
+  ),
+  schema: articleSchema,
 });
 
 const qiita = defineCollection({
@@ -85,11 +90,20 @@ const qiita = defineCollection({
     "qiita",
     async () => await fetchQiitaArticles("bicstone"),
   ),
-  schema: z.object({
-    title: z.string(),
-    url: z.url(),
-    date: z.date(),
-  }),
+  schema: articleSchema,
 });
 
-export const collections = { talks, outputs, zenn, qiita };
+const note = defineCollection({
+  loader: remoteLoader(
+    "note",
+    // サムネイルのない投稿はつぶやきなので除外する
+    async () =>
+      await fetchRssEntries(
+        "https://note.com/bicstone/rss",
+        (item) => item["media:thumbnail"] !== undefined,
+      ),
+  ),
+  schema: articleSchema,
+});
+
+export const collections = { talks, outputs, zenn, qiita, note };
