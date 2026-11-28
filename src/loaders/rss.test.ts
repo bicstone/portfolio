@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
-import { parseRss } from "./rss";
+import { fetchRssEntries, parseRss } from "./rss";
 
 const PUB_DATE = "Mon, 22 Dec 2025 03:00:00 GMT";
 
@@ -62,5 +62,64 @@ describe(parseRss, () => {
   it("returns an empty array when there are no items", () => {
     expect.hasAssertions();
     expect(parseRss(toRss(""))).toStrictEqual([]);
+  });
+});
+
+describe(fetchRssEntries, () => {
+  it("converts the items of the feed into entries", async () => {
+    expect.hasAssertions();
+
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(
+        new Response(toRss(toItem("Article", "https://example.com/1"))),
+      );
+
+    await expect(
+      fetchRssEntries("https://example.com/feed"),
+    ).resolves.toStrictEqual([
+      {
+        id: "https://example.com/1",
+        data: {
+          title: "Article",
+          url: "https://example.com/1",
+          date: new Date(PUB_DATE),
+        },
+      },
+    ]);
+    expect(fetchMock.mock.calls.map(([input]) => input)).toStrictEqual([
+      "https://example.com/feed",
+    ]);
+  });
+
+  it("returns only the items that are included", async () => {
+    expect.hasAssertions();
+
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(
+        toRss(
+          toItem("With thumbnail", "https://example.com/1").replace(
+            "</item>",
+            "<media:thumbnail>https://example.com/1.png</media:thumbnail></item>",
+          ) + toItem("Without thumbnail", "https://example.com/2"),
+        ),
+      ),
+    );
+
+    await expect(
+      fetchRssEntries(
+        "https://example.com/feed",
+        (item) => item["media:thumbnail"] !== undefined,
+      ),
+    ).resolves.toStrictEqual([
+      {
+        id: "https://example.com/1",
+        data: {
+          title: "With thumbnail",
+          url: "https://example.com/1",
+          date: new Date(PUB_DATE),
+        },
+      },
+    ]);
   });
 });
