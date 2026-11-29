@@ -54,7 +54,7 @@
   role: speaker
   event:
     name: "TSKaigi Mashup #4 CfP勉強会"
-    url: https://typescript-jpc.connpass.com/event/379927/
+    url: https://tskaigi.connpass.com/event/379927/
   slides: https://speakerdeck.com/bicstone/speaking-driven-development
   thumbnail: https://static.bicstone.me/talks/2026-02-09.png
 - title: AIが実現するプロダクトオーナーと開発者の架け橋
