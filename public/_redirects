@@ -9,7 +9,7 @@
 /favicon.ico https://static.bicstone.me/favicon.ico 301
 
 # --- プロフィール ---
-/privacy https://bicstone.notion.site/106009431fdc809c87c3f4fee24b7dfe 301
+/privacy /policy 301
 
 # --- サイト内の旧パス ---
 /blog https://bicstone.me/outputs 301

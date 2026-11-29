@@ -1,0 +1,30 @@
+---
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+  title: string;
+  description?: string | undefined;
+  showPolicyLink?: boolean;
+}
+
+const { props } = Astro;
+const { title, description, showPolicyLink = true } = props;
+---
+
+<BaseLayout description={description} title={title}>
+  <SiteHeader />
+  <main class="main">
+    <slot />
+  </main>
+  <SiteFooter showPolicyLink={showPolicyLink} />
+</BaseLayout>
+
+<style>
+  .main {
+    max-width: var(--content-max-width);
+    margin-inline: auto;
+    padding: var(--space-32) var(--space-16) 0;
+  }
+</style>

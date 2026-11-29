@@ -1,0 +1,46 @@
+---
+interface Props {
+  showPolicyLink?: boolean;
+}
+
+const { props } = Astro;
+const { showPolicyLink = true } = props;
+---
+
+<footer class="footer">
+  <div class="inner">
+    <small>© 2026 Oishi Takanori</small>
+    {showPolicyLink && (
+      <a class="policy" href="/policy">
+        サイトポリシー
+      </a>
+    )}
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: var(--space-48);
+    border-top: 2px solid var(--color-text);
+  }
+
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8) var(--space-16);
+    justify-content: space-between;
+    max-width: var(--content-max-width);
+    margin-inline: auto;
+    padding: var(--space-16);
+    color: var(--color-text-sub);
+    font-size: var(--font-size-14);
+  }
+
+  small {
+    font-size: inherit;
+  }
+
+  .policy {
+    color: inherit;
+  }
+</style>
