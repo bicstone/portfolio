@@ -1,0 +1,73 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+---
+
+<PageLayout
+  description="大石貴則 (@bicstone)のポートフォリオのサイトポリシーです。"
+  showPolicyLink={false}
+  title="サイトポリシー"
+>
+  <h1 class="title">サイトポリシー</h1>
+
+  <section>
+    <h2 class="heading">外部リンクについて</h2>
+    <p>
+      当サイトからリンクで他のサイトへ移動された場合、移動先で提供される情報やサービスについて、当サイトは一切の責任を負いません。
+    </p>
+  </section>
+
+  <section>
+    <h2 class="heading">免責事項</h2>
+    <p>
+      当サイトの内容は、正確性や安全性を保証するものではありません。当サイトの内容によって生じた損害について、一切の責任を負いかねます。
+    </p>
+  </section>
+
+  <section>
+    <h2 class="heading">著作権</h2>
+    <p>
+      当サイトに掲載しているサムネイル画像など、第三者の著作物の著作権は各権利者に帰属します。掲載に問題がある場合はお問い合わせください。速やかに対応します。
+    </p>
+  </section>
+
+  <section>
+    <h2 class="heading">お問い合わせで受け取る情報</h2>
+    <p>
+      お問い合わせフォーム（Googleフォーム）でお送りいただいた情報は、ご返信のためにのみ使用します。
+    </p>
+  </section>
+
+  <section>
+    <h2 class="heading">改定</h2>
+    <p>本ポリシーは、予告なく改定することがあります。</p>
+  </section>
+
+  <div class="dates">
+    <p>
+      制定日 <time datetime="2023-06-26">2023年6月26日</time>
+    </p>
+    <p>
+      最終更新日 <time datetime="2026-12-01">2026年12月1日</time>
+    </p>
+  </div>
+</PageLayout>
+
+<style>
+  .title {
+    font-size: var(--font-size-32);
+    line-height: var(--line-height-heading);
+  }
+
+  .heading {
+    margin: var(--space-32) 0 var(--space-8);
+    border-bottom: 2px solid var(--color-text);
+    font-size: var(--font-size-20);
+    line-height: var(--line-height-heading);
+  }
+
+  .dates {
+    margin-top: var(--space-32);
+    color: var(--color-text-sub);
+    font-size: var(--font-size-14);
+  }
+</style>
