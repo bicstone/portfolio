@@ -19,6 +19,7 @@
     "preinstall": "npx only-allow pnpm"
   },
   "dependencies": {
+    "@astrojs/sitemap": "3.7.6",
     "astro": "7.4.13",
     "fast-xml-parser": "5.12.1",
     "yaml": "2.9.1"
