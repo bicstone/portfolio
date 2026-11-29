@@ -1,0 +1,296 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import { formatMonthDay } from "../lib/date";
+
+interface Props {
+  talk: CollectionEntry<"talks">;
+  upcoming: boolean;
+}
+
+const { props } = Astro;
+const {
+  talk: { data },
+  upcoming,
+} = props;
+const { title, date, role, event, slides, video } = data;
+
+const heading = title ?? event.name;
+const monthDay = formatMonthDay(date);
+const meta = title === undefined ? monthDay : `${monthDay} ・ ${event.name}`;
+const roleLabel = role === "organizer" ? "運営" : undefined;
+const label = upcoming ? "次回" : roleLabel;
+---
+
+<div class="talk">
+  <details class="mobile">
+    <summary class="summary">
+      <span aria-hidden="true" class="thumb">
+        {event.name}
+      </span>
+      <span class="body">
+        {label !== undefined && <span class="label">{label}</span>}
+        <span class="title">{heading}</span>
+        <time class="meta" datetime={date.toISOString()}>
+          {meta}
+        </time>
+      </span>
+      <svg
+        aria-hidden="true"
+        class="toggle"
+        fill="none"
+        height="24"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="24"
+      >
+        <path class="vertical" d="M12 5v14"></path>
+        <path d="M5 12h14"></path>
+      </svg>
+    </summary>
+    <ul class="bands">
+      {slides !== undefined && (
+        <li>
+          <a class="band" href={slides}>
+            資料（Speaker Deck）
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="20"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="20"
+            >
+              <path d="M7 17 17 7M8 7h9v9" />
+            </svg>
+          </a>
+        </li>
+      )}
+      {video !== undefined && (
+        <li>
+          <a class="band" href={video}>
+            動画（YouTube）
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="20"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="20"
+            >
+              <path d="M7 17 17 7M8 7h9v9" />
+            </svg>
+          </a>
+        </li>
+      )}
+      <li>
+        <a class="band" href={event.url}>
+          イベントページ
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="20"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="20"
+          >
+            <path d="M7 17 17 7M8 7h9v9"></path>
+          </svg>
+        </a>
+      </li>
+    </ul>
+  </details>
+
+  <div class="desktop">
+    <span aria-hidden="true" class="thumb">
+      {event.name}
+    </span>
+    <div class="body">
+      {label !== undefined && <span class="label">{label}</span>}
+      <a class="title" href={event.url}>
+        {heading}
+      </a>
+      <time class="meta" datetime={date.toISOString()}>
+        {meta}
+      </time>
+      {(slides !== undefined || video !== undefined) && (
+        <div class="links">
+          {slides !== undefined && (
+            <a class="link" href={slides}>
+              <svg
+                aria-hidden="true"
+                fill="none"
+                height="18"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="18"
+              >
+                <rect height="13" rx="1" width="18" x="3" y="4" />
+                <path d="M12 17v4M8 21h8" />
+              </svg>
+              資料
+            </a>
+          )}
+          {video !== undefined && (
+            <a class="link" href={video}>
+              <svg
+                aria-hidden="true"
+                fill="none"
+                height="18"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="18"
+              >
+                <polygon points="6 4 20 12 6 20 6 4" />
+              </svg>
+              動画
+            </a>
+          )}
+        </div>
+      )}
+    </div>
+  </div>
+</div>
+
+<style>
+  .summary,
+  .desktop {
+    display: flex;
+    gap: var(--space-12);
+  }
+
+  .summary {
+    align-items: center;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .thumb {
+    display: -webkit-box;
+    flex: 0 0 7rem;
+    align-self: flex-start;
+    height: 3.9375rem;
+    padding: var(--space-8);
+    overflow: hidden;
+    background-color: var(--color-thumb);
+    color: var(--color-on-thumb);
+    font-size: var(--font-size-14);
+    font-weight: 700;
+    line-height: var(--line-height-dense);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .label {
+    color: var(--color-key);
+    font-size: var(--font-size-14);
+    font-weight: 700;
+    line-height: var(--line-height-heading);
+  }
+
+  .title {
+    font-weight: 700;
+    line-height: var(--line-height-heading);
+  }
+
+  a.title {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  a.title:hover {
+    text-decoration: underline;
+  }
+
+  .meta {
+    color: var(--color-text-sub);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-heading);
+  }
+
+  .toggle {
+    flex: 0 0 1.5rem;
+    color: var(--color-text-sub);
+  }
+
+  :global(details[open]) .vertical {
+    display: none;
+  }
+
+  .bands {
+    margin-top: var(--space-12);
+    padding: 0;
+    list-style: none;
+  }
+
+  .band {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.75rem;
+    border-top: 1px solid var(--color-border);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .bands li:last-child .band {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-24);
+    margin-top: var(--space-4);
+  }
+
+  .link {
+    display: inline-flex;
+    gap: var(--space-4);
+    align-items: center;
+    padding-block: var(--space-4);
+    color: var(--color-text-sub);
+  }
+
+  .desktop {
+    display: none;
+  }
+
+  @media (width >= 48rem) {
+    .mobile {
+      display: none;
+    }
+
+    .desktop {
+      display: flex;
+    }
+  }
+</style>
