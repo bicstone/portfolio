@@ -1,0 +1,55 @@
+---
+import { getCollection } from "astro:content";
+
+import TalkRow from "../components/TalkRow.astro";
+import PageLayout from "../layouts/PageLayout.astro";
+import { groupByYear } from "../lib/date";
+
+const talks = (await getCollection("talks")).toSorted(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+const years = groupByYear(talks, (talk) => talk.data.date);
+const now = new Date();
+---
+
+<PageLayout description="大石貴則 (@bicstone)の登壇の一覧です。" title="登壇">
+  <h1 class="title">登壇</h1>
+  {years.map(({ year, items }) => (
+    <section class="year">
+      <h2 class="heading">{year}</h2>
+      <ul class="list">
+        {items.map((talk) => (
+          <li>
+            <TalkRow talk={talk} upcoming={talk.data.date > now} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</PageLayout>
+
+<style>
+  .title {
+    font-size: var(--font-size-32);
+    line-height: var(--line-height-heading);
+  }
+
+  .year {
+    margin-top: var(--space-32);
+  }
+
+  .heading {
+    margin-bottom: var(--space-16);
+    border-bottom: 2px solid var(--color-text);
+    font-size: var(--font-size-24);
+    line-height: var(--line-height-heading);
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    padding: 0;
+    list-style: none;
+  }
+</style>
