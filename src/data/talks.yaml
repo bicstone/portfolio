@@ -3,6 +3,7 @@
   event:
     name: AIで速く作るより先に、何を作るか——顧客の「なぜ」を取りにいくエンジニアの実践
     url: https://jp.findy-team.io/events/before-building-faster-with-ai/
+  thumbnail: https://static.bicstone.me/talks/2026-12-01.jpg
 - title: Stage 3でも仕様は変わる。アプリケーション開発者のためのTC39プロセスの読み方
   date: 2026-11-22T10:00:00+09:00
   role: speaker
@@ -10,6 +11,7 @@
     name: JSConf JP 2026
     url: https://jsconf.jp/2026/ja/talks/bicstone
   slides: https://speakerdeck.com/bicstone/tc39-stage3-spec-changes
+  thumbnail: https://static.bicstone.me/talks/2026-11-22.png
 - title: TS 7.0 で baseUrl が使えなくなった今、パスエイリアスをどうするか
   date: 2026-11-01T10:00:00+09:00
   role: speaker
@@ -17,11 +19,13 @@
     name: TSKaigi Sendai 2026
     url: https://sendai.tskaigi.org/talks/8
   slides: https://speakerdeck.com/bicstone/ts7-baseurl-path-alias
+  thumbnail: https://static.bicstone.me/talks/2026-11-01.png
 - date: 2026-09-26T11:00:00+09:00
   role: organizer
   event:
     name: テック文化祭 2026 by Findy Student
     url: https://student.findy-code.io/events/b0u9w8WfRTmI4OFWEm188Q
+  thumbnail: https://static.bicstone.me/talks/2026-09-26.jpg
 - title: '"分からないまま走る"をやめたら不確実性に向き合えるチームになっていった話 ～開発指標で語るプロセス改善～'
   date: 2026-05-28T18:45:00+09:00
   role: speaker
@@ -29,6 +33,7 @@
     name: Qiita Conference 2026
     url: https://qiita.com/official-campaigns/conference/2026
   slides: https://speakerdeck.com/bicstone/team-embracing-uncertainty
+  thumbnail: https://static.bicstone.me/talks/2026-05-28.jpg
 - title: プロパティの順序で型推論が壊れる!? TypeScript6.0の修正からContext-Sensitivityの仕組みを追う
   date: 2026-05-23T10:00:00+09:00
   role: speaker
@@ -36,6 +41,7 @@
     name: TSKaigi 2026
     url: https://2026.tskaigi.org/talks/73
   slides: https://speakerdeck.com/bicstone/ts6-context-sensitivity
+  thumbnail: https://static.bicstone.me/talks/2026-05-23.png
 - title: Import assertionsが消えた日～ECMAScriptの仕様はどう決まり、なぜ覆るのか～
   date: 2026-05-09T17:55:00+09:00
   role: speaker
@@ -43,6 +49,7 @@
     name: フロントエンドカンファレンス名古屋 2026
     url: https://fortee.jp/fec-nagoya-2026/proposal/8ef4a039-8e43-4fdb-bc7f-fa4daad0c742
   slides: https://speakerdeck.com/bicstone/tc39-open-process
+  thumbnail: https://static.bicstone.me/talks/2026-05-09.png
 - date: 2026-02-28T10:00:00+09:00
   role: speaker
   event:
@@ -70,6 +77,7 @@
   event:
     name: 30代になる前に、悩んだこと。20代エンジニアのためのキャリアのぶっちゃけトーク
     url: https://findy-code.io/events/MQS6co13v5e2V
+  thumbnail: https://static.bicstone.me/talks/2025-12-18.png
 - title: TypeScript 5.9で使えるようになった import defer でパフォーマンス最適化を実現する
   date: 2025-11-23T10:00:00+09:00
   role: speaker
@@ -77,6 +85,7 @@
     name: TSKaigi Hokuriku 2025
     url: https://hokuriku.tskaigi.org/
   slides: https://speakerdeck.com/bicstone/typescript-import-defer
+  thumbnail: https://static.bicstone.me/talks/2025-11-23.png
 - title: Promise.tryで実現する新しいエラーハンドリング New error handling with Promise try
   date: 2025-11-15T18:00:00+09:00
   role: speaker
@@ -98,6 +107,7 @@
   event:
     name: ファインディ寿司パ for エンジニア
     url: https://x.com/findy_recruit/status/1958467350656917547
+  thumbnail: https://static.bicstone.me/talks/2025-09-11.webp
 - title: AIエージェントにも人間にも優しく。Findy Team+におけるコードベースの改善
   date: 2025-08-27T19:00:00+09:00
   role: speaker
@@ -113,11 +123,13 @@
     name: "生成AI導入のその先へ ─成果につながる“開発生産性”を上げる現場のつくりかた "
     url: https://techplay.jp/event/980606
   slides: https://speakerdeck.com/bicstone/ai-friendly-dev-ops
+  thumbnail: https://static.bicstone.me/talks/2025-06-05.jpg
 - date: 2025-06-02T09:00:00+09:00
   role: organizer
   event:
     name: ファインディ寿司パ for エンジニア
     url: https://x.com/bicstone_me/status/1924254172729483628
+  thumbnail: https://static.bicstone.me/talks/2025-06-02.webp
 - title: TypeScriptのmoduleオプションを改めて整理する
   date: 2025-05-29T09:00:00+09:00
   role: speaker
@@ -133,6 +145,7 @@
     name: TSKaigi 2025 Day 2
     url: https://2025.tskaigi.org/talks/bicstone_me
   slides: https://speakerdeck.com/bicstone/typescript-module-option
+  thumbnail: https://static.bicstone.me/talks/2025-05-24.png
 - title: "AIと開発者の共創: エージェント時代におけるAIフレンドリーなDevOpsの実践"
   date: 2025-04-16T09:00:00+09:00
   role: speaker
@@ -232,6 +245,7 @@
     name: アジャパー2024
     url: https://abi-agile.com/activity/agile-party2024report/
   slides: https://speakerdeck.com/bicstone/consensus-building
+  thumbnail: https://static.bicstone.me/talks/2024-03-06.png
 - title: アジャイル組織でプロダクト価値を高める！ 「合意形成」のポイント
   date: 2024-02-27T19:00:00+09:00
   role: speaker
