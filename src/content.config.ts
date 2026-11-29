@@ -3,7 +3,6 @@ import { file } from "astro/loaders";
 import { z } from "astro/zod";
 import { parse } from "yaml";
 
-import { fetchQiitaArticles } from "./loaders/qiita";
 import { remoteLoader } from "./loaders/remote";
 import { fetchRssEntries } from "./loaders/rss";
 
@@ -86,10 +85,9 @@ const zenn = defineCollection({
 });
 
 const qiita = defineCollection({
-  loader: remoteLoader(
-    "qiita",
-    async () => await fetchQiitaArticles("bicstone"),
-  ),
+  loader: file("src/data/qiita.yaml", {
+    parser: parseWithUrlId((entry) => entry["url"]),
+  }),
   schema: articleSchema,
 });
 
