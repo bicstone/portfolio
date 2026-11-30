@@ -12,6 +12,7 @@
     name: JSConf JP 2026
     url: https://jsconf.jp/2026/ja/talks/bicstone
   slides: https://speakerdeck.com/bicstone/tc39-stage3-spec-changes
+  video: https://www.youtube.com/live/8uKpd9EHFeg?t=719
   featured: true
   thumbnail: https://static.bicstone.me/talks/2026-11-22.png
 - title: TS 7.0 で baseUrl が使えなくなった今、パスエイリアスをどうするか
@@ -21,6 +22,7 @@
     name: TSKaigi Sendai 2026
     url: https://sendai.tskaigi.org/talks/8
   slides: https://speakerdeck.com/bicstone/ts7-baseurl-path-alias
+  video: https://www.youtube.com/live/KKxfYscd-GU?t=17278
   thumbnail: https://static.bicstone.me/talks/2026-11-01.png
 - date: 2026-09-26T11:00:00+09:00
   role: organizer
@@ -35,6 +37,7 @@
     name: Qiita Conference 2026
     url: https://qiita.com/conference/2026
   slides: https://speakerdeck.com/bicstone/team-embracing-uncertainty
+  video: https://youtu.be/ZMvkW4WnBBA?t=5172
   featured: true
   thumbnail: https://static.bicstone.me/talks/2026-05-28.jpg
 - title: プロパティの順序で型推論が壊れる!? TypeScript6.0の修正からContext-Sensitivityの仕組みを追う
@@ -52,6 +55,7 @@
     name: フロントエンドカンファレンス名古屋 2026
     url: https://fortee.jp/fec-nagoya-2026/proposal/8ef4a039-8e43-4fdb-bc7f-fa4daad0c742
   slides: https://speakerdeck.com/bicstone/tc39-open-process
+  video: https://www.youtube.com/live/aZa-S9k_HIs?t=19878
   thumbnail: https://static.bicstone.me/talks/2026-05-09.png
 - date: 2026-02-28T10:00:00+09:00
   role: speaker
@@ -66,6 +70,7 @@
     name: "TSKaigi Mashup #4 CfP勉強会"
     url: https://tskaigi.connpass.com/event/379927/
   slides: https://speakerdeck.com/bicstone/speaking-driven-development
+  video: https://www.youtube.com/live/Ztdg3PK_PVI?t=2233
   thumbnail: https://static.bicstone.me/talks/2026-02-09.png
 - title: AIが実現するプロダクトオーナーと開発者の架け橋
   date: 2026-01-15T19:30:00+09:00
@@ -80,6 +85,7 @@
   event:
     name: 30代になる前に、悩んだこと。20代エンジニアのためのキャリアのぶっちゃけトーク
     url: https://findy-code.io/events/MQS6co13v5e2V
+  video: https://findy-code.io/events/MQS6co13v5e2V
   thumbnail: https://static.bicstone.me/talks/2025-12-18.png
 - title: TypeScript 5.9で使えるようになった import defer でパフォーマンス最適化を実現する
   date: 2025-11-23T10:00:00+09:00
@@ -104,6 +110,7 @@
     name: 『TypeScriptのスキーマ駆動開発』実践事例 LT
     url: https://findy.connpass.com/event/368365/
   slides: https://speakerdeck.com/bicstone/typescript-schema-for-agent-ai
+  video: https://findy-code.io/events/a2JMl3JD9tkgI
   thumbnail: https://static.bicstone.me/talks/2025-09-22.png
 - date: 2025-09-11T19:30:00+09:00
   role: organizer
@@ -140,6 +147,7 @@
     name: TSKaigi 2025 本編で話せなかったこと、話し足りなかったこと
     url: https://freee.connpass.com/event/351699/
   slides: https://speakerdeck.com/bicstone/typescript-module-option
+  video: https://www.youtube.com/live/yx5kUww0fpg?t=606
   thumbnail: https://static.bicstone.me/talks/2025-05-29.png
 - title: TypeScriptのmoduleオプションを改めて整理する
   date: 2025-05-24T09:00:00+09:00
@@ -148,6 +156,7 @@
     name: TSKaigi 2025 Day 2
     url: https://2025.tskaigi.org/talks/bicstone_me
   slides: https://speakerdeck.com/bicstone/typescript-module-option
+  video: https://www.youtube.com/watch?v=XXVYP4gqOvw
   thumbnail: https://static.bicstone.me/talks/2025-05-24.png
 - title: "AIと開発者の共創: エージェント時代におけるAIフレンドリーなDevOpsの実践"
   date: 2025-04-16T09:00:00+09:00
@@ -156,6 +165,7 @@
     name: DevOpsDays Tokyo 2025 Day 2
     url: https://confengine.com/conferences/devopsdays-tokyo-2025/proposal/22594/ai-aidevops
   slides: https://speakerdeck.com/bicstone/ai-friendly-dev-ops
+  video: https://youtu.be/_MeMBMZ9q8U
   thumbnail: https://static.bicstone.me/talks/2025-04-16.png
 - title: ランチの間にGitHub Copilotエージェントが仕事を終わらせてくれた話
   date: 2025-03-18T18:30:00+09:00
@@ -202,6 +212,7 @@
     name: 2024年、GraphQLにどう向き合う？導入と活用の実際
     url: https://findy.connpass.com/event/328076/
   slides: https://speakerdeck.com/bicstone/graphql-2024-approach
+  video: https://findy-code.io/events/1awzvE0V2wBXz
   thumbnail: https://static.bicstone.me/talks/2024-09-10.png
 - title: エラーレスポンス設計から考える、0→1開発におけるGraphQLへの向き合い方
   date: 2024-09-06T11:30:00+09:00
@@ -232,6 +243,7 @@
     name: アウトプットとインプットを継続する秘訣LT会
     url: https://yumemi.connpass.com/event/317149/
   slides: https://speakerdeck.com/bicstone/you-cant-stop-output
+  video: https://www.youtube.com/live/hdpbp9jax4k?t=324
   thumbnail: https://static.bicstone.me/talks/2024-05-21.png
 - title: 0→1開発における技術選定において一番大切なこと
   date: 2024-04-12T19:00:00+09:00
@@ -248,6 +260,7 @@
     name: アジャパー2024
     url: https://abi-agile.com/activity/agile-party2024report/
   slides: https://speakerdeck.com/bicstone/consensus-building
+  video: https://www.youtube.com/watch?v=qp90JSpUq3o
   thumbnail: https://static.bicstone.me/talks/2024-03-06.png
 - title: アジャイル組織でプロダクト価値を高める！ 「合意形成」のポイント
   date: 2024-02-27T19:00:00+09:00
