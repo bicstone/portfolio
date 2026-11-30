@@ -106,4 +106,20 @@ const note = defineCollection({
   schema: articleSchema,
 });
 
-export const collections = { talks, outputs, zenn, qiita, note };
+const featuredArticles = defineCollection({
+  loader: file("src/data/featured-articles.yaml", {
+    parser: parseWithUrlId((entry) => entry["url"]),
+  }),
+  schema: z.object({
+    url: z.url(),
+  }),
+});
+
+export const collections = {
+  talks,
+  outputs,
+  zenn,
+  qiita,
+  note,
+  featuredArticles,
+};

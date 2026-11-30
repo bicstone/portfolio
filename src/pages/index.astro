@@ -1,23 +1,30 @@
 ---
 import { getCollection } from "astro:content";
 
+import FeaturedTalk from "../components/FeaturedTalk.astro";
 import Hero, { type Metric } from "../components/Hero.astro";
+import ListItem from "../components/ListItem.astro";
+import Section from "../components/Section.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import TalkCard from "../components/TalkCard.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { pickByUrls } from "../lib/articles";
 import { countFullYears } from "../lib/date";
 import { pickNextAndLatest } from "../lib/talks";
 
 const CAREER_START = new Date("2019-02-01T00:00:00+09:00");
 
 const now = new Date();
-const [talks, outputs, zenn, qiita, note] = await Promise.all([
-  getCollection("talks"),
-  getCollection("outputs"),
-  getCollection("zenn"),
-  getCollection("qiita"),
-  getCollection("note"),
-]);
+const [talks, outputs, zenn, qiita, note, featuredArticles] = await Promise.all(
+  [
+    getCollection("talks"),
+    getCollection("outputs"),
+    getCollection("zenn"),
+    getCollection("qiita"),
+    getCollection("note"),
+    getCollection("featuredArticles"),
+  ],
+);
 
 const { length: talkCount } = talks.filter(
   ({ data }) => data.role === "speaker" && data.date <= now,
@@ -42,6 +49,27 @@ const metrics: Metric[] = [
 ];
 
 const { next, latest } = pickNextAndLatest(talks, now);
+
+const byDateDesc = (a: { date: Date }, b: { date: Date }): number =>
+  b.date.getTime() - a.date.getTime();
+
+const featuredTalks = talks
+  .filter(({ data }) => data.featured)
+  .toSorted((a, b) => byDateDesc(a.data, b.data));
+
+const media = outputs
+  .filter(({ data }) => data.kind === "media")
+  .map(({ data }) => data)
+  .toSorted(byDateDesc);
+
+const articles = pickByUrls(
+  featuredArticles.map(({ data }) => data.url),
+  [
+    ...zenn.map(({ data }) => ({ ...data, site: "Zenn" })),
+    ...qiita.map(({ data }) => ({ ...data, site: "Qiita" })),
+    ...note.map(({ data }) => ({ ...data, site: "note" })),
+  ],
+).toSorted(byDateDesc);
 ---
 
 <BaseLayout>
@@ -53,6 +81,47 @@ const { next, latest } = pickNextAndLatest(talks, now);
         {latest !== undefined && <TalkCard label="最新" talk={latest} />}
       </section>
     </div>
+    <Section more={{ href: "/talks", label: "登壇をすべて見る" }} title="登壇">
+      <ul class="featured-list">
+        {featuredTalks.map((talk) => (
+          <li>
+            <FeaturedTalk talk={talk} />
+          </li>
+        ))}
+      </ul>
+    </Section>
+    <Section id="media" title="メディア掲載">
+      <ul class="list">
+        {media.map(({ title, url, site, thumbnail }) => (
+          <li>
+            <ListItem
+              meta={site}
+              thumbnail={thumbnail}
+              title={title}
+              url={url}
+            />
+          </li>
+        ))}
+      </ul>
+    </Section>
+    <Section
+      id="writing"
+      more={{ href: "/outputs", label: "アウトプットをすべて見る" }}
+      title="記事"
+    >
+      <ul class="list">
+        {articles.map(({ title, url, site, thumbnail }) => (
+          <li>
+            <ListItem
+              meta={site}
+              thumbnail={thumbnail}
+              title={title}
+              url={url}
+            />
+          </li>
+        ))}
+      </ul>
+    </Section>
   </main>
   <SiteFooter />
 </BaseLayout>
@@ -75,7 +144,25 @@ const { next, latest } = pickNextAndLatest(talks, now);
     gap: var(--space-12);
   }
 
+  .featured-list,
+  .list {
+    display: grid;
+    gap: var(--space-16);
+    padding: 0;
+    list-style: none;
+  }
+
   @media (width >= 64rem) {
+    .featured-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-32) var(--space-24);
+    }
+
+    .list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-24) var(--space-32);
+    }
+
     .main {
       padding-top: var(--space-48);
     }
