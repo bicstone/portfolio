@@ -7,7 +7,7 @@ export default defineConfig({
   trailingSlash: "never",
   integrations: [sitemap()],
   image: {
-    domains: ["static.bicstone.me"],
+    remotePatterns: [{ protocol: "https" }],
   },
   build: {
     format: "file",

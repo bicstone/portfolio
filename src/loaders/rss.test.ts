@@ -118,6 +118,49 @@ describe(fetchRssEntries, () => {
           title: "With thumbnail",
           url: "https://example.com/1",
           date: new Date(PUB_DATE),
+          thumbnail: "https://example.com/1.png",
+        },
+      },
+    ]);
+  });
+
+  it("uses an enclosure or a media thumbnail as the thumbnail", async () => {
+    expect.hasAssertions();
+
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(
+        toRss(
+          toItem("Enclosure", "https://example.com/1").replace(
+            "</item>",
+            '<enclosure url="https://example.com/1.png" length="0" type="false" /></item>',
+          ) +
+            toItem("Media thumbnail", "https://example.com/2").replace(
+              "</item>",
+              "<media:thumbnail>https://example.com/2.png</media:thumbnail></item>",
+            ),
+        ),
+      ),
+    );
+
+    await expect(
+      fetchRssEntries("https://example.com/feed"),
+    ).resolves.toStrictEqual([
+      {
+        id: "https://example.com/1",
+        data: {
+          title: "Enclosure",
+          url: "https://example.com/1",
+          date: new Date(PUB_DATE),
+          thumbnail: "https://example.com/1.png",
+        },
+      },
+      {
+        id: "https://example.com/2",
+        data: {
+          title: "Media thumbnail",
+          url: "https://example.com/2",
+          date: new Date(PUB_DATE),
+          thumbnail: "https://example.com/2.png",
         },
       },
     ]);
