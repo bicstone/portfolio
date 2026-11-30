@@ -2,6 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 
 import { formatMonthDay } from "../lib/date";
+import TalkThumbnail from "./TalkThumbnail.astro";
 
 interface Props {
   talk: CollectionEntry<"talks">;
@@ -13,7 +14,7 @@ const {
   talk: { data },
   upcoming,
 } = props;
-const { title, date, role, event, slides, video } = data;
+const { title, date, role, event, slides, video, thumbnail } = data;
 
 const heading = title ?? event.name;
 const monthDay = formatMonthDay(date);
@@ -25,9 +26,7 @@ const label = upcoming ? "次回" : roleLabel;
 <div class="talk">
   <details class="mobile">
     <summary class="summary">
-      <span aria-hidden="true" class="thumb">
-        {event.name}
-      </span>
+      <TalkThumbnail name={event.name} thumbnail={thumbnail} />
       <span class="body">
         {label !== undefined && <span class="label">{label}</span>}
         <span class="title">{heading}</span>
@@ -113,9 +112,7 @@ const label = upcoming ? "次回" : roleLabel;
   </details>
 
   <div class="desktop">
-    <span aria-hidden="true" class="thumb">
-      {event.name}
-    </span>
+    <TalkThumbnail name={event.name} thumbnail={thumbnail} />
     <div class="body">
       {label !== undefined && <span class="label">{label}</span>}
       <a class="title" href={event.url}>
@@ -184,22 +181,6 @@ const label = upcoming ? "次回" : roleLabel;
 
   .summary::-webkit-details-marker {
     display: none;
-  }
-
-  .thumb {
-    display: -webkit-box;
-    flex: 0 0 7rem;
-    align-self: flex-start;
-    height: 3.9375rem;
-    padding: var(--space-8);
-    overflow: hidden;
-    background-color: var(--color-thumb);
-    color: var(--color-on-thumb);
-    font-size: var(--font-size-14);
-    font-weight: 700;
-    line-height: var(--line-height-dense);
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
   }
 
   .body {

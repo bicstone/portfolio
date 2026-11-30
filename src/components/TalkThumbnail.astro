@@ -1,0 +1,49 @@
+---
+import { Image } from "astro:assets";
+
+interface Props {
+  name: string;
+  thumbnail: string | undefined;
+}
+
+const { props } = Astro;
+const { name, thumbnail } = props;
+---
+
+{thumbnail === undefined ? (
+  <span aria-hidden="true" class="thumb text">
+    {name}
+  </span>
+) : (
+  <Image
+    alt=""
+    class="thumb"
+    densities={["1x", "2x"]}
+    height={63}
+    src={thumbnail}
+    width={112}
+  />
+)}
+
+<style>
+  .thumb {
+    flex: 0 0 7rem;
+    align-self: flex-start;
+    width: 7rem;
+    height: 3.9375rem;
+    object-fit: cover;
+  }
+
+  .text {
+    display: -webkit-box;
+    padding: var(--space-8);
+    overflow: hidden;
+    background-color: var(--color-thumb);
+    color: var(--color-on-thumb);
+    font-size: var(--font-size-14);
+    font-weight: 700;
+    line-height: var(--line-height-dense);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+</style>
