@@ -1,0 +1,156 @@
+---
+import Section from "./Section.astro";
+
+const VISION =
+  "テクノロジーの力で、世の中の摩擦を解決したい。ものづくりの現場を知るWebエンジニアとして、技術だけにこだわらず経験を掛け合わせ、現場の仕組みをもっと良くしていきます。";
+
+const HISTORY = [
+  {
+    year: "2025",
+    title: "開発チームのマネジメント",
+    detail: "HRテック企業で、自らも開発しながらプロセス改善とAI活用を推進",
+  },
+  {
+    year: "2021",
+    title: "物流SaaSのWebエンジニア",
+    detail: "産業DXの企業で、物流SaaSを開発",
+  },
+  {
+    year: "2019",
+    title: "Webエンジニアに転向",
+    detail: "受託開発会社で、求人サイトやMaaSを開発",
+  },
+  {
+    year: "2017",
+    title: "機械設計エンジニア",
+    detail: "機械メーカーで、建築業界向けの機械を設計",
+  },
+  {
+    year: "2007",
+    title: "初めてのホームページ",
+    detail: "誰でも発信でき、人やビジネスを動かせるWebの力に惹かれる",
+  },
+];
+
+const LICENSES: Array<{ name: string; url?: string }> = [
+  {
+    name: "Certified ScrumMaster",
+    url: "https://certification.scrumalliance.org/accounts/1448098-takanori-oishi/certifications/1691057-csm",
+  },
+  { name: "情報処理安全確保支援士試験 合格" },
+  { name: "応用情報技術者" },
+  { name: "第二種電気工事士" },
+];
+---
+
+<Section id="career" title="経歴">
+  <div class="vision">
+    <p class="vision-label">これから</p>
+    <p class="vision-text">{VISION}</p>
+  </div>
+  <ol class="history">
+    {HISTORY.map(({ year, title, detail }) => (
+      <li class="entry">
+        <p class="year">{year}</p>
+        <div>
+          <p class="title">{title}</p>
+          <p class="detail">{detail}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <div class="licenses">
+    <p class="licenses-label">資格</p>
+    <ul class="licenses-list">
+      {LICENSES.map(({ name, url }) => (
+        <li class="license">
+          {url === undefined ? name : <a href={url}>{name}</a>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .vision {
+    margin-bottom: var(--space-24);
+    padding: var(--space-12) var(--space-16);
+    border: 2px solid var(--color-key);
+  }
+
+  .vision-label {
+    color: var(--color-key);
+    font-size: var(--font-size-14);
+    font-weight: 700;
+    line-height: var(--line-height-heading);
+  }
+
+  .vision-text {
+    margin-top: var(--space-4);
+    font-weight: 700;
+    line-height: 1.6;
+  }
+
+  .history {
+    padding: 0;
+    border-bottom: 1px solid var(--color-divider);
+    list-style: none;
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    padding-block: var(--space-12);
+  }
+
+  .entry + .entry {
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .year {
+    color: var(--color-key);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.6;
+  }
+
+  .title {
+    font-weight: 700;
+    line-height: 1.6;
+  }
+
+  .detail {
+    color: var(--color-text-sub);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-heading);
+  }
+
+  .licenses {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    margin-top: var(--space-16);
+    line-height: 1.6;
+  }
+
+  .licenses-label {
+    color: var(--color-key);
+    font-weight: 700;
+  }
+
+  .licenses-list {
+    padding: 0;
+    list-style: none;
+  }
+
+  .license {
+    display: inline-block;
+  }
+
+  .license a {
+    color: inherit;
+  }
+
+  .license:not(:last-child)::after {
+    content: "・";
+  }
+</style>
