@@ -1,0 +1,228 @@
+---
+export interface Metric {
+  label: string;
+  value: string;
+  unit?: string;
+}
+
+interface Props {
+  metrics: Metric[];
+}
+
+const { props } = Astro;
+const { metrics } = props;
+---
+
+<header class="hero">
+  <div class="title-block">
+    <h1 class="name">大石貴則</h1>
+    <p class="handle">Oishi Takanori・@bicstone</p>
+    <p class="tagline">
+      <span class="phrase">現場の力をテクノロジーで</span>
+      <span class="phrase">引き出すWebエンジニア</span>
+    </p>
+  </div>
+  <dl class="metrics">
+    {metrics.map(({ label, value, unit }) => (
+      <div class="metric">
+        <dt class="metric-label">{label}</dt>
+        <dd class="metric-value">
+          {value}
+          {unit !== undefined && <span class="unit">{unit}</span>}
+        </dd>
+      </div>
+    ))}
+  </dl>
+  <div class="follow">
+    <a class="follow-button" href="https://x.com/bicstone_me">
+      <svg
+        aria-hidden="true"
+        fill="none"
+        height="20"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="20"
+      >
+        <circle cx="9" cy="8" r="4"></circle>
+        <path d="M2 21c0-4 3-7 7-7s7 3 7 7"></path>
+        <path d="M19 8v6M16 11h6"></path>
+      </svg>
+      Xでフォロー<span class="follow-handle">@bicstone_me</span>
+    </a>
+  </div>
+  <a class="band" href="#contact">
+    SNS・お問い合わせ
+    <svg
+      aria-hidden="true"
+      fill="none"
+      height="20"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="20"
+    >
+      <path d="M12 5v14M6 13l6 6 6-6"></path>
+    </svg>
+  </a>
+</header>
+
+<style>
+  .hero {
+    display: flex;
+    flex-direction: column;
+    border: 2px solid var(--color-text);
+  }
+
+  .title-block {
+    flex-grow: 1;
+    padding: var(--space-24) var(--space-16);
+    background-color: var(--color-bg);
+    background-image:
+      linear-gradient(var(--color-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+    background-size: 1rem 1rem;
+  }
+
+  .name {
+    font-size: var(--font-size-36);
+    line-height: var(--line-height-display);
+    letter-spacing: 0.01em;
+  }
+
+  .handle {
+    color: var(--color-text-sub);
+  }
+
+  .tagline {
+    margin-top: var(--space-12);
+    font-size: var(--font-size-18);
+    font-weight: 700;
+    line-height: 1.6;
+  }
+
+  .phrase {
+    display: block;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    border-top: 1px solid var(--color-text);
+    background-color: var(--color-text);
+    text-align: center;
+  }
+
+  .metric {
+    padding: var(--space-12) var(--space-8);
+    background-color: var(--color-bg);
+  }
+
+  .metric-label {
+    color: var(--color-text-sub);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-dense);
+  }
+
+  .metric-value {
+    margin: 0;
+    font-size: var(--font-size-28);
+    font-weight: 700;
+    line-height: var(--line-height-display);
+    letter-spacing: 0;
+  }
+
+  .unit {
+    font-size: var(--font-size-16);
+  }
+
+  .follow {
+    padding: var(--space-16);
+    border-top: 1px solid var(--color-text);
+  }
+
+  .follow-button {
+    display: flex;
+    gap: var(--space-8);
+    align-items: center;
+    justify-content: center;
+    min-height: 3.5rem;
+    padding-inline: var(--space-24);
+    background-color: var(--color-key);
+    color: var(--color-on-key);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .follow-handle {
+    margin-left: var(--space-8);
+  }
+
+  .band {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3rem;
+    padding-inline: var(--space-16);
+    border-top: 1px solid var(--color-text);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  @media (width >= 64rem) {
+    .title-block {
+      padding: var(--space-32) var(--space-24);
+    }
+
+    .name {
+      font-size: var(--font-size-57);
+    }
+
+    .tagline {
+      margin-top: var(--space-16);
+      font-size: var(--font-size-24);
+      line-height: var(--line-height-heading);
+    }
+
+    .phrase {
+      display: inline-block;
+    }
+
+    .metrics {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .metric {
+      padding: var(--space-16) var(--space-8);
+    }
+
+    .metric-label {
+      font-size: var(--font-size-16);
+    }
+
+    .metric-value {
+      font-size: var(--font-size-32);
+    }
+
+    .unit {
+      font-size: var(--font-size-18);
+    }
+
+    .follow {
+      padding-inline: var(--space-24);
+    }
+
+    .follow-button {
+      display: inline-flex;
+    }
+
+    .band {
+      padding-inline: var(--space-24);
+    }
+  }
+</style>
