@@ -1,0 +1,160 @@
+---
+import Section from "./Section.astro";
+
+const FORM_URL = "https://forms.gle/kudrxkGxTy51v1zs5";
+
+const ACCOUNTS = [
+  { service: "X", handle: "@bicstone_me", url: "https://x.com/bicstone_me" },
+  {
+    service: "LinkedIn",
+    handle: "@bicstone",
+    url: "https://www.linkedin.com/in/bicstone",
+  },
+  {
+    service: "Facebook",
+    handle: "@oishi.takanori",
+    url: "https://www.facebook.com/oishi.takanori",
+  },
+  {
+    service: "GitHub",
+    handle: "@bicstone",
+    url: "https://github.com/bicstone",
+  },
+  {
+    service: "Speaker Deck",
+    handle: "@bicstone",
+    url: "https://speakerdeck.com/bicstone",
+  },
+  { service: "Zenn", handle: "@bicstone", url: "https://zenn.dev/bicstone" },
+  { service: "note", handle: "@bicstone", url: "https://note.com/bicstone" },
+  { service: "Qiita", handle: "@bicstone", url: "https://qiita.com/bicstone" },
+  {
+    service: "npm",
+    handle: "@bicstone",
+    url: "https://www.npmjs.com/~bicstone",
+  },
+  {
+    service: "Bluesky",
+    handle: "@bicstone.me",
+    url: "https://bsky.app/profile/bicstone.me",
+  },
+  {
+    service: "Threads",
+    handle: "@bicstone_me",
+    url: "https://www.threads.net/@bicstone_me",
+  },
+  {
+    service: "Instagram",
+    handle: "@bicstone_me",
+    url: "https://www.instagram.com/bicstone_me",
+  },
+  {
+    service: "mixi2",
+    handle: "@bicstone",
+    url: "https://mixi.social/@bicstone",
+  },
+  {
+    service: "YOUTRUST",
+    handle: "@bicstone",
+    url: "https://youtrust.jp/users/bicstone",
+  },
+  {
+    service: "Wantedly",
+    handle: "@bicstone",
+    url: "https://www.wantedly.com/id/bicstone",
+  },
+];
+---
+
+<Section id="contact" title="SNS・お問い合わせ">
+  <div class="form">
+    <p class="form-label">お問い合わせ</p>
+    <p class="form-text">
+      登壇・取材・執筆・技術相談はフォームからお送りください。
+    </p>
+    <a class="form-button" href={FORM_URL}>
+      お問い合わせフォームを開く
+    </a>
+  </div>
+  <ul class="accounts">
+    {ACCOUNTS.map(({ service, handle, url }) => (
+      <li>
+        <a class="account" href={url} rel="me">
+          <span class="service">{service}</span>
+          <span class="handle">{handle}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  .form {
+    padding: var(--space-12) var(--space-16) var(--space-16);
+    border: 2px solid var(--color-key);
+  }
+
+  .form-label {
+    color: var(--color-key);
+    font-size: var(--font-size-14);
+    font-weight: 700;
+    line-height: var(--line-height-heading);
+  }
+
+  .form-text {
+    margin-block: var(--space-4) var(--space-12);
+  }
+
+  .form-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.5rem;
+    padding-inline: var(--space-16);
+    background-color: var(--color-key);
+    color: var(--color-on-key);
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .accounts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--space-16);
+    margin-top: var(--space-16);
+    padding: 0;
+    list-style: none;
+  }
+
+  .account {
+    display: block;
+    padding-block: var(--space-8);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .account:hover .service {
+    text-decoration: underline;
+  }
+
+  .service {
+    display: block;
+    font-weight: 700;
+    line-height: var(--line-height-heading);
+  }
+
+  .handle {
+    display: block;
+    overflow-wrap: anywhere;
+    color: var(--color-text-sub);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-heading);
+  }
+
+  @media (width >= 64rem) {
+    .accounts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

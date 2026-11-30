@@ -1,6 +1,8 @@
 ---
 import { getCollection } from "astro:content";
 
+import Career from "../components/Career.astro";
+import Contact from "../components/Contact.astro";
 import FeaturedTalk from "../components/FeaturedTalk.astro";
 import Hero, { type Metric } from "../components/Hero.astro";
 import ListItem from "../components/ListItem.astro";
@@ -122,6 +124,10 @@ const articles = pickByUrls(
         ))}
       </ul>
     </Section>
+    <div class="bottom">
+      <Career />
+      <Contact />
+    </div>
   </main>
   <SiteFooter />
 </BaseLayout>
@@ -156,6 +162,13 @@ const articles = pickByUrls(
     .featured-list {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: var(--space-32) var(--space-24);
+    }
+
+    .bottom {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-48);
+      align-items: start;
     }
 
     .list {
