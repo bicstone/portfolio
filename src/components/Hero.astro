@@ -1,4 +1,6 @@
 ---
+import Icon from "./Icon.astro";
+
 export interface Metric {
   label: string;
   value: string;
@@ -35,39 +37,13 @@ const { metrics } = props;
   </dl>
   <div class="follow">
     <a class="follow-button" href="https://x.com/bicstone_me">
-      <svg
-        aria-hidden="true"
-        fill="none"
-        height="20"
-        stroke="currentColor"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
-        viewBox="0 0 24 24"
-        width="20"
-      >
-        <circle cx="9" cy="8" r="4"></circle>
-        <path d="M2 21c0-4 3-7 7-7s7 3 7 7"></path>
-        <path d="M19 8v6M16 11h6"></path>
-      </svg>
+      <Icon name="person_add" size={20} />
       Xでフォロー<span class="follow-handle">@bicstone_me</span>
     </a>
   </div>
   <a class="band" href="#contact">
     SNS・お問い合わせ
-    <svg
-      aria-hidden="true"
-      fill="none"
-      height="20"
-      stroke="currentColor"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      stroke-width="2"
-      viewBox="0 0 24 24"
-      width="20"
-    >
-      <path d="M12 5v14M6 13l6 6 6-6"></path>
-    </svg>
+    <Icon name="arrow_downward" size={20} />
   </a>
 </header>
 

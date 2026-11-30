@@ -1,0 +1,21 @@
+---
+import { ICON_PATHS } from "../lib/icons";
+
+interface Props {
+  name: keyof typeof ICON_PATHS;
+  size: number;
+}
+
+const { props } = Astro;
+const { name, size } = props;
+---
+
+<svg
+  aria-hidden="true"
+  fill="currentcolor"
+  height={size}
+  viewBox="0 -960 960 960"
+  width={size}
+>
+  <path d={ICON_PATHS[name]}></path>
+</svg>
