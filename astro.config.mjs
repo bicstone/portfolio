@@ -6,6 +6,9 @@ export default defineConfig({
   site: "https://bicstone.me",
   trailingSlash: "never",
   integrations: [sitemap()],
+  image: {
+    domains: ["static.bicstone.me"],
+  },
   build: {
     format: "file",
     inlineStylesheets: "never",
