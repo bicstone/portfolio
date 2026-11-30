@@ -1,96 +1,15 @@
 ---
-import PageLayout from "../layouts/PageLayout.astro";
-import { formatMonthDay, groupByYear } from "../lib/date";
+import OutputList from "../components/OutputList.astro";
+import OutputsLayout from "../layouts/OutputsLayout.astro";
 import { getOutputs } from "../lib/outputs";
 
 const items = await getOutputs();
-
-const years = groupByYear(items, (item) => item.date);
 ---
 
-<PageLayout
+<OutputsLayout
+  current={undefined}
   description="大石貴則 (@bicstone)の登壇、記事、メディア掲載などのアウトプットの一覧です。"
   title="アウトプット"
 >
-  <h1 class="title">アウトプット</h1>
-  {years.map(({ year, items: grouped }) => (
-    <section class="group">
-      <h2 class="heading">{year}</h2>
-      <ul class="list">
-        {grouped.map(({ title, url, date, meta }) => (
-          <li>
-            <a class="item" href={url}>
-              <time class="date" datetime={date.toISOString()}>
-                {formatMonthDay(date)}
-              </time>
-              <span class="body">
-                <span class="name">{title}</span>
-                <span class="meta">{meta}</span>
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-  ))}
-</PageLayout>
-
-<style>
-  .title {
-    font-size: var(--font-size-32);
-    line-height: var(--line-height-heading);
-  }
-
-  .group {
-    margin-top: var(--space-32);
-  }
-
-  .heading {
-    margin-bottom: var(--space-8);
-    border-bottom: 2px solid var(--color-text);
-    font-size: var(--font-size-24);
-    line-height: var(--line-height-heading);
-  }
-
-  .list {
-    padding: 0;
-    list-style: none;
-  }
-
-  .item {
-    display: flex;
-    gap: var(--space-12);
-    padding-block: var(--space-8);
-    color: var(--color-text);
-    text-decoration: none;
-  }
-
-  .item:hover .name {
-    text-decoration: underline;
-  }
-
-  .date {
-    flex: 0 0 2.75rem;
-    color: var(--color-text-sub);
-    font-size: var(--font-size-14);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .body {
-    display: flex;
-    flex: 1 1 auto;
-    flex-direction: column;
-    min-width: 0;
-  }
-
-  .name {
-    font-weight: 700;
-    line-height: 1.6;
-  }
-
-  .meta {
-    color: var(--color-text-sub);
-    font-size: var(--font-size-14);
-    line-height: var(--line-height-heading);
-  }
-</style>
+  <OutputList items={items} withThumbnail={false} />
+</OutputsLayout>

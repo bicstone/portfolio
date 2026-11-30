@@ -1,4 +1,5 @@
 ---
+import { formatMonthDay } from "../lib/date";
 import { LIST_THUMBNAIL } from "../lib/thumbnail";
 import Thumbnail from "./Thumbnail.astro";
 
@@ -7,10 +8,11 @@ interface Props {
   url: string;
   meta: string;
   thumbnail: string | undefined;
+  date?: Date;
 }
 
 const { props } = Astro;
-const { title, url, meta, thumbnail } = props;
+const { title, url, meta, thumbnail, date } = props;
 ---
 
 <a class="item" href={url}>
@@ -19,7 +21,12 @@ const { title, url, meta, thumbnail } = props;
   </span>
   <span class="body">
     <span class="title">{title}</span>
-    <span class="meta">{meta}</span>
+    <span class="meta">
+      {date !== undefined && (
+        <time datetime={date.toISOString()}>{formatMonthDay(date)} ・ </time>
+      )}
+      {meta}
+    </span>
   </span>
 </a>
 

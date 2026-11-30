@@ -1,0 +1,115 @@
+---
+import { formatMonthDay, groupByYear } from "../lib/date";
+import type { Output } from "../lib/outputs";
+import ListItem from "./ListItem.astro";
+
+interface Props {
+  items: Output[];
+  withThumbnail: boolean;
+}
+
+const { props } = Astro;
+const { items, withThumbnail } = props;
+
+const years = groupByYear(items, (item) => item.date);
+---
+
+{years.map(({ year, items: grouped }) => (
+  <section class="group">
+    <h2 class="heading">{year}</h2>
+    {withThumbnail ? (
+      <ul class="cards">
+        {grouped.map(({ title, url, date, meta, thumbnail }) => (
+          <li>
+            <ListItem
+              date={date}
+              meta={meta}
+              thumbnail={thumbnail}
+              title={title}
+              url={url}
+            />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <ul class="list">
+        {grouped.map(({ title, url, date, meta }) => (
+          <li>
+            <a class="item" href={url}>
+              <time class="date" datetime={date.toISOString()}>
+                {formatMonthDay(date)}
+              </time>
+              <span class="body">
+                <span class="name">{title}</span>
+                <span class="meta">{meta}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+))}
+
+<style>
+  .group {
+    margin-top: var(--space-32);
+  }
+
+  .heading {
+    margin-bottom: var(--space-8);
+    border-bottom: 2px solid var(--color-text);
+    font-size: var(--font-size-24);
+    line-height: var(--line-height-heading);
+  }
+
+  .list,
+  .cards {
+    padding: 0;
+    list-style: none;
+  }
+
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    padding-top: var(--space-8);
+  }
+
+  .item {
+    display: flex;
+    gap: var(--space-12);
+    padding-block: var(--space-8);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .item:hover .name {
+    text-decoration: underline;
+  }
+
+  .date {
+    flex: 0 0 2.75rem;
+    color: var(--color-text-sub);
+    font-size: var(--font-size-14);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .name {
+    font-weight: 700;
+    line-height: 1.6;
+  }
+
+  .meta {
+    color: var(--color-text-sub);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-heading);
+  }
+</style>

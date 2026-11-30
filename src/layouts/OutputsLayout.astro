@@ -1,0 +1,108 @@
+---
+import {
+  getOutputs,
+  OUTPUT_CATEGORIES,
+  type OutputCategory,
+} from "../lib/outputs";
+import PageLayout from "./PageLayout.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  current: OutputCategory | undefined;
+}
+
+const { props } = Astro;
+const { title, description, current } = props;
+
+const outputs = await getOutputs();
+const tabs = [
+  { slug: undefined, label: "すべて", href: "/outputs" },
+  ...OUTPUT_CATEGORIES,
+].map((tab) => ({
+  ...tab,
+  count:
+    tab.slug === undefined
+      ? outputs.length
+      : outputs.filter(({ category }) => category === tab.slug).length,
+}));
+---
+
+<PageLayout description={description} title={title}>
+  <h1 class="title">アウトプット</h1>
+  <nav aria-label="アウトプットの種類" class="tabs">
+    <ul class="tab-list">
+      {tabs.map(({ slug, label, href, count }) => (
+        <li>
+          <a
+            aria-current={slug === current ? "page" : undefined}
+            class="tab"
+            href={href}
+          >
+            {label}
+            <span class="count">{count}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <slot />
+</PageLayout>
+
+<style>
+  .title {
+    font-size: var(--font-size-32);
+    line-height: var(--line-height-heading);
+  }
+
+  .tabs {
+    margin-top: var(--space-16);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .tab-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-12);
+    margin-bottom: -1px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tab {
+    display: inline-flex;
+    gap: var(--space-4);
+    align-items: baseline;
+    padding-block: var(--space-12);
+    border-bottom: 3px solid transparent;
+    color: var(--color-text-sub);
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .tab:hover {
+    color: var(--color-text);
+  }
+
+  .tab[aria-current="page"] {
+    border-bottom-color: var(--color-key);
+    color: var(--color-text);
+    font-weight: 700;
+  }
+
+  .count {
+    display: none;
+    font-size: var(--font-size-14);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (width >= 48rem) {
+    .tab-list {
+      gap: 0 var(--space-24);
+    }
+
+    .count {
+      display: inline;
+    }
+  }
+</style>
