@@ -3,6 +3,7 @@
   event:
     name: AIで速く作るより先に、何を作るか——顧客の「なぜ」を取りにいくエンジニアの実践
     url: https://jp.findy-team.io/events/before-building-faster-with-ai/
+  featured: true
   thumbnail: https://static.bicstone.me/talks/2026-12-01.jpg
 - title: Stage 3でも仕様は変わる。アプリケーション開発者のためのTC39プロセスの読み方
   date: 2026-11-22T10:00:00+09:00
@@ -11,6 +12,7 @@
     name: JSConf JP 2026
     url: https://jsconf.jp/2026/ja/talks/bicstone
   slides: https://speakerdeck.com/bicstone/tc39-stage3-spec-changes
+  featured: true
   thumbnail: https://static.bicstone.me/talks/2026-11-22.png
 - title: TS 7.0 で baseUrl が使えなくなった今、パスエイリアスをどうするか
   date: 2026-11-01T10:00:00+09:00
@@ -31,8 +33,9 @@
   role: speaker
   event:
     name: Qiita Conference 2026
-    url: https://qiita.com/official-campaigns/conference/2026
+    url: https://qiita.com/conference/2026
   slides: https://speakerdeck.com/bicstone/team-embracing-uncertainty
+  featured: true
   thumbnail: https://static.bicstone.me/talks/2026-05-28.jpg
 - title: プロパティの順序で型推論が壊れる!? TypeScript6.0の修正からContext-Sensitivityの仕組みを追う
   date: 2026-05-23T10:00:00+09:00
