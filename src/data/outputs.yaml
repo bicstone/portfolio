@@ -38,11 +38,13 @@
   kind: media
   site: Findy Engineer Lab
   url: https://findy-code.io/engineer-lab/techtensei-bicstone-me
+  thumbnail: https://static.bicstone.me/media/2025-02-27.jpg
 - title: モノづくりを愛する機械設計エンジニアが、趣味で始めたWebエンジニアに転身した理由
   date: 2025-02-12T08:30:00+09:00
   kind: media
   site: Findy Engineer Lab
   url: https://findy-code.io/engineer-lab/turningpoint-bicstone-me
+  thumbnail: https://static.bicstone.me/media/2025-02-12.png
 - title: Findy Tools 1st Anniversary Top Contributor Award
   date: 2025-01-23T00:00:00+09:00
   kind: award
@@ -73,11 +75,13 @@
   kind: media
   site: Findy Engineer Lab
   url: https://findy-code.io/engineer-lab/gatsby_bicstone_me
+  thumbnail: https://static.bicstone.me/media/2024-07-09.jpg
 - title: 「モノづくり」への憧れがアウトプットの原動力
   date: 2024-02-26T08:30:00+09:00
   kind: media
   site: Findy Engineer Lab
   url: https://findy-code.io/engineer-lab/bicstone_me
+  thumbnail: https://static.bicstone.me/media/2024-02-26.png
 - title: 全部俺 Webフロントエンドエンジニアのメモ Advent Calendar 2022
   date: 2022-12-01T00:00:00+09:00
   kind: advent-calendar
