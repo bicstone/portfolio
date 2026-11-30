@@ -1,0 +1,87 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import { FEATURED_THUMBNAIL } from "../lib/thumbnail";
+import TalkLinks from "./TalkLinks.astro";
+import Thumbnail from "./Thumbnail.astro";
+
+interface Props {
+  talk: CollectionEntry<"talks">;
+}
+
+const { props } = Astro;
+const {
+  talk: { data },
+} = props;
+const { title, event, slides, video, thumbnail } = data;
+---
+
+<article class="featured">
+  <div class="thumb">
+    <Thumbnail name={event.name} size={FEATURED_THUMBNAIL} src={thumbnail} />
+  </div>
+  <div class="body">
+    <h3 class="title">
+      <a href={event.url}>{title ?? event.name}</a>
+    </h3>
+    {title !== undefined && <p class="event">{event.name}</p>}
+    <TalkLinks slides={slides} video={video} />
+  </div>
+</article>
+
+<style>
+  .featured {
+    display: flex;
+    gap: var(--space-12);
+  }
+
+  .thumb {
+    flex: 0 0 7rem;
+    align-self: flex-start;
+  }
+
+  .body {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .title {
+    font-size: var(--font-size-16);
+    line-height: var(--line-height-heading);
+  }
+
+  .title a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .title a:hover {
+    text-decoration: underline;
+  }
+
+  .event {
+    color: var(--color-text-sub);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-heading);
+  }
+
+  @media (width >= 64rem) {
+    .featured {
+      flex-direction: column;
+    }
+
+    .thumb {
+      flex: none;
+      align-self: stretch;
+    }
+
+    .title {
+      font-size: var(--font-size-18);
+      line-height: 1.6;
+    }
+
+    .event {
+      font-size: var(--font-size-16);
+    }
+  }
+</style>

@@ -1,16 +1,27 @@
 ---
 import { Image } from "astro:assets";
 
+import type { ThumbnailSize } from "../lib/thumbnail";
+
 interface Props {
   name: string;
-  thumbnail: string | undefined;
+  src: string | undefined;
+  size: ThumbnailSize;
 }
 
 const { props } = Astro;
-const { name, thumbnail } = props;
+const {
+  name,
+  src,
+  size: { widths, sizes },
+} = props;
+const ASPECT_WIDTH = 16;
+const ASPECT_HEIGHT = 9;
+const width = Math.max(...widths);
+const height = Math.round((width * ASPECT_HEIGHT) / ASPECT_WIDTH);
 ---
 
-{thumbnail === undefined ? (
+{src === undefined ? (
   <span aria-hidden="true" class="thumb text">
     {name}
   </span>
@@ -18,19 +29,20 @@ const { name, thumbnail } = props;
   <Image
     alt=""
     class="thumb"
-    densities={["1x", "2x"]}
-    height={63}
-    src={thumbnail}
-    width={112}
+    height={height}
+    sizes={sizes}
+    src={src}
+    width={width}
+    widths={widths}
   />
 )}
 
 <style>
   .thumb {
-    flex: 0 0 7rem;
-    align-self: flex-start;
-    width: 7rem;
-    height: 3.9375rem;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
   }
 

@@ -1,0 +1,64 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  title: string;
+  id?: string;
+  more?: { href: string; label: string };
+}
+
+const { props } = Astro;
+const { title, id, more } = props;
+---
+
+<section class="section" id={id}>
+  <h2 class="heading">{title}</h2>
+  <slot />
+  {more !== undefined && (
+    <a class="more" href={more.href}>
+      {more.label}
+      <Icon name="arrow_forward" size={20} />
+    </a>
+  )}
+</section>
+
+<style>
+  .section {
+    margin-top: var(--space-48);
+  }
+
+  .heading {
+    margin-bottom: var(--space-16);
+    border-bottom: 2px solid var(--color-text);
+    font-size: var(--font-size-24);
+    line-height: var(--line-height-heading);
+  }
+
+  .more {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3rem;
+    margin-top: var(--space-24);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  @media (width >= 64rem) {
+    .section {
+      margin-top: var(--space-64);
+    }
+
+    .heading {
+      margin-bottom: var(--space-24);
+      font-size: var(--font-size-32);
+    }
+
+    .more {
+      min-height: 3.5rem;
+      margin-top: var(--space-32);
+    }
+  }
+</style>

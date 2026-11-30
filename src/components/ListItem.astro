@@ -1,0 +1,60 @@
+---
+import { LIST_THUMBNAIL } from "../lib/thumbnail";
+import Thumbnail from "./Thumbnail.astro";
+
+interface Props {
+  title: string;
+  url: string;
+  meta: string;
+  thumbnail: string | undefined;
+}
+
+const { props } = Astro;
+const { title, url, meta, thumbnail } = props;
+---
+
+<a class="item" href={url}>
+  <span class="thumb">
+    <Thumbnail name={meta} size={LIST_THUMBNAIL} src={thumbnail} />
+  </span>
+  <span class="body">
+    <span class="title">{title}</span>
+    <span class="meta">{meta}</span>
+  </span>
+</a>
+
+<style>
+  .item {
+    display: flex;
+    gap: var(--space-12);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .item:hover .title {
+    text-decoration: underline;
+  }
+
+  .thumb {
+    flex: 0 0 7.5rem;
+    align-self: flex-start;
+  }
+
+  .body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .title {
+    font-weight: 700;
+    line-height: var(--line-height-heading);
+  }
+
+  .meta {
+    color: var(--color-text-sub);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-heading);
+  }
+</style>
