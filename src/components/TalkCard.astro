@@ -1,0 +1,101 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import { formatMonthDay } from "../lib/date";
+import TalkLinks from "./TalkLinks.astro";
+
+interface Props {
+  talk: CollectionEntry<"talks">;
+  label: "次回" | "最新";
+}
+
+const { props } = Astro;
+const {
+  talk: { data },
+  label,
+} = props;
+const { title, date, event, slides, video } = data;
+---
+
+<article class:list={["card", { next: label === "次回" }]}>
+  <p class="head">
+    <span class="label">{label}</span>
+    <time class="date" datetime={date.toISOString()}>
+      {formatMonthDay(date)}
+    </time>
+  </p>
+  <h2 class="title">
+    <a href={event.url}>{title ?? event.name}</a>
+  </h2>
+  {title !== undefined && <p class="event">{event.name}</p>}
+  <TalkLinks slides={slides} video={video} />
+</article>
+
+<style>
+  .card {
+    padding: var(--space-12);
+    border: 1px solid var(--color-border);
+  }
+
+  .next {
+    border: 2px solid var(--color-key);
+  }
+
+  .head {
+    display: flex;
+    gap: var(--space-12);
+    align-items: baseline;
+  }
+
+  .label {
+    color: var(--color-text-sub);
+    font-size: var(--font-size-14);
+    font-weight: 700;
+  }
+
+  .next .label {
+    color: var(--color-key);
+  }
+
+  .date {
+    font-size: var(--font-size-20);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    line-height: var(--line-height-heading);
+  }
+
+  .title {
+    margin-top: var(--space-4);
+    font-size: var(--font-size-16);
+    line-height: 1.6;
+  }
+
+  .title a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .title a:hover {
+    text-decoration: underline;
+  }
+
+  .event {
+    color: var(--color-text-sub);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-heading);
+  }
+
+  @media (width >= 64rem) {
+    .card {
+      padding: var(--space-24);
+    }
+
+    .date {
+      font-size: var(--font-size-28);
+    }
+
+    .title {
+      font-size: var(--font-size-18);
+    }
+  }
+</style>

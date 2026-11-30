@@ -1,0 +1,45 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  slides: string | undefined;
+  video: string | undefined;
+}
+
+const { props } = Astro;
+const { slides, video } = props;
+---
+
+{(slides !== undefined || video !== undefined) && (
+  <div class="links">
+    {slides !== undefined && (
+      <a class="link" href={slides}>
+        <Icon name="desktop_windows" size={18} />
+        資料
+      </a>
+    )}
+    {video !== undefined && (
+      <a class="link" href={video}>
+        <Icon name="play_arrow" size={18} />
+        動画
+      </a>
+    )}
+  </div>
+)}
+
+<style>
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-24);
+    margin-top: var(--space-4);
+  }
+
+  .link {
+    display: inline-flex;
+    gap: var(--space-4);
+    align-items: center;
+    padding-block: var(--space-4);
+    color: var(--color-text-sub);
+  }
+</style>

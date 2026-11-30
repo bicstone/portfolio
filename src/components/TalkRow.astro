@@ -2,6 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 
 import { formatMonthDay } from "../lib/date";
+import TalkLinks from "./TalkLinks.astro";
 import TalkThumbnail from "./TalkThumbnail.astro";
 
 interface Props {
@@ -33,47 +34,7 @@ const label = upcoming ? "次回" : roleLabel;
     <time class="meta" datetime={date.toISOString()}>
       {meta}
     </time>
-    {(slides !== undefined || video !== undefined) && (
-      <div class="links">
-        {slides !== undefined && (
-          <a class="link" href={slides}>
-            <svg
-              aria-hidden="true"
-              fill="none"
-              height="18"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              viewBox="0 0 24 24"
-              width="18"
-            >
-              <rect height="13" rx="1" width="18" x="3" y="4" />
-              <path d="M12 17v4M8 21h8" />
-            </svg>
-            資料
-          </a>
-        )}
-        {video !== undefined && (
-          <a class="link" href={video}>
-            <svg
-              aria-hidden="true"
-              fill="none"
-              height="18"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              viewBox="0 0 24 24"
-              width="18"
-            >
-              <polygon points="6 4 20 12 6 20 6 4" />
-            </svg>
-            動画
-          </a>
-        )}
-      </div>
-    )}
+    <TalkLinks slides={slides} video={video} />
   </div>
 </div>
 
@@ -112,20 +73,5 @@ const label = upcoming ? "次回" : roleLabel;
     color: var(--color-text-sub);
     font-size: var(--font-size-14);
     line-height: var(--line-height-heading);
-  }
-
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 var(--space-24);
-    margin-top: var(--space-4);
-  }
-
-  .link {
-    display: inline-flex;
-    gap: var(--space-4);
-    align-items: center;
-    padding-block: var(--space-4);
-    color: var(--color-text-sub);
   }
 </style>

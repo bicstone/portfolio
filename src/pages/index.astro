@@ -1,18 +1,89 @@
 ---
+import { getCollection } from "astro:content";
+
+import Hero, { type Metric } from "../components/Hero.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import TalkCard from "../components/TalkCard.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { countFullYears } from "../lib/date";
+import { pickNextAndLatest } from "../lib/talks";
+
+const CAREER_START = new Date("2019-02-01T00:00:00+09:00");
+
+const now = new Date();
+const [talks, outputs, zenn, qiita, note] = await Promise.all([
+  getCollection("talks"),
+  getCollection("outputs"),
+  getCollection("zenn"),
+  getCollection("qiita"),
+  getCollection("note"),
+]);
+
+const { length: talkCount } = talks.filter(
+  ({ data }) => data.role === "speaker" && data.date <= now,
+);
+const articleCount =
+  zenn.length +
+  qiita.length +
+  note.length +
+  outputs.filter(({ data }) => data.kind === "blog").length;
+
+const metrics: Metric[] = [
+  { label: "登壇", value: String(talkCount), unit: "回" },
+  { label: "記事", value: String(articleCount), unit: "本" },
+  { label: "はてブ", value: "総合1位" },
+  {
+    label: "エンジニア歴",
+    value: String(countFullYears(CAREER_START, now)),
+    unit: "年",
+  },
+  { label: "出発点", value: "機械設計" },
+  { label: "注力", value: "AI駆動開発" },
+];
+
+const { next, latest } = pickNextAndLatest(talks, now);
 ---
 
 <BaseLayout>
-  <main class="placeholder">
-    <h1>大石貴則</h1>
-    <p>リニューアル準備中です。</p>
+  <main class="main">
+    <div class="top">
+      <Hero metrics={metrics} />
+      <section aria-label="次回と最新の登壇" class="cards">
+        {next !== undefined && <TalkCard label="次回" talk={next} />}
+        {latest !== undefined && <TalkCard label="最新" talk={latest} />}
+      </section>
+    </div>
   </main>
+  <SiteFooter />
 </BaseLayout>
 
 <style>
-  .placeholder {
+  .main {
     max-width: var(--content-max-width);
     margin-inline: auto;
-    padding: var(--space-32) var(--space-16);
+    padding: var(--space-16) var(--space-16) 0;
+  }
+
+  .top {
+    display: grid;
+    gap: var(--space-16);
+  }
+
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+
+  @media (width >= 64rem) {
+    .main {
+      padding-top: var(--space-48);
+    }
+
+    .top {
+      grid-template-columns: 7fr 5fr;
+      gap: var(--space-32);
+      align-items: stretch;
+    }
   }
 </style>
