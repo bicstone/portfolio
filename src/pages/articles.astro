@@ -1,0 +1,17 @@
+---
+import OutputList from "../components/OutputList.astro";
+import OutputsLayout from "../layouts/OutputsLayout.astro";
+import { getOutputs } from "../lib/outputs";
+
+const items = (await getOutputs()).filter(
+  ({ category }) => category === "articles",
+);
+---
+
+<OutputsLayout
+  current="articles"
+  description="大石貴則 (@bicstone)がZenn、Qiita、note、Findy Tech Blogに書いた記事の一覧です。"
+  title="記事"
+>
+  <OutputList items={items} withThumbnail={false} />
+</OutputsLayout>

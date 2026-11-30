@@ -2,7 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 
 import { formatMonthDay } from "../lib/date";
-import { ROW_THUMBNAIL } from "../lib/thumbnail";
+import { LIST_THUMBNAIL } from "../lib/thumbnail";
 import TalkLinks from "./TalkLinks.astro";
 import Thumbnail from "./Thumbnail.astro";
 
@@ -27,7 +27,7 @@ const label = upcoming ? "次回" : roleLabel;
 
 <div class="talk">
   <div class="thumb">
-    <Thumbnail name={event.name} size={ROW_THUMBNAIL} src={thumbnail} />
+    <Thumbnail name={event.name} size={LIST_THUMBNAIL} src={thumbnail} />
   </div>
   <div class="body">
     {label !== undefined && <span class="label">{label}</span>}
@@ -48,7 +48,7 @@ const label = upcoming ? "次回" : roleLabel;
   }
 
   .thumb {
-    flex: 0 0 7rem;
+    flex: 0 0 7.5rem;
     align-self: flex-start;
   }
 
