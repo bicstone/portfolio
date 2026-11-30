@@ -74,6 +74,7 @@ const articleSchema = z.object({
   title: z.string(),
   url: z.url(),
   date: z.date(),
+  thumbnail: z.url().optional(),
 });
 
 const zenn = defineCollection({

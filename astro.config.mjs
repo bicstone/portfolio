@@ -7,7 +7,7 @@ export default defineConfig({
   trailingSlash: "never",
   integrations: [sitemap()],
   image: {
-    domains: ["static.bicstone.me"],
+    domains: ["static.bicstone.me", "res.cloudinary.com", "assets.st-note.com"],
   },
   build: {
     format: "file",

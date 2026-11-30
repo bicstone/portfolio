@@ -12,6 +12,7 @@ const rssSchema = z.object({
             title: z.string(),
             link: z.url(),
             pubDate: z.coerce.date(),
+            enclosure: z.object({ "@_url": z.url() }).optional(),
             "media:thumbnail": z.url().optional(),
           }),
         )
@@ -25,6 +26,7 @@ export type RssItem = z.infer<
 >["rss"]["channel"]["item"][number];
 
 const parser = new XMLParser({
+  ignoreAttributes: false,
   parseTagValue: false,
   isArray: (tagName) => tagName === "item",
 });
@@ -34,6 +36,12 @@ export const parseRss = (xml: string): RssItem[] => {
   return rssSchema.parse(parsed).rss.channel.item;
 };
 
+// ZennのRSSはenclosureのtypeが"false"になっているので、typeを見ずに画像として扱う
+const getThumbnail = ({
+  enclosure,
+  "media:thumbnail": mediaThumbnail,
+}: RssItem): string | undefined => enclosure?.["@_url"] ?? mediaThumbnail;
+
 export const fetchRssEntries = async (
   url: string,
   include: (item: RssItem) => boolean = () => true,
@@ -41,8 +49,16 @@ export const fetchRssEntries = async (
   const response = await fetchOk(url);
   return parseRss(await response.text())
     .filter(include)
-    .map(({ title, link, pubDate }) => ({
-      id: link,
-      data: { title, url: link, date: pubDate },
-    }));
+    .map((item) => {
+      const thumbnail = getThumbnail(item);
+      return {
+        id: item.link,
+        data: {
+          title: item.title,
+          url: item.link,
+          date: item.pubDate,
+          ...(thumbnail === undefined ? {} : { thumbnail }),
+        },
+      };
+    });
 };
