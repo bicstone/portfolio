@@ -67,6 +67,7 @@ const outputs = defineCollection({
     ]),
     site: z.string(),
     url: z.url(),
+    thumbnail: z.url().optional(),
   }),
 });
 
