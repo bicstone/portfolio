@@ -1,6 +1,5 @@
 /*
  * アイコンは、Material Symbols（Outlined、ウェイト400、塗りなし）の形状をそのまま使う。
- * デジタル庁デザインシステムのデザインデータ（Figma）も、アイコンの一部にMaterial Symbolsを使っている。
  * https://github.com/google/material-design-icons/tree/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/symbols/web
  * Apache License 2.0, Copyright Google LLC
  * https://github.com/google/material-design-icons/blob/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/LICENSE
