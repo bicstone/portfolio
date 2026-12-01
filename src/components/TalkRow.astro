@@ -44,32 +44,36 @@ const label = upcoming ? "次回" : roleLabel;
 <style>
   .talk {
     display: flex;
-    gap: var(--space-12);
+    gap: 0.875rem;
+    align-items: flex-start;
   }
 
   .thumb {
-    flex: 0 0 7rem;
-    align-self: flex-start;
+    flex: none;
+    width: 7rem;
+    margin-top: var(--space-4);
+    overflow: hidden;
+    border-radius: var(--radius-6);
   }
 
   .body {
     display: flex;
-    flex: 1 1 auto;
     flex-direction: column;
+    gap: 0.125rem;
     min-width: 0;
   }
 
   .label {
-    color: var(--color-key);
+    color: var(--color-text-sub);
     font-size: var(--font-size-14);
     font-weight: 700;
-    line-height: var(--line-height-heading);
   }
 
   .title {
-    color: var(--color-text);
+    color: inherit;
+    font-size: var(--font-size-16);
     font-weight: 700;
-    line-height: var(--line-height-heading);
+    line-height: 1.65;
     text-decoration: none;
   }
 
@@ -80,6 +84,5 @@ const label = upcoming ? "次回" : roleLabel;
   .meta {
     color: var(--color-text-sub);
     font-size: var(--font-size-14);
-    line-height: var(--line-height-heading);
   }
 </style>

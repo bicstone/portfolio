@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 
 import TalkRow from "../components/TalkRow.astro";
+import YearGroup from "../components/YearGroup.astro";
 import OutputsLayout from "../layouts/OutputsLayout.astro";
 import { groupByYear } from "../lib/date";
 
@@ -18,8 +19,7 @@ const now = new Date();
   title="登壇"
 >
   {years.map(({ year, items }) => (
-    <section class="year">
-      <h2 class="heading">{year}</h2>
+    <YearGroup year={year}>
       <ul class="list">
         {items.map((talk) => (
           <li>
@@ -27,22 +27,11 @@ const now = new Date();
           </li>
         ))}
       </ul>
-    </section>
+    </YearGroup>
   ))}
 </OutputsLayout>
 
 <style>
-  .year {
-    margin-top: var(--space-32);
-  }
-
-  .heading {
-    margin-bottom: var(--space-16);
-    border-bottom: 2px solid var(--color-text);
-    font-size: var(--font-size-24);
-    line-height: var(--line-height-heading);
-  }
-
   .list {
     display: flex;
     flex-direction: column;

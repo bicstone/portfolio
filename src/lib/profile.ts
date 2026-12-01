@@ -9,6 +9,7 @@ export const PROFILE_IMAGES = {
 export const PROFILE_PHOTO_CAPTION = "TSKaigi Mashup #4 にて";
 
 const AVATAR_WIDTH = 128;
+const HEADER_AVATAR_WIDTH = 40;
 const PHOTO_CARD_WIDTH = 302;
 const PHOTO_SOURCE_WIDTH = 880;
 const PHOTO_SOURCE_HEIGHT = 1100;
@@ -18,6 +19,12 @@ export const AVATAR_SIZE: ThumbnailSize & { width: number } = {
   width: AVATAR_WIDTH,
   widths: [AVATAR_WIDTH, AVATAR_WIDTH * DOUBLE],
   sizes: `${AVATAR_WIDTH}px`,
+};
+
+export const HEADER_AVATAR_SIZE: ThumbnailSize & { width: number } = {
+  width: HEADER_AVATAR_WIDTH,
+  widths: [HEADER_AVATAR_WIDTH, HEADER_AVATAR_WIDTH * DOUBLE],
+  sizes: `${HEADER_AVATAR_WIDTH}px`,
 };
 
 export const PHOTO_SIZE: ThumbnailSize & { width: number; height: number } = {
