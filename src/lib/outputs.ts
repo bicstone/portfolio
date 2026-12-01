@@ -3,7 +3,7 @@ import { type CollectionEntry, getCollection } from "astro:content";
 export const OUTPUT_CATEGORIES = [
   { slug: "talks", label: "登壇", href: "/talks" },
   { slug: "articles", label: "記事", href: "/articles" },
-  { slug: "media", label: "メディア", href: "/media" },
+  { slug: "media", label: "メディア掲載", href: "/media" },
   { slug: "others", label: "その他", href: "/others" },
 ] as const;
 
