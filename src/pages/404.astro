@@ -4,24 +4,34 @@ import PageLayout from "../layouts/PageLayout.astro";
 
 <PageLayout
   description="お探しのページは見つかりませんでした。"
+  heading="ページが見つかりません"
   title="ページが見つかりません"
 >
-  <h1 class="title">ページが見つかりません</h1>
-  <p class="text">
-    お探しのページは見つかりませんでした。URLが間違っているか、ページが移動または削除された可能性があります。
-  </p>
-  <p class="text">
-    <a href="/">トップページへ戻る</a>
-  </p>
+  <div class="prose">
+    <p>
+      お探しのページは見つかりませんでした。URLが間違っているか、ページが移動または削除された可能性があります。
+    </p>
+    <p>
+      <a class="link" href="/">
+        トップページへ戻る
+      </a>
+    </p>
+  </div>
 </PageLayout>
 
 <style>
-  .title {
-    font-size: var(--font-size-32);
-    line-height: var(--line-height-heading);
+  .prose {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    max-width: 39.5rem;
+    margin-top: var(--space-24);
+    text-wrap: pretty;
   }
 
-  .text {
-    margin-top: var(--space-16);
+  .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
   }
 </style>

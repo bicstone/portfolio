@@ -28,10 +28,9 @@ const tabs = [
 }));
 ---
 
-<PageLayout description={description} title={title}>
-  <h1 class="title">アウトプット</h1>
-  <nav aria-label="アウトプットの種類" class="tabs">
-    <ul class="tab-list">
+<PageLayout description={description} heading="アウトプット" title={title}>
+  <nav aria-label="アウトプットの種類">
+    <ul class="tabs">
       {tabs.map(({ slug, label, href, count }) => (
         <li>
           <a
@@ -39,7 +38,7 @@ const tabs = [
             class="tab"
             href={href}
           >
-            {label}
+            <span class="label">{label}</span>
             <span class="count">{count}</span>
           </a>
         </li>
@@ -50,54 +49,52 @@ const tabs = [
 </PageLayout>
 
 <style>
-  .title {
-    font-size: var(--font-size-32);
-    line-height: var(--line-height-heading);
-  }
-
   .tabs {
-    margin-top: var(--space-16);
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .tab-list {
     display: flex;
     flex-wrap: wrap;
     gap: 0 var(--space-12);
-    margin-bottom: -1px;
+    margin-top: var(--space-8);
     padding: 0;
     list-style: none;
   }
 
   .tab {
-    display: inline-flex;
-    gap: var(--space-4);
-    align-items: baseline;
-    padding-block: var(--space-12);
-    border-bottom: 3px solid transparent;
-    color: var(--color-text-sub);
+    display: inline-block;
+    padding-block: var(--space-8);
+    color: inherit;
     white-space: nowrap;
     text-decoration: none;
   }
 
-  .tab:hover {
-    color: var(--color-text);
+  .tab:hover .label {
+    text-decoration: underline;
   }
 
   .tab[aria-current="page"] {
-    border-bottom-color: var(--color-key);
-    color: var(--color-text);
     font-weight: 700;
+  }
+
+  /* 今いるページに、蛍光ペンで線を引く。 */
+  .tab[aria-current="page"] .label {
+    background-image: linear-gradient(
+      transparent 45%,
+      var(--color-marker) 45%,
+      var(--color-marker) 96%,
+      transparent 96%
+    );
   }
 
   .count {
     display: none;
-    font-size: var(--font-size-14);
+    margin-left: var(--space-4);
+    color: var(--color-text-sub);
+    font-size: var(--font-size-13);
+    font-weight: 400;
     font-variant-numeric: tabular-nums;
   }
 
   @media (width >= 48rem) {
-    .tab-list {
+    .tabs {
       gap: 0 var(--space-24);
     }
 

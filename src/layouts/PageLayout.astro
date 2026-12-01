@@ -6,16 +6,18 @@ import BaseLayout from "./BaseLayout.astro";
 interface Props {
   title: string;
   description: string;
+  heading: string;
   showPolicyLink?: boolean;
 }
 
 const { props } = Astro;
-const { title, description, showPolicyLink = true } = props;
+const { title, description, heading, showPolicyLink = true } = props;
 ---
 
 <BaseLayout description={description} title={title}>
   <SiteHeader />
   <main class="main">
+    <h1 class="heading">{heading}</h1>
     <slot />
   </main>
   <SiteFooter showPolicyLink={showPolicyLink} />
@@ -25,6 +27,22 @@ const { title, description, showPolicyLink = true } = props;
   .main {
     max-width: calc(var(--content-max-width) + var(--page-padding) * 2);
     margin-inline: auto;
-    padding: var(--space-32) var(--page-padding) 0;
+    padding: var(--space-24) var(--page-padding) 0;
+  }
+
+  .heading {
+    font-size: var(--font-size-28);
+    line-height: var(--line-height-heading);
+    letter-spacing: 0.06em;
+  }
+
+  @media (width >= 40rem) {
+    .main {
+      padding-top: var(--space-32);
+    }
+
+    .heading {
+      font-size: var(--font-size-32);
+    }
   }
 </style>
