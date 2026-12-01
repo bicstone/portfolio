@@ -16,7 +16,8 @@ import { HEADER_AVATAR_SIZE, PROFILE_IMAGES } from "../lib/profile";
         widths={HEADER_AVATAR_SIZE.widths}
       />
     </span>
-    大石 貴則
+    <span class="name">大石 貴則</span>
+    <span class="handle">@bicstone</span>
   </a>
 </header>
 
@@ -33,13 +34,21 @@ import { HEADER_AVATAR_SIZE, PROFILE_IMAGES } from "../lib/profile";
     align-items: center;
     min-height: 2.75rem;
     color: inherit;
-    font-weight: 700;
-    letter-spacing: 0.08em;
     text-decoration: none;
   }
 
-  .home:hover {
+  .home:hover .name {
     text-decoration: underline;
+  }
+
+  .name {
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .handle {
+    color: var(--color-text-sub);
+    font-size: var(--font-size-14);
   }
 
   .avatar {
