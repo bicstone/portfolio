@@ -3,9 +3,6 @@ name: Deploy to Cloudflare Workers (main)
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "30 0 * * *"
-      timezone: "Asia/Tokyo"
   workflow_dispatch:
 
 concurrency:
@@ -23,6 +20,9 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          token: ${{ secrets.GH_PAT_CHECKOUT }}
+          submodules: "recursive"
 
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
@@ -31,23 +31,31 @@ jobs:
           node-version-file: ".node-version"
           cache: "pnpm"
 
-      - run: pnpm install --frozen-lockfile
-
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: node_modules/.astro
-          key: astro-${{ github.run_id }}
+          path: |
+            public
+            .cache
+          key: gatsby-v2-${{ github.sha }}
           restore-keys: |
-            astro-
+            gatsby-v2-
+
+      - run: pnpm install --frozen-lockfile
 
       - run: pnpm run build
+        env:
+          GTM_ID: ${{ vars.GTM_ID }}
 
-      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: node_modules/.astro
-          key: astro-${{ github.run_id }}
+      - run: rm -f ./public/.git ./public/.gitignore
 
       - run: pnpm run cloudflare:deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            public
+            .cache
+          key: gatsby-v2-${{ github.sha }}

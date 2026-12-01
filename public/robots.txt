@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://bicstone.me/sitemap-index.xml
-Sitemap: https://bicstone.me/rss.xml
