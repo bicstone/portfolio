@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 
-import happyBusy from "../assets/banners/happy-busy.png";
+import { BANNER_SIZE, HAPPY_BUSY_BANNER } from "../lib/banner";
 
 interface Props {
   showPolicyLink?: boolean;
@@ -34,7 +34,12 @@ const { showPolicyLink = true } = props;
         href="https://sites.google.com/view/happy-busy/"
         rel="external"
       >
-        <Image alt="時間のないサイト運営者リング" src={happyBusy} />
+        <Image
+          alt="時間のないサイト運営者リング"
+          height={BANNER_SIZE.height}
+          src={HAPPY_BUSY_BANNER}
+          width={BANNER_SIZE.width}
+        />
       </a>
     </div>
   </div>
