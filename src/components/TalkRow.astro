@@ -31,7 +31,7 @@ const label = upcoming ? "次回" : roleLabel;
   </div>
   <div class="body">
     {label !== undefined && <span class="label">{label}</span>}
-    <a class="title" href={event.url}>
+    <a class="title" href={event.url} rel="external">
       {heading}
     </a>
     <time class="meta" datetime={date.toISOString()}>

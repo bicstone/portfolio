@@ -69,14 +69,14 @@ const ACCOUNTS = [
 <Section id="contact" title="SNS・お問い合わせ">
   <div class="form">
     <p>登壇・取材・執筆・技術相談はフォームからお送りください。</p>
-    <a class="form-link" href={FORM_URL}>
+    <a class="form-link" href={FORM_URL} rel="external">
       お問い合わせフォームを開く
     </a>
   </div>
   <ul class="accounts">
     {ACCOUNTS.map(({ service, handle, url }) => (
       <li>
-        <a class="account" href={url} rel="me">
+        <a class="account" href={url} rel="external me">
           <strong class="service">{service}</strong>
           <span class="handle">{handle}</span>
         </a>

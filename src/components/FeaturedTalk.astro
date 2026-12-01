@@ -22,7 +22,9 @@ const { title, event, slides, video, thumbnail } = data;
   </div>
   <div class="body">
     <h3 class="title">
-      <a href={event.url}>{title ?? event.name}</a>
+      <a href={event.url} rel="external">
+        {title ?? event.name}
+      </a>
     </h3>
     {title !== undefined && <p class="event">{event.name}</p>}
     <TalkLinks slides={slides} video={video} />

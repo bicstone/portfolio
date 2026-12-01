@@ -57,7 +57,13 @@ const LICENSES: Array<{ name: string; url?: string }> = [
         <ul class="licenses">
           {LICENSES.map(({ name, url }) => (
             <li class="license">
-              {url === undefined ? name : <a href={url}>{name}</a>}
+              {url === undefined ? (
+                name
+              ) : (
+                <a href={url} rel="external">
+                  {name}
+                </a>
+              )}
             </li>
           ))}
         </ul>
