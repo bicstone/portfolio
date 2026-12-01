@@ -15,12 +15,12 @@ Astroで生成した静的サイトをCloudflare Workers (Static Assets)で配�
 
 ### 言語 / FW
 
-- TypeScript (Astroのstrictest設定に、さらに厳しいオプションを追加)
+- TypeScript
 - Astro (JavaScriptを配信せずに静的サイトを生成できるため選定)
 
 ### ツール
 
-- ESLint (eslint-config-love、eslint-plugin-astro、@vitest/eslint-pluginのすべてのルールを有効化)
+- ESLint
 - Vitest
 - Prettier (フォーマットを自動化することで省力化)
 
