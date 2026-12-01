@@ -31,7 +31,7 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
     <div class="identity">
       <div class="avatar">
         <Image
-          alt="大石貴則の似顔絵"
+          alt="大石 貴則の似顔絵"
           height={AVATAR_SIZE.width}
           sizes={AVATAR_SIZE.sizes}
           src={PROFILE_IMAGES.avatar}
@@ -52,7 +52,9 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
         <h1 class="name" id="profile-name">
           大石 貴則
         </h1>
-        <p class="kana">おおいし たかのり</p>
+        <p class="kana">
+          おおいし たかのり<span class="handle">@bicstone</span>
+        </p>
       </div>
     </div>
     <p class="tagline">現場の力をテクノロジーで引き出すWebエンジニア</p>
@@ -79,7 +81,7 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
   <div class="figure">
     <div class="photo">
       <Image
-        alt="演台で笑って話す大石貴則"
+        alt="演台で笑って話す大石 貴則"
         height={PHOTO_SIZE.height}
         sizes={PHOTO_SIZE.sizes}
         src={PROFILE_IMAGES.photo}
@@ -171,6 +173,10 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
   .kana {
     color: var(--color-text-sub);
     font-size: var(--font-size-15);
+  }
+
+  .handle {
+    margin-left: var(--space-12);
   }
 
   .tagline {

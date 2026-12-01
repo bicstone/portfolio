@@ -74,14 +74,13 @@ const tabs = [
     font-weight: 700;
   }
 
-  /* 今いるページに、蛍光ペンで線を引く。 */
+  /* 今いるページの文字の下に、蛍光ペンで線を引く。 */
   .tab[aria-current="page"] .label {
-    background-image: linear-gradient(
-      transparent 45%,
-      var(--color-marker) 45%,
-      var(--color-marker) 96%,
-      transparent 96%
-    );
+    text-decoration-line: underline;
+    text-decoration-thickness: 0.4em;
+    text-decoration-color: var(--color-marker);
+    text-underline-offset: 0.1em;
+    text-decoration-skip-ink: none;
   }
 
   .count {
