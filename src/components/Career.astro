@@ -1,9 +1,6 @@
 ---
 import Section from "./Section.astro";
 
-const VISION =
-  "テクノロジーの力で、世の中の摩擦を解決したい。ものづくりの現場を知るWebエンジニアとして、技術だけにこだわらず経験を掛け合わせ、現場の仕組みをもっと良くしていきます。";
-
 const HISTORY = [
   {
     year: "2025",
@@ -44,110 +41,78 @@ const LICENSES: Array<{ name: string; url?: string }> = [
 ---
 
 <Section id="career" title="経歴">
-  <div class="vision">
-    <p class="vision-label">これから</p>
-    <p class="vision-text">{VISION}</p>
-  </div>
-  <ol class="history">
+  <dl class="rows">
     {HISTORY.map(({ year, title, detail }) => (
-      <li class="entry">
-        <p class="year">{year}</p>
-        <div>
-          <p class="title">{title}</p>
-          <p class="detail">{detail}</p>
-        </div>
-      </li>
+      <div class="row">
+        <dt class="label">{year}</dt>
+        <dd class="content">
+          <strong class="title">{title}</strong>
+          <span class="detail">{detail}</span>
+        </dd>
+      </div>
     ))}
-  </ol>
-  <div class="licenses">
-    <p class="licenses-label">資格</p>
-    <ul class="licenses-list">
-      {LICENSES.map(({ name, url }) => (
-        <li class="license">
-          {url === undefined ? name : <a href={url}>{name}</a>}
-        </li>
-      ))}
-    </ul>
-  </div>
+    <div class="row">
+      <dt class="label">資格</dt>
+      <dd class="content">
+        <ul class="licenses">
+          {LICENSES.map(({ name, url }) => (
+            <li class="license">
+              {url === undefined ? name : <a href={url}>{name}</a>}
+            </li>
+          ))}
+        </ul>
+      </dd>
+    </div>
+  </dl>
 </Section>
 
 <style>
-  .vision {
-    margin-bottom: var(--space-24);
-    padding: var(--space-12) var(--space-16);
-    border: 2px solid var(--color-key);
+  .rows {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
   }
 
-  .vision-label {
-    color: var(--color-key);
-    font-size: var(--font-size-14);
-    font-weight: 700;
-    line-height: var(--line-height-heading);
+  .row {
+    display: flex;
+    gap: 0.875rem;
   }
 
-  .vision-text {
-    margin-top: var(--space-4);
-    font-weight: 700;
-    line-height: 1.6;
+  .label {
+    flex: none;
+    width: 7rem;
+    color: var(--color-text-sub);
+    font-size: var(--font-size-15);
+    line-height: 1.8;
   }
 
-  .history {
-    padding: 0;
-    border-bottom: 1px solid var(--color-divider);
-    list-style: none;
-  }
-
-  .entry {
-    display: grid;
-    grid-template-columns: 3.5rem minmax(0, 1fr);
-    padding-block: var(--space-12);
-  }
-
-  .entry + .entry {
-    border-top: 1px solid var(--color-divider);
-  }
-
-  .year {
-    color: var(--color-key);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    line-height: 1.6;
+  .content {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
   }
 
   .title {
-    font-weight: 700;
-    line-height: 1.6;
+    font-size: var(--font-size-16);
+    line-height: 1.7;
   }
 
   .detail {
     color: var(--color-text-sub);
-    font-size: var(--font-size-14);
-    line-height: var(--line-height-heading);
+    font-size: var(--font-size-15);
+    line-height: 1.7;
   }
 
   .licenses {
-    display: grid;
-    grid-template-columns: 3.5rem minmax(0, 1fr);
-    margin-top: var(--space-16);
-    line-height: 1.6;
-  }
-
-  .licenses-label {
-    color: var(--color-key);
-    font-weight: 700;
-  }
-
-  .licenses-list {
     padding: 0;
+    font-size: var(--font-size-15);
+    line-height: 1.8;
     list-style: none;
   }
 
   .license {
     display: inline-block;
-  }
-
-  .license a {
-    color: inherit;
   }
 
   .license:not(:last-child)::after {

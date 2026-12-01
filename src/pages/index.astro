@@ -4,17 +4,12 @@ import { getCollection } from "astro:content";
 import Career from "../components/Career.astro";
 import Contact from "../components/Contact.astro";
 import FeaturedTalk from "../components/FeaturedTalk.astro";
-import Hero, { type Metric } from "../components/Hero.astro";
 import ListItem from "../components/ListItem.astro";
+import Profile from "../components/Profile.astro";
 import Section from "../components/Section.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import TalkCard from "../components/TalkCard.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { pickByUrls } from "../lib/articles";
-import { countFullYears } from "../lib/date";
-import { pickNextAndLatest } from "../lib/talks";
-
-const CAREER_START = new Date("2019-02-01T00:00:00+09:00");
 
 const now = new Date();
 const [talks, outputs, zenn, qiita, note, featuredArticles] = await Promise.all(
@@ -36,21 +31,6 @@ const articleCount =
   qiita.length +
   note.length +
   outputs.filter(({ data }) => data.kind === "blog").length;
-
-const metrics: Metric[] = [
-  { label: "登壇", value: String(talkCount), unit: "回" },
-  { label: "記事", value: String(articleCount), unit: "本" },
-  { label: "はてブ", value: "総合1位" },
-  {
-    label: "エンジニア歴",
-    value: String(countFullYears(CAREER_START, now)),
-    unit: "年",
-  },
-  { label: "出発点", value: "機械設計" },
-  { label: "注力", value: "AI駆動開発" },
-];
-
-const { next, latest } = pickNextAndLatest(talks, now);
 
 const byDateDesc = (a: { date: Date }, b: { date: Date }): number =>
   b.date.getTime() - a.date.getTime();
@@ -76,57 +56,61 @@ const articles = pickByUrls(
 
 <BaseLayout>
   <main class="main">
-    <div class="top">
-      <Hero metrics={metrics} />
-      <section aria-label="次回と最新の登壇" class="cards">
-        {next !== undefined && <TalkCard label="次回" talk={next} />}
-        {latest !== undefined && <TalkCard label="最新" talk={latest} />}
-      </section>
-    </div>
-    <Section more={{ href: "/talks", label: "登壇をすべて見る" }} title="登壇">
-      <ul class="featured-list">
-        {featuredTalks.map((talk) => (
-          <li>
-            <FeaturedTalk talk={talk} />
-          </li>
-        ))}
-      </ul>
-    </Section>
-    <Section id="media" title="メディア掲載">
-      <ul class="list">
-        {media.map(({ title, url, site, thumbnail }) => (
-          <li>
-            <ListItem
-              meta={site}
-              thumbnail={thumbnail}
-              title={title}
-              url={url}
-            />
-          </li>
-        ))}
-      </ul>
-    </Section>
-    <Section
-      id="writing"
-      more={{ href: "/articles", label: "記事をすべて見る" }}
-      title="記事"
-    >
-      <ul class="list">
-        {articles.map(({ title, url, site, thumbnail }) => (
-          <li>
-            <ListItem
-              meta={site}
-              thumbnail={thumbnail}
-              title={title}
-              url={url}
-            />
-          </li>
-        ))}
-      </ul>
-    </Section>
-    <div class="bottom">
-      <Career />
-      <Contact />
+    <Profile articleCount={articleCount} talkCount={talkCount} />
+    <div class="sections">
+      <Section
+        id="talks"
+        more={{ href: "/talks", label: "登壇をすべて見る" }}
+        title="登壇"
+      >
+        <ul class="talks">
+          {featuredTalks.map((talk) => (
+            <li>
+              <FeaturedTalk talk={talk} />
+            </li>
+          ))}
+        </ul>
+      </Section>
+      <Section
+        id="media"
+        more={{ href: "/media", label: "メディア掲載をすべて見る" }}
+        title="メディア掲載"
+      >
+        <ul class="list">
+          {media.map(({ title, url, site, thumbnail }) => (
+            <li>
+              <ListItem
+                meta={site}
+                thumbnail={thumbnail}
+                title={title}
+                url={url}
+              />
+            </li>
+          ))}
+        </ul>
+      </Section>
+      <Section
+        id="articles"
+        more={{ href: "/articles", label: "記事をすべて見る" }}
+        title="記事"
+      >
+        <ul class="list">
+          {articles.map(({ title, url, site, thumbnail }) => (
+            <li>
+              <ListItem
+                meta={site}
+                thumbnail={thumbnail}
+                title={title}
+                url={url}
+              />
+            </li>
+          ))}
+        </ul>
+      </Section>
+      <div class="pair">
+        <Career />
+        <Contact />
+      </div>
     </div>
   </main>
   <SiteFooter />
@@ -134,56 +118,53 @@ const articles = pickByUrls(
 
 <style>
   .main {
-    max-width: var(--content-max-width);
+    max-width: calc(var(--content-max-width) + var(--page-padding) * 2);
     margin-inline: auto;
-    padding: var(--space-16) var(--space-16) 0;
+    padding-inline: var(--page-padding);
   }
 
-  .top {
-    display: grid;
-    gap: var(--space-16);
-  }
-
-  .cards {
+  .sections {
     display: flex;
     flex-direction: column;
-    gap: var(--space-12);
+    gap: var(--space-88);
   }
 
-  .featured-list,
+  .talks,
   .list {
     display: grid;
-    gap: var(--space-16);
     padding: 0;
     list-style: none;
   }
 
-  @media (width >= 64rem) {
-    .featured-list {
+  .talks {
+    gap: var(--space-24);
+  }
+
+  .list {
+    gap: var(--space-24) var(--gutter);
+  }
+
+  .pair {
+    display: grid;
+    gap: var(--space-88) var(--gutter);
+    align-items: start;
+  }
+
+  @media (width >= 40rem) {
+    .talks {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-32) var(--gutter);
+    }
+  }
+
+  @media (width >= 57.5rem) {
+    .talks {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-32) var(--space-24);
     }
 
-    .bottom {
-      display: grid;
+    .list,
+    .pair {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-48);
-      align-items: start;
-    }
-
-    .list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-24) var(--space-32);
-    }
-
-    .main {
-      padding-top: var(--space-48);
-    }
-
-    .top {
-      grid-template-columns: 7fr 5fr;
-      gap: var(--space-32);
-      align-items: stretch;
     }
   }
 </style>

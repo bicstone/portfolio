@@ -68,10 +68,7 @@ const ACCOUNTS = [
 
 <Section id="contact" title="SNS・お問い合わせ">
   <div class="form">
-    <p class="form-label">お問い合わせ</p>
-    <p class="form-text">
-      登壇・取材・執筆・技術相談はフォームからお送りください。
-    </p>
+    <p>登壇・取材・執筆・技術相談はフォームからお送りください。</p>
     <a class="form-button" href={FORM_URL}>
       お問い合わせフォームを開く
     </a>
@@ -80,7 +77,7 @@ const ACCOUNTS = [
     {ACCOUNTS.map(({ service, handle, url }) => (
       <li>
         <a class="account" href={url} rel="me">
-          <span class="service">{service}</span>
+          <strong class="service">{service}</strong>
           <span class="handle">{handle}</span>
         </a>
       </li>
@@ -90,47 +87,44 @@ const ACCOUNTS = [
 
 <style>
   .form {
-    padding: var(--space-12) var(--space-16) var(--space-16);
-    border: 2px solid var(--color-key);
-  }
-
-  .form-label {
-    color: var(--color-key);
-    font-size: var(--font-size-14);
-    font-weight: 700;
-    line-height: var(--line-height-heading);
-  }
-
-  .form-text {
-    margin-block: var(--space-4) var(--space-12);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    align-items: flex-start;
+    line-height: 1.8;
   }
 
   .form-button {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    min-height: 3.5rem;
-    padding-inline: var(--space-16);
-    background-color: var(--color-key);
-    color: var(--color-on-key);
+    min-height: 3rem;
+    padding-inline: 1.375rem;
+    border-radius: var(--radius-8);
+    background-color: var(--color-text);
+    color: var(--color-bg);
     font-weight: 700;
-    text-align: center;
     text-decoration: none;
+  }
+
+  .form-button:hover {
+    text-decoration: underline;
   }
 
   .accounts {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 var(--space-16);
-    margin-top: var(--space-16);
+    grid-template-columns: repeat(auto-fit, minmax(min(8.25rem, 100%), 1fr));
+    gap: var(--space-4) var(--space-16);
     padding: 0;
     list-style: none;
   }
 
   .account {
-    display: block;
-    padding-block: var(--space-8);
-    color: var(--color-text);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 3.25rem;
+    color: inherit;
+    line-height: 1.4;
     text-decoration: none;
   }
 
@@ -139,22 +133,11 @@ const ACCOUNTS = [
   }
 
   .service {
-    display: block;
-    font-weight: 700;
-    line-height: var(--line-height-heading);
+    font-size: var(--font-size-15);
   }
 
   .handle {
-    display: block;
-    overflow-wrap: anywhere;
     color: var(--color-text-sub);
-    font-size: var(--font-size-14);
-    line-height: var(--line-height-heading);
-  }
-
-  @media (width >= 64rem) {
-    .accounts {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+    font-size: var(--font-size-13);
   }
 </style>
