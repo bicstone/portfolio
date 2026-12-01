@@ -1,4 +1,8 @@
 ---
+import { Image } from "astro:assets";
+
+import happyBusy from "../assets/banners/happy-busy.png";
+
 interface Props {
   showPolicyLink?: boolean;
 }
@@ -10,11 +14,23 @@ const { showPolicyLink = true } = props;
 <footer class="footer">
   <div class="inner">
     <small>© 2026 Oishi Takanori</small>
-    {showPolicyLink && (
-      <a class="policy" href="/policy">
-        サイトポリシー
-      </a>
-    )}
+    <ul class="links">
+      <li>
+        <a class="link" href="/rss.xml">
+          RSS
+        </a>
+      </li>
+      {showPolicyLink && (
+        <li>
+          <a class="link" href="/policy">
+            サイトポリシー
+          </a>
+        </li>
+      )}
+    </ul>
+    <a class="banner" href="https://sites.google.com/view/happy-busy/">
+      <Image alt="時間のないサイト運営者リング" src={happyBusy} />
+    </a>
   </div>
 </footer>
 
@@ -40,7 +56,23 @@ const { showPolicyLink = true } = props;
     font-size: inherit;
   }
 
-  .policy {
+  .links {
+    display: flex;
+    gap: var(--space-16);
+    padding: 0;
+    list-style: none;
+  }
+
+  .link {
     color: inherit;
+  }
+
+  .banner {
+    display: block;
+    flex-basis: 100%;
+  }
+
+  .banner :global(img) {
+    display: block;
   }
 </style>
