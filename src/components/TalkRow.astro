@@ -26,9 +26,15 @@ const label = upcoming ? "次回" : roleLabel;
 ---
 
 <div class="talk">
-  <div class="thumb">
+  <a
+    aria-hidden="true"
+    class="thumb"
+    href={event.url}
+    rel="external"
+    tabindex="-1"
+  >
     <Thumbnail name={event.name} size={LIST_THUMBNAIL} src={thumbnail} />
-  </div>
+  </a>
   <div class="body">
     {label !== undefined && <span class="label">{label}</span>}
     <a class="title" href={event.url} rel="external">
@@ -49,6 +55,7 @@ const label = upcoming ? "次回" : roleLabel;
   }
 
   .thumb {
+    display: block;
     flex: none;
     width: 7rem;
     margin-top: var(--space-4);
@@ -77,7 +84,8 @@ const label = upcoming ? "次回" : roleLabel;
     text-decoration: none;
   }
 
-  .title:hover {
+  .title:hover,
+  .thumb:hover + .body .title {
     text-decoration: underline;
   }
 
