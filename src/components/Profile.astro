@@ -1,0 +1,317 @@
+---
+import { Image } from "astro:assets";
+
+import {
+  AVATAR_SIZE,
+  PHOTO_SIZE,
+  PROFILE_IMAGES,
+  PROFILE_PHOTO_CAPTION,
+} from "../lib/profile";
+
+interface Props {
+  articleCount: number;
+  talkCount: number;
+}
+
+const { props } = Astro;
+const { articleCount, talkCount } = props;
+
+const ORIGIN =
+  "子どものころの工場見学で、効率のために作業員の歩くルートまで考え抜くのかと心を打たれたのが、ものづくりを好きになったきっかけです。高専で機械を学び、建築業界の機械メーカーで設計の仕事をしたあと、2019年からWeb開発を仕事にしています。";
+const NOW =
+  "現在はHRテックの会社で、自らも実装しながら開発チームをマネジメントし、プロセス改善とAI活用を進めています。";
+const OUTPUT = `仕事の傍ら、自分がWebで多くの人に助けられてきたように、誰かの助けになれたらと発信を続けています。記事は${String(articleCount)}本、登壇は${String(talkCount)}回になりました。`;
+const VISION =
+  "テクノロジーの力で、世の中の摩擦を解決したい。ものづくりの現場を知るエンジニアとして、現場の仕組みをもっと良くしていきます。";
+const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりました。${NOW}`;
+---
+
+<section aria-labelledby="profile-name" class="profile">
+  <div class="text">
+    <div class="identity">
+      <div class="avatar">
+        <Image
+          alt="大石 貴則の似顔絵"
+          height={AVATAR_SIZE.width}
+          sizes={AVATAR_SIZE.sizes}
+          src={PROFILE_IMAGES.avatar}
+          width={AVATAR_SIZE.width}
+          widths={AVATAR_SIZE.widths}
+        />
+        <Image
+          alt=""
+          aria-hidden="true"
+          height={AVATAR_SIZE.width}
+          sizes={AVATAR_SIZE.sizes}
+          src={PROFILE_IMAGES.avatarSmile}
+          width={AVATAR_SIZE.width}
+          widths={AVATAR_SIZE.widths}
+        />
+      </div>
+      <div class="name-block">
+        <h1 class="name" id="profile-name">
+          大石 貴則
+        </h1>
+        <p class="kana">
+          おおいし たかのり<span class="handle">@bicstone</span>
+        </p>
+      </div>
+    </div>
+    <p class="tagline">現場の力をテクノロジーで引き出すWebエンジニア</p>
+    <div class="prose wide">
+      <p>{ORIGIN}</p>
+      <p>
+        {NOW}
+        {OUTPUT}
+      </p>
+      <p>{VISION}</p>
+    </div>
+    <div class="prose narrow">
+      <p>{SUMMARY}</p>
+      <details class="more">
+        <summary class="more-toggle">続きを読む</summary>
+        <div class="more-body">
+          <p>{ORIGIN}</p>
+          <p>{OUTPUT}</p>
+          <p>{VISION}</p>
+        </div>
+      </details>
+    </div>
+  </div>
+  <div class="figure">
+    <div class="photo">
+      <Image
+        alt="演台で笑って話す大石 貴則"
+        height={PHOTO_SIZE.height}
+        sizes={PHOTO_SIZE.sizes}
+        src={PROFILE_IMAGES.photo}
+        width={PHOTO_SIZE.width}
+        widths={PHOTO_SIZE.widths}
+      />
+    </div>
+    <div class="figure-body">
+      <p class="caption">{PROFILE_PHOTO_CAPTION}</p>
+      <ul class="links">
+        <li>
+          <a class="link" href="https://x.com/bicstone_me" rel="external me">
+            Xでフォロー
+          </a>
+        </li>
+        <li>
+          <a class="link" href="https://github.com/bicstone" rel="external me">
+            GitHub
+          </a>
+        </li>
+        <li>
+          <a class="link" href="#contact">
+            SNS・お問い合わせ
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .profile {
+    display: grid;
+    gap: var(--space-48) var(--gutter);
+    padding-block: 2.25rem var(--space-64);
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    min-width: 0;
+  }
+
+  .identity {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-16) var(--space-24);
+    align-items: center;
+  }
+
+  .avatar {
+    position: relative;
+    flex: none;
+    width: 6rem;
+    height: 6rem;
+    overflow: hidden;
+    border-radius: 50%;
+    background-color: var(--color-avatar);
+  }
+
+  .avatar :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .avatar :global(img + img) {
+    opacity: 0;
+  }
+
+  .avatar:hover :global(img + img) {
+    opacity: 1;
+  }
+
+  .name-block {
+    flex: 1 1 11.25rem;
+    min-width: 0;
+  }
+
+  .name {
+    font-size: var(--font-size-36);
+    line-height: var(--line-height-display);
+    letter-spacing: 0.08em;
+  }
+
+  .kana {
+    color: var(--color-text-sub);
+    font-size: var(--font-size-15);
+  }
+
+  .handle {
+    margin-left: var(--space-12);
+  }
+
+  .tagline {
+    line-height: var(--line-height-body);
+  }
+
+  .prose {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1em;
+    font-size: 1.0625rem;
+    line-height: 2;
+    text-wrap: pretty;
+  }
+
+  .wide {
+    display: none;
+  }
+
+  .more-toggle {
+    padding-block: 0.625rem;
+    color: var(--color-key);
+    cursor: pointer;
+  }
+
+  .more-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1em;
+    padding-top: 0.375rem;
+  }
+
+  .figure {
+    display: flex;
+    gap: var(--space-16);
+    align-items: flex-end;
+    min-width: 0;
+  }
+
+  .photo {
+    flex: none;
+    width: 44%;
+    overflow: hidden;
+    border-radius: var(--radius-12);
+  }
+
+  .photo :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .figure-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+
+  .caption {
+    color: var(--color-text-sub);
+    font-size: var(--font-size-14);
+  }
+
+  .links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0;
+    list-style: none;
+  }
+
+  .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .photo :global(img) {
+      filter: brightness(0.86);
+    }
+  }
+
+  @media (width >= 40rem) {
+    .profile {
+      padding-block: var(--space-64) var(--space-80);
+    }
+
+    .text {
+      gap: var(--space-32);
+    }
+
+    .avatar {
+      width: 8rem;
+      height: 8rem;
+    }
+
+    .prose {
+      font-size: var(--font-size-18);
+      line-height: var(--line-height-prose);
+    }
+
+    .wide {
+      display: flex;
+    }
+
+    .narrow {
+      display: none;
+    }
+
+    .figure {
+      flex-direction: column;
+      gap: var(--space-12);
+      align-items: stretch;
+      width: calc((100% - var(--gutter)) / 2);
+    }
+
+    .photo {
+      width: 100%;
+    }
+  }
+
+  @media (width >= 57.5rem) {
+    .profile {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+    }
+
+    .text {
+      grid-column: span 2;
+    }
+
+    .figure {
+      width: auto;
+    }
+  }
+</style>

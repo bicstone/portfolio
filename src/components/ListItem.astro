@@ -1,0 +1,71 @@
+---
+import { formatMonthDay } from "../lib/date";
+import { LIST_THUMBNAIL } from "../lib/thumbnail";
+import Thumbnail from "./Thumbnail.astro";
+
+interface Props {
+  title: string;
+  url: string;
+  meta: string;
+  thumbnail: string | undefined;
+  date?: Date;
+}
+
+const { props } = Astro;
+const { title, url, meta, thumbnail, date } = props;
+---
+
+<a class="item" href={url} rel="external">
+  <span class="thumb">
+    <Thumbnail name={meta} size={LIST_THUMBNAIL} src={thumbnail} />
+  </span>
+  <span class="body">
+    <strong class="title">{title}</strong>
+    <span class="meta">
+      {date !== undefined && (
+        <time datetime={date.toISOString()}>{formatMonthDay(date)} ・ </time>
+      )}
+      {meta}
+    </span>
+  </span>
+</a>
+
+<style>
+  .item {
+    display: flex;
+    gap: 0.875rem;
+    align-items: flex-start;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .item:hover .title {
+    text-decoration: underline;
+  }
+
+  .thumb {
+    flex: none;
+    width: 7rem;
+    margin-top: var(--space-4);
+    overflow: hidden;
+    border-radius: var(--radius-6);
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+
+  .title {
+    font-size: var(--font-size-16);
+    line-height: 1.65;
+  }
+
+  .meta {
+    color: var(--color-text-sub);
+    font-size: var(--font-size-14);
+  }
+</style>

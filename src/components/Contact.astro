@@ -1,0 +1,132 @@
+---
+import Section from "./Section.astro";
+
+const FORM_URL = "https://forms.gle/kudrxkGxTy51v1zs5";
+
+const ACCOUNTS = [
+  { service: "X", handle: "@bicstone_me", url: "https://x.com/bicstone_me" },
+  {
+    service: "Instagram",
+    handle: "@bicstone_me",
+    url: "https://www.instagram.com/bicstone_me",
+  },
+  {
+    service: "Facebook",
+    handle: "@oishi.takanori",
+    url: "https://www.facebook.com/oishi.takanori",
+  },
+  {
+    service: "LinkedIn",
+    handle: "@bicstone",
+    url: "https://www.linkedin.com/in/bicstone",
+  },
+  {
+    service: "mixi2",
+    handle: "@bicstone",
+    url: "https://mixi.social/@bicstone",
+  },
+  {
+    service: "YOUTRUST",
+    handle: "@bicstone",
+    url: "https://youtrust.jp/users/bicstone",
+  },
+  { service: "Zenn", handle: "@bicstone", url: "https://zenn.dev/bicstone" },
+  {
+    service: "Speaker Deck",
+    handle: "@bicstone",
+    url: "https://speakerdeck.com/bicstone",
+  },
+  { service: "note", handle: "@bicstone", url: "https://note.com/bicstone" },
+  { service: "Qiita", handle: "@bicstone", url: "https://qiita.com/bicstone" },
+  {
+    service: "GitHub",
+    handle: "@bicstone",
+    url: "https://github.com/bicstone",
+  },
+  {
+    service: "npm",
+    handle: "@bicstone",
+    url: "https://www.npmjs.com/~bicstone",
+  },
+  {
+    service: "Bluesky",
+    handle: "@bicstone.me",
+    url: "https://bsky.app/profile/bicstone.me",
+  },
+  {
+    service: "Threads",
+    handle: "@bicstone_me",
+    url: "https://www.threads.net/@bicstone_me",
+  },
+  {
+    service: "Wantedly",
+    handle: "@bicstone",
+    url: "https://www.wantedly.com/id/bicstone",
+  },
+];
+---
+
+<Section id="contact" title="SNS・お問い合わせ">
+  <div class="form">
+    <p>登壇・取材・執筆・技術相談はフォームからお送りください。</p>
+    <a class="form-link" href={FORM_URL} rel="external">
+      お問い合わせフォームを開く
+    </a>
+  </div>
+  <ul class="accounts">
+    {ACCOUNTS.map(({ service, handle, url }) => (
+      <li>
+        <a class="account" href={url} rel="external me">
+          <strong class="service">{service}</strong>
+          <span class="handle">{handle}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  .form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.8;
+  }
+
+  .form-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .accounts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(8.25rem, 100%), 1fr));
+    gap: var(--space-4) var(--space-16);
+    padding: 0;
+    list-style: none;
+  }
+
+  .account {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 3.25rem;
+    color: inherit;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .account:hover .service {
+    text-decoration: underline;
+  }
+
+  .service {
+    font-size: var(--font-size-15);
+  }
+
+  .handle {
+    color: var(--color-text-sub);
+    font-size: var(--font-size-13);
+  }
+</style>
