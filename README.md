@@ -3,33 +3,11 @@
 ![GitHub Actionsによる本番環境へのデプロイの結果](https://github.com/bicstone/portfolio/actions/workflows/deploy-to-cloudflare.yml/badge.svg?branch=main)
 [![FOSSAによる依存関係のライセンススキャン結果](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fbicstone%2Fportfolio.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2Fbicstone%2Fportfolio?ref=badge_shield)
 
-2020年に作成したポートフォリオサイトです。
+2020年にGatsby.jsで作成したポートフォリオサイトです。2026年にAstroに移行しました。
 
 ## 構成
 
-Astroで生成した静的サイトをCloudflare Workers (Static Assets)で配信しています。ブラウザに配信するJavaScriptはありません。
-
-登壇の「次回」の表示や、ZennとnoteのRSSから取得する記事を最新に保つため、毎日0時30分(日本時間)に自動でビルドしてデプロイします。
-
-## 使用技術
-
-### 言語 / FW
-
-- TypeScript
-- Astro (JavaScriptを配信せずに静的サイトを生成できるため選定)
-
-### ツール
-
-- ESLint
-- Vitest
-- Prettier (フォーマットを自動化することで省力化)
-
-### CI / CDツール
-
-- lefthook (コミット前にlintと整形を自動で実行)
-- GitHub Actions (CI / CD)
-- FOSSA (ライセンスの管理)
-- Renovate (ライブラリ管理)
+Astroで生成した静的サイトをCloudflare Workers (Static Assets)で配信しています。JavaScriptは一切配信していません。
 
 ## タスクランナー
 
