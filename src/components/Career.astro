@@ -82,6 +82,7 @@ const LICENSES: Array<{ name: string; url?: string }> = [
     flex: none;
     width: 7rem;
     color: var(--color-text-sub);
+    text-align: right;
     font-size: var(--font-size-15);
     line-height: 1.8;
   }
@@ -113,6 +114,12 @@ const LICENSES: Array<{ name: string; url?: string }> = [
 
   .license {
     display: inline-block;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .license a {
+    color: inherit;
   }
 
   .license:not(:last-child)::after {

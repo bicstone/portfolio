@@ -2,11 +2,11 @@
 interface Props {
   title: string;
   id: string;
-  more?: { href: string; label: string };
+  moreHref?: string;
 }
 
 const { props } = Astro;
-const { title, id, more } = props;
+const { title, id, moreHref } = props;
 ---
 
 <section aria-labelledby={`${id}-heading`} class="section" id={id}>
@@ -14,9 +14,9 @@ const { title, id, more } = props;
     <h2 class="heading" id={`${id}-heading`}>
       {title}
     </h2>
-    {more !== undefined && (
-      <a class="more" href={more.href}>
-        {more.label}
+    {moreHref !== undefined && (
+      <a aria-label={`${title}をすべて見る`} class="more" href={moreHref}>
+        すべて見る
       </a>
     )}
   </div>

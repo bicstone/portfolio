@@ -6,9 +6,9 @@ const FORM_URL = "https://forms.gle/kudrxkGxTy51v1zs5";
 const ACCOUNTS = [
   { service: "X", handle: "@bicstone_me", url: "https://x.com/bicstone_me" },
   {
-    service: "LinkedIn",
-    handle: "@bicstone",
-    url: "https://www.linkedin.com/in/bicstone",
+    service: "Instagram",
+    handle: "@bicstone_me",
+    url: "https://www.instagram.com/bicstone_me",
   },
   {
     service: "Facebook",
@@ -16,18 +16,33 @@ const ACCOUNTS = [
     url: "https://www.facebook.com/oishi.takanori",
   },
   {
-    service: "GitHub",
+    service: "LinkedIn",
     handle: "@bicstone",
-    url: "https://github.com/bicstone",
+    url: "https://www.linkedin.com/in/bicstone",
   },
+  {
+    service: "mixi2",
+    handle: "@bicstone",
+    url: "https://mixi.social/@bicstone",
+  },
+  {
+    service: "YOUTRUST",
+    handle: "@bicstone",
+    url: "https://youtrust.jp/users/bicstone",
+  },
+  { service: "Zenn", handle: "@bicstone", url: "https://zenn.dev/bicstone" },
   {
     service: "Speaker Deck",
     handle: "@bicstone",
     url: "https://speakerdeck.com/bicstone",
   },
-  { service: "Zenn", handle: "@bicstone", url: "https://zenn.dev/bicstone" },
   { service: "note", handle: "@bicstone", url: "https://note.com/bicstone" },
   { service: "Qiita", handle: "@bicstone", url: "https://qiita.com/bicstone" },
+  {
+    service: "GitHub",
+    handle: "@bicstone",
+    url: "https://github.com/bicstone",
+  },
   {
     service: "npm",
     handle: "@bicstone",
@@ -44,21 +59,6 @@ const ACCOUNTS = [
     url: "https://www.threads.net/@bicstone_me",
   },
   {
-    service: "Instagram",
-    handle: "@bicstone_me",
-    url: "https://www.instagram.com/bicstone_me",
-  },
-  {
-    service: "mixi2",
-    handle: "@bicstone",
-    url: "https://mixi.social/@bicstone",
-  },
-  {
-    service: "YOUTRUST",
-    handle: "@bicstone",
-    url: "https://youtrust.jp/users/bicstone",
-  },
-  {
     service: "Wantedly",
     handle: "@bicstone",
     url: "https://www.wantedly.com/id/bicstone",
@@ -69,7 +69,7 @@ const ACCOUNTS = [
 <Section id="contact" title="SNS・お問い合わせ">
   <div class="form">
     <p>登壇・取材・執筆・技術相談はフォームからお送りください。</p>
-    <a class="form-button" href={FORM_URL}>
+    <a class="form-link" href={FORM_URL}>
       お問い合わせフォームを開く
     </a>
   </div>
@@ -89,25 +89,14 @@ const ACCOUNTS = [
   .form {
     display: flex;
     flex-direction: column;
-    gap: var(--space-24);
     align-items: flex-start;
     line-height: 1.8;
   }
 
-  .form-button {
+  .form-link {
     display: inline-flex;
     align-items: center;
-    min-height: 3rem;
-    padding-inline: 1.375rem;
-    border-radius: var(--radius-8);
-    background-color: var(--color-text);
-    color: var(--color-bg);
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  .form-button:hover {
-    text-decoration: underline;
+    min-height: 2.75rem;
   }
 
   .accounts {

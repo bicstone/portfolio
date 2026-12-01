@@ -58,11 +58,7 @@ const articles = pickByUrls(
   <main class="main">
     <Profile articleCount={articleCount} talkCount={talkCount} />
     <div class="sections">
-      <Section
-        id="talks"
-        more={{ href: "/talks", label: "登壇をすべて見る" }}
-        title="登壇"
-      >
+      <Section id="talks" moreHref="/talks" title="登壇">
         <ul class="talks">
           {featuredTalks.map((talk) => (
             <li>
@@ -71,11 +67,7 @@ const articles = pickByUrls(
           ))}
         </ul>
       </Section>
-      <Section
-        id="media"
-        more={{ href: "/media", label: "メディア掲載をすべて見る" }}
-        title="メディア掲載"
-      >
+      <Section id="media" moreHref="/media" title="メディア掲載">
         <ul class="list">
           {media.map(({ title, url, site, thumbnail }) => (
             <li>
@@ -89,11 +81,7 @@ const articles = pickByUrls(
           ))}
         </ul>
       </Section>
-      <Section
-        id="articles"
-        more={{ href: "/articles", label: "記事をすべて見る" }}
-        title="記事"
-      >
+      <Section id="articles" moreHref="/articles" title="記事">
         <ul class="list">
           {articles.map(({ title, url, site, thumbnail }) => (
             <li>
