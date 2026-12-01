@@ -23,8 +23,8 @@ const { title, description, showPolicyLink = true } = props;
 
 <style>
   .main {
-    max-width: var(--content-max-width);
+    max-width: calc(var(--content-max-width) + var(--page-padding) * 2);
     margin-inline: auto;
-    padding: var(--space-32) var(--space-16) 0;
+    padding: var(--space-32) var(--page-padding) 0;
   }
 </style>
