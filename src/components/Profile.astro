@@ -17,7 +17,7 @@ const { props } = Astro;
 const { articleCount, talkCount } = props;
 
 const ORIGIN =
-  "子どものころの工場見学で、効率のためにここまで考え抜くのかと心を打たれたのが、ものづくりを好きになったきっかけです。高専で機械を学び、建築業界の機械メーカーで設計の仕事をしたあと、2019年からWeb開発を仕事にしています。";
+  "子どものころの工場見学で、効率のために作業員の歩くルートまで考え抜くのかと心を打たれたのが、ものづくりを好きになったきっかけです。高専で機械を学び、建築業界の機械メーカーで設計の仕事をしたあと、2019年からWeb開発を仕事にしています。";
 const NOW =
   "現在はHRテックの会社で、自らも実装しながら開発チームをマネジメントし、プロセス改善とAI活用を進めています。";
 const OUTPUT = `エンジニアを目指したころ、Webで多くの人の発信に助けられました。今度は自分が誰かの助けになれたらと、仕事の傍ら発信を続け、記事は${String(articleCount)}本、登壇は${String(talkCount)}回になりました。`;
@@ -60,9 +60,9 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
       <p>{ORIGIN}</p>
       <p>
         {NOW}
-        {OUTPUT}
+        {VISION}
       </p>
-      <p>{VISION}</p>
+      <p>{OUTPUT}</p>
     </div>
     <p class="hobby wide">
       休みの日は、建築を見に歩いています。
@@ -74,8 +74,8 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
         <summary class="more-toggle">続きを読む</summary>
         <div class="more-body">
           <p>{ORIGIN}</p>
-          <p>{OUTPUT}</p>
           <p>{VISION}</p>
+          <p>{OUTPUT}</p>
           <p class="hobby">
             休みの日は、建築を見に歩いています。
             <a href="https://www.instagram.com/bicstone_me/">Instagram</a>
@@ -110,7 +110,7 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
         </li>
         <li>
           <a class="link" href="#contact">
-            お問い合わせ
+            SNS・お問い合わせ
           </a>
         </li>
       </ul>
@@ -202,6 +202,7 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
     color: var(--color-text-sub);
     font-size: var(--font-size-15);
     line-height: 1.8;
+    text-wrap: wrap;
   }
 
   .more-toggle {
