@@ -3,6 +3,9 @@ name: Deploy to Cloudflare Workers (main)
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "30 0 * * *"
+      timezone: "Asia/Tokyo"
   workflow_dispatch:
 
 concurrency:
