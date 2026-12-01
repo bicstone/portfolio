@@ -38,11 +38,3 @@ export const groupByYear = <T>(
   }
   return [...groups].map(([year, grouped]) => ({ year, items: grouped }));
 };
-
-export const countFullYears = (from: Date, to: Date): number => {
-  const start = toJstParts(from);
-  const end = toJstParts(to);
-  const beforeAnniversary =
-    `${end.month}${end.day}` < `${start.month}${start.day}`;
-  return Number(end.year) - Number(start.year) - Number(beforeAnniversary);
-};

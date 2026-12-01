@@ -1,31 +1,28 @@
 :root {
   color-scheme: light dark;
 
-  /*
-   * 色の値は、デジタル庁デザインシステムのデザイントークンに基づく。
-   * MIT License, Copyright (c) 2023 デジタル庁
-   * https://github.com/digital-go-jp/design-tokens/blob/a96c66793fef07af96b16f5e87f688a263b66df0/LICENSE
-   */
-  --color-bg: light-dark(#ffffff, #1a1a1a);
-  --color-text: light-dark(#1a1a1a, #f2f2f2);
-  --color-text-sub: light-dark(#4d4d4d, #b3b3b3);
-  --color-key: light-dark(#197a4b, #71c598);
-  --color-on-key: light-dark(#ffffff, #1a1a1a);
+  --color-bg: light-dark(#f6f8f5, #1d1a18);
+  --color-text: light-dark(#1a1512, #f3efe9);
+  --color-text-sub: light-dark(#555b52, #b9b3aa);
+  --color-key: light-dark(#375a2b, #b6d2ac);
   --color-border: light-dark(#949494, #666666);
-  --color-divider: light-dark(#cccccc, #4d4d4d);
-  --color-grid: light-dark(#e6f5ec, #08351f);
-  --color-thumb: light-dark(#115a36, #0c472a);
-  --color-on-thumb: light-dark(#ffffff, #f2f2f2);
+  --color-divider: light-dark(#d5dbd2, #3a3532);
+  --color-thumb: light-dark(#e3e8e0, #2b2724);
+  --color-on-thumb: var(--color-text-sub);
+  --color-avatar: #dee6db;
   --color-focus-ring: #ffd43d;
   --color-focus-outline: #000000;
   --color-focus-text: #000000;
 
   --font-family: "BIZ UDPGothic", system-ui, sans-serif;
 
+  --font-size-13: 0.8125rem;
   --font-size-14: 0.875rem;
+  --font-size-15: 0.9375rem;
   --font-size-16: 1rem;
   --font-size-18: 1.125rem;
   --font-size-20: 1.25rem;
+  --font-size-22: 1.375rem;
   --font-size-24: 1.5rem;
   --font-size-28: 1.75rem;
   --font-size-32: 2rem;
@@ -36,7 +33,8 @@
   --line-height-dense: 1.3;
   --line-height-display: 1.4;
   --line-height-heading: 1.5;
-  --line-height-body: 1.7;
+  --line-height-body: 1.9;
+  --line-height-prose: 2.1;
 
   --space-4: 0.25rem;
   --space-8: 0.5rem;
@@ -47,6 +45,14 @@
   --space-48: 3rem;
   --space-64: 4rem;
   --space-80: 5rem;
+  --space-88: 5.5rem;
 
-  --content-max-width: 70rem;
+  --radius-6: 0.375rem;
+  --radius-8: 0.5rem;
+  --radius-12: 0.75rem;
+
+  --gutter: 1.75rem;
+  --page-padding: clamp(1.25rem, 5vw, 3.5rem);
+
+  --content-max-width: 60rem;
 }

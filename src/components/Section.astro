@@ -1,64 +1,54 @@
 ---
-import Icon from "./Icon.astro";
-
 interface Props {
   title: string;
-  id?: string;
-  more?: { href: string; label: string };
+  id: string;
+  moreHref?: string;
 }
 
 const { props } = Astro;
-const { title, id, more } = props;
+const { title, id, moreHref } = props;
 ---
 
-<section class="section" id={id}>
-  <h2 class="heading">{title}</h2>
+<section aria-labelledby={`${id}-heading`} class="section" id={id}>
+  <div class="header">
+    <h2 class="heading" id={`${id}-heading`}>
+      {title}
+    </h2>
+    {moreHref !== undefined && (
+      <a aria-label={`${title}をすべて見る`} class="more" href={moreHref}>
+        すべて見る
+      </a>
+    )}
+  </div>
   <slot />
-  {more !== undefined && (
-    <a class="more" href={more.href}>
-      {more.label}
-      <Icon name="arrow_forward" size={20} />
-    </a>
-  )}
 </section>
 
 <style>
   .section {
-    margin-top: var(--space-48);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    min-width: 0;
+  }
+
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-16);
+    align-items: baseline;
+    justify-content: space-between;
   }
 
   .heading {
-    margin-bottom: var(--space-16);
-    border-bottom: 2px solid var(--color-text);
-    font-size: var(--font-size-24);
+    font-size: var(--font-size-22);
     line-height: var(--line-height-heading);
+    letter-spacing: 0.06em;
   }
 
   .more {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    min-height: 3rem;
-    margin-top: var(--space-24);
-    border-top: 1px solid var(--color-border);
-    border-bottom: 1px solid var(--color-border);
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  @media (width >= 64rem) {
-    .section {
-      margin-top: var(--space-64);
-    }
-
-    .heading {
-      margin-bottom: var(--space-24);
-      font-size: var(--font-size-32);
-    }
-
-    .more {
-      min-height: 3.5rem;
-      margin-top: var(--space-32);
-    }
+    min-height: 2.75rem;
+    font-size: var(--font-size-15);
   }
 </style>

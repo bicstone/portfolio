@@ -20,7 +20,7 @@ const { title, url, meta, thumbnail, date } = props;
     <Thumbnail name={meta} size={LIST_THUMBNAIL} src={thumbnail} />
   </span>
   <span class="body">
-    <span class="title">{title}</span>
+    <strong class="title">{title}</strong>
     <span class="meta">
       {date !== undefined && (
         <time datetime={date.toISOString()}>{formatMonthDay(date)} ・ </time>
@@ -33,8 +33,10 @@ const { title, url, meta, thumbnail, date } = props;
 <style>
   .item {
     display: flex;
-    gap: var(--space-12);
-    color: var(--color-text);
+    gap: 0.875rem;
+    align-items: flex-start;
+    min-width: 0;
+    color: inherit;
     text-decoration: none;
   }
 
@@ -43,25 +45,27 @@ const { title, url, meta, thumbnail, date } = props;
   }
 
   .thumb {
-    flex: 0 0 7.5rem;
-    align-self: flex-start;
+    flex: none;
+    width: 7rem;
+    margin-top: var(--space-4);
+    overflow: hidden;
+    border-radius: var(--radius-6);
   }
 
   .body {
     display: flex;
-    flex: 1 1 auto;
     flex-direction: column;
+    gap: 0.125rem;
     min-width: 0;
   }
 
   .title {
-    font-weight: 700;
-    line-height: var(--line-height-heading);
+    font-size: var(--font-size-16);
+    line-height: 1.65;
   }
 
   .meta {
     color: var(--color-text-sub);
     font-size: var(--font-size-14);
-    line-height: var(--line-height-heading);
   }
 </style>
