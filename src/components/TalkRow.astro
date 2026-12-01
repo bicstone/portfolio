@@ -1,0 +1,96 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import { formatMonthDay } from "../lib/date";
+import { LIST_THUMBNAIL } from "../lib/thumbnail";
+import TalkLinks from "./TalkLinks.astro";
+import Thumbnail from "./Thumbnail.astro";
+
+interface Props {
+  talk: CollectionEntry<"talks">;
+  upcoming: boolean;
+}
+
+const { props } = Astro;
+const {
+  talk: { data },
+  upcoming,
+} = props;
+const { title, date, role, event, slides, video, thumbnail } = data;
+
+const heading = title ?? event.name;
+const monthDay = formatMonthDay(date);
+const meta = title === undefined ? monthDay : `${monthDay} ・ ${event.name}`;
+const roleLabel = role === "organizer" ? "運営" : undefined;
+const label = upcoming ? "次回" : roleLabel;
+---
+
+<div class="talk">
+  <a
+    aria-hidden="true"
+    class="thumb"
+    href={event.url}
+    rel="external"
+    tabindex="-1"
+  >
+    <Thumbnail name={event.name} size={LIST_THUMBNAIL} src={thumbnail} />
+  </a>
+  <div class="body">
+    {label !== undefined && <span class="label">{label}</span>}
+    <a class="title" href={event.url} rel="external">
+      {heading}
+    </a>
+    <time class="meta" datetime={date.toISOString()}>
+      {meta}
+    </time>
+    <TalkLinks slides={slides} video={video} />
+  </div>
+</div>
+
+<style>
+  .talk {
+    display: flex;
+    gap: 0.875rem;
+    align-items: flex-start;
+  }
+
+  .thumb {
+    display: block;
+    flex: none;
+    width: 7rem;
+    margin-top: var(--space-4);
+    overflow: hidden;
+    border-radius: var(--radius-6);
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+
+  .label {
+    color: var(--color-text-sub);
+    font-size: var(--font-size-14);
+    font-weight: 700;
+  }
+
+  .title {
+    color: inherit;
+    font-size: var(--font-size-16);
+    font-weight: 700;
+    line-height: 1.65;
+    text-decoration: none;
+  }
+
+  .title:hover,
+  .thumb:hover + .body .title {
+    text-decoration: underline;
+  }
+
+  .meta {
+    color: var(--color-text-sub);
+    font-size: var(--font-size-14);
+  }
+</style>

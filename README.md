@@ -1,53 +1,20 @@
-# Oishi Takanori (@bicstone) ポートフォリオ
+# Oishi Takanori (@bicstone)ポートフォリオ
 
-![GitHub Actions による本番環境へのデプロイの結果](https://github.com/bicstone/portfolio/actions/workflows/deploy-to-cloudflare.yml/badge.svg?branch=main)
+![GitHub Actionsによる本番環境へのデプロイの結果](https://github.com/bicstone/portfolio/actions/workflows/deploy-to-cloudflare.yml/badge.svg?branch=main)
 [![FOSSAによる依存関係のライセンススキャン結果](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fbicstone%2Fportfolio.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2Fbicstone%2Fportfolio?ref=badge_shield)
-[![Javascript Standard Style を採用しています](https://img.shields.io/badge/code_style-standard-brightgreen.svg)](https://standardjs.com)
 
-2020 年に作成したポートフォリオサイトです。
+2020年にGatsby.jsで作成したポートフォリオサイトです。2026年にAstroに移行しました。
 
 ## 構成
 
-Gatsby.js + Cloudflare Workers (Static Assets) を用いた Jamstack 構成としました。
-
-## 使用技術
-
-### 言語 / FW
-
-- TypeScript (strict モード)
-- React.js
-- Gatsby.js (プラグインを活用し高速に構築ができるため選定)
-- MUI material (一覧性の高いダッシュボード風のデザインにするため選定)
-- Emotion
-- React Virtuoso
-
-### ツール
-
-- Webpack
-- Babel
-- ESLint
-- prettier (フォーマットを自動化することで省力化)
-- graphql-code-generator (型を自動生成することで省力化)
-
-### CI / CD ツール
-
-- husky (ローカル環境での CI)
-- GitHub Actions (CI / CD)
-- FOSSA (ライセンスの管理)
-- Renovate (ライブラリ管理)
-
-### その他
-
-- Google Tag Manager
-- Google Analytics
-- Sentry
+Astroで生成した静的サイトをCloudflare Workers (Static Assets)で配信しています。JavaScriptは一切配信していません。
 
 ## タスクランナー
 
 ### ローカルサーバーを立ち上げ
 
 ```shell
-pnpm run develop
+pnpm run dev
 ```
 
 ### プロダクションビルド
@@ -60,13 +27,7 @@ pnpm run build
 
 ```shell
 pnpm run build
-pnpm run serve
-```
-
-### キャッシュのクリア
-
-```shell
-pnpm run clean
+pnpm run preview
 ```
 
 ### リンターによる静的解析
@@ -81,26 +42,38 @@ pnpm run lint
 pnpm run lint:fix
 ```
 
-### TypeScript による型検証
+### フォーマッターによる検証
+
+```shell
+pnpm run format
+```
+
+### フォーマッターによる検証(自動修正モード)
+
+```shell
+pnpm run format:fix
+```
+
+### TypeScriptによる型検証
 
 ```shell
 pnpm run typecheck
 ```
 
-### GraphQL の型情報を取り込む
+### テスト
 
 ```shell
-pnpm run graphql
+pnpm run test
 ```
 
-### Cloudflare Workers でのローカル配信
+### Cloudflare Workersでのローカル配信
 
 ```shell
 pnpm run build
 pnpm run cloudflare:dev
 ```
 
-### Cloudflare Workers への deploy
+### Cloudflare Workersへのdeploy
 
 ```shell
 pnpm run cloudflare:deploy
@@ -108,20 +81,10 @@ pnpm run cloudflare:deploy
 
 ## 動作対象ブラウザ
 
-package.json の browserslist を参照
-
-## Submodule について
-
-`content` ディレクトリ及び `static` ディレクトリは、著作権などが複雑になるのを避けるため、非公開リポジトリで管理しています。
-
-`content` は `content-sample` ディレクトリをコピーして作成してください。
-
-`static` は空のディレクトリを作成してください。
+Viteの既定値(Baseline Widely Available)に従います。
 
 ## ライセンス
 
-- ディレクトリ内に LICENSE ファイルがある場合、そのライセンスに従います。
-- Git Submodule で参照しているプライベートリポジトリは [ライセンスなし(未公開)](https://choosealicense.com/no-permission/) です。
-- その他は MIT License
+MIT License
 
 [![FOSSAによる依存関係のライセンス集計](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fbicstone%2Fportfolio.svg?type=large)](https://app.fossa.com/projects/git%2Bgithub.com%2Fbicstone%2Fportfolio?ref=badge_large)

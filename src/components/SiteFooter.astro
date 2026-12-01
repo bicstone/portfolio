@@ -1,0 +1,94 @@
+---
+import { Image } from "astro:assets";
+
+import { BANNER_SIZE, HAPPY_BUSY_BANNER } from "../lib/banner";
+
+interface Props {
+  showPolicyLink?: boolean;
+}
+
+const { props } = Astro;
+const { showPolicyLink = true } = props;
+---
+
+<footer class="footer">
+  <div class="inner">
+    <small>© 2026 Oishi Takanori</small>
+    <ul class="links">
+      <li>
+        <a class="link" href="/rss.xml">
+          RSS
+        </a>
+      </li>
+      {showPolicyLink && (
+        <li>
+          <a class="link" href="/policy">
+            サイトポリシー
+          </a>
+        </li>
+      )}
+    </ul>
+    <div class="banner">
+      <a
+        class="banner-link"
+        href="https://sites.google.com/view/happy-busy/"
+        rel="external"
+      >
+        <Image
+          alt="時間のないサイト運営者リング"
+          height={BANNER_SIZE.height}
+          src={HAPPY_BUSY_BANNER}
+          width={BANNER_SIZE.width}
+        />
+      </a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: var(--space-88);
+  }
+
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-24);
+    align-items: center;
+    justify-content: space-between;
+    max-width: calc(var(--content-max-width) + var(--page-padding) * 2);
+    margin-inline: auto;
+    padding: 0 var(--page-padding) var(--space-48);
+    color: var(--color-text-sub);
+    font-size: var(--font-size-14);
+  }
+
+  small {
+    font-size: inherit;
+  }
+
+  .links {
+    display: flex;
+    gap: var(--space-24);
+    padding: 0;
+    list-style: none;
+  }
+
+  .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: inherit;
+  }
+
+  .banner {
+    display: flex;
+    flex-basis: 100%;
+    justify-content: center;
+    margin-top: var(--space-16);
+  }
+
+  .banner-link {
+    display: block;
+  }
+</style>

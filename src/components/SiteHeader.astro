@@ -1,0 +1,68 @@
+---
+import { Image } from "astro:assets";
+
+import { HEADER_AVATAR_SIZE, PROFILE_IMAGES } from "../lib/profile";
+---
+
+<header class="header">
+  <a class="home" href="/">
+    <span class="avatar">
+      <Image
+        alt=""
+        height={HEADER_AVATAR_SIZE.width}
+        sizes={HEADER_AVATAR_SIZE.sizes}
+        src={PROFILE_IMAGES.avatar}
+        width={HEADER_AVATAR_SIZE.width}
+        widths={HEADER_AVATAR_SIZE.widths}
+      />
+    </span>
+    <span class="name">大石 貴則</span>
+    <span class="handle">@bicstone</span>
+  </a>
+</header>
+
+<style>
+  .header {
+    max-width: calc(var(--content-max-width) + var(--page-padding) * 2);
+    margin-inline: auto;
+    padding: var(--space-24) var(--page-padding) 0;
+  }
+
+  .home {
+    display: inline-flex;
+    gap: var(--space-12);
+    align-items: center;
+    min-height: 2.75rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .home:hover .name {
+    text-decoration: underline;
+  }
+
+  .name {
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .handle {
+    color: var(--color-text-sub);
+    font-size: var(--font-size-14);
+  }
+
+  .avatar {
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    overflow: hidden;
+    border-radius: 50%;
+    background-color: var(--color-avatar);
+  }
+
+  .avatar :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

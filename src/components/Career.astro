@@ -1,0 +1,134 @@
+---
+import Section from "./Section.astro";
+
+const HISTORY = [
+  {
+    year: "2025",
+    title: "開発チームのマネジメント",
+    detail: "HRテック企業で、自らも開発しながらプロセス改善とAI活用を推進",
+  },
+  {
+    year: "2021",
+    title: "物流SaaSのWebエンジニア",
+    detail: "産業DXの企業で、物流SaaSを開発",
+  },
+  {
+    year: "2019",
+    title: "Webエンジニアに転向",
+    detail: "受託開発会社で、求人サイトやMaaSを開発",
+  },
+  {
+    year: "2017",
+    title: "機械設計エンジニア",
+    detail: "機械メーカーで、建築業界向けの機械を設計",
+  },
+  {
+    year: "2007",
+    title: "初めてのホームページ",
+    detail: "誰でも発信でき、人やビジネスを動かせるWebの力に惹かれる",
+  },
+];
+
+const LICENSES: Array<{ name: string; url?: string }> = [
+  {
+    name: "Certified ScrumMaster",
+    url: "https://certification.scrumalliance.org/accounts/1448098-takanori-oishi/certifications/1691057-csm",
+  },
+  { name: "情報処理安全確保支援士試験 合格" },
+  { name: "応用情報技術者" },
+  { name: "第二種電気工事士" },
+];
+---
+
+<Section id="career" title="経歴">
+  <dl class="rows">
+    {HISTORY.map(({ year, title, detail }) => (
+      <div class="row">
+        <dt class="label">{year}</dt>
+        <dd class="content">
+          <strong class="title">{title}</strong>
+          <span class="detail">{detail}</span>
+        </dd>
+      </div>
+    ))}
+    <div class="row">
+      <dt class="label">資格</dt>
+      <dd class="content">
+        <ul class="licenses">
+          {LICENSES.map(({ name, url }) => (
+            <li class="license">
+              {url === undefined ? (
+                name
+              ) : (
+                <a href={url} rel="external">
+                  {name}
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </dd>
+    </div>
+  </dl>
+</Section>
+
+<style>
+  .rows {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+  }
+
+  .row {
+    display: flex;
+    gap: 0.875rem;
+  }
+
+  .label {
+    flex: none;
+    width: 7rem;
+    color: var(--color-text-sub);
+    text-align: right;
+    font-size: var(--font-size-15);
+    line-height: 1.8;
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .title {
+    font-size: var(--font-size-16);
+    line-height: 1.7;
+  }
+
+  .detail {
+    color: var(--color-text-sub);
+    font-size: var(--font-size-15);
+    line-height: 1.7;
+  }
+
+  .licenses {
+    padding: 0;
+    font-size: var(--font-size-15);
+    line-height: 1.8;
+    list-style: none;
+  }
+
+  .license {
+    display: inline-block;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .license a {
+    color: inherit;
+  }
+
+  .license:not(:last-child)::after {
+    content: "・";
+  }
+</style>
