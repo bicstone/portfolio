@@ -35,7 +35,7 @@ const years = groupByYear(items, (item) => item.date);
       <ul class="list">
         {grouped.map(({ title, url, date, meta }) => (
           <li>
-            <a class="item" href={url}>
+            <a class="item" href={url} rel="external">
               <time class="date" datetime={date.toISOString()}>
                 {formatMonthDay(date)}
               </time>

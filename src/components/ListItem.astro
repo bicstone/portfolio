@@ -15,7 +15,7 @@ const { props } = Astro;
 const { title, url, meta, thumbnail, date } = props;
 ---
 
-<a class="item" href={url}>
+<a class="item" href={url} rel="external">
   <span class="thumb">
     <Thumbnail name={meta} size={LIST_THUMBNAIL} src={thumbnail} />
   </span>
