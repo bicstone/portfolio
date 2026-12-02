@@ -4,105 +4,55 @@ import { toHomeContents } from "./home";
 import type { Output } from "./outputs";
 import type { Talk } from "./talks";
 
-const NOW = new Date("2026-06-01T00:00:00Z");
+interface TalkEntry {
+  data: Pick<Talk, "role" | "date" | "featured">;
+}
 
-const talk = (
-  overrides: Partial<Pick<Talk, "role" | "date" | "featured">> = {},
-): { data: Pick<Talk, "role" | "date" | "featured"> } => ({
-  data: {
-    role: "speaker",
-    date: new Date("2026-01-01T00:00:00Z"),
-    featured: false,
-    ...overrides,
-  },
+const NOW = new Date("2026-06-01T00:00:00Z");
+const PAST = new Date("2026-01-01T00:00:00Z");
+const FUTURE = new Date("2026-07-01T00:00:00Z");
+
+const talk = (data: Partial<TalkEntry["data"]> = {}): TalkEntry => ({
+  data: { role: "speaker", date: PAST, featured: false, ...data },
 });
 
 const output = (
   category: Output["category"],
   url: string,
-  date: Date,
+  date: Date = PAST,
 ): Output => ({ title: url, url, date, meta: "Meta", category });
 
+// 件数の数え方や抽出の細かい条件は talks.test.ts と outputs.test.ts で確かめる
 describe(toHomeContents, () => {
-  it("counts the past talks as a speaker", () => {
+  it("builds the contents of the home page from the talks and the outputs", () => {
     expect.hasAssertions();
 
-    const pastTalks = [talk()];
+    const featuredTalk = talk({ featured: true });
+    const pastTalks = [featuredTalk];
+    const articles = [output("articles", "https://example.com/article")];
+    const media = output("media", "https://example.com/media");
 
-    const { talkCount } = toHomeContents({
-      talks: [
-        ...pastTalks,
-        talk({ role: "organizer" }),
-        talk({ date: new Date("2026-07-01T00:00:00Z") }),
-      ],
-      outputs: [],
-      featuredArticleUrls: [],
-      now: NOW,
+    expect(
+      toHomeContents({
+        talks: [...pastTalks, talk({ date: FUTURE })],
+        outputs: [
+          ...articles,
+          media,
+          output("talks", "https://example.com/talk"),
+        ],
+        featuredArticleUrls: articles.map(({ url }) => url),
+        now: NOW,
+      }),
+    ).toStrictEqual({
+      talkCount: pastTalks.length,
+      articleCount: articles.length,
+      featuredTalks: [featuredTalk],
+      media: [media],
+      featuredArticles: articles,
     });
-
-    expect(talkCount).toBe(pastTalks.length);
   });
 
-  it("returns the featured talks from newest to oldest", () => {
-    expect.hasAssertions();
-
-    const older = talk({
-      date: new Date("2025-01-01T00:00:00Z"),
-      featured: true,
-    });
-    const newer = talk({
-      date: new Date("2026-01-01T00:00:00Z"),
-      featured: true,
-    });
-
-    const { featuredTalks } = toHomeContents({
-      talks: [older, talk(), newer],
-      outputs: [],
-      featuredArticleUrls: [],
-      now: NOW,
-    });
-
-    expect(featuredTalks).toStrictEqual([newer, older]);
-  });
-
-  it("counts the articles in the same way as the articles page", () => {
-    expect.hasAssertions();
-
-    const articles = [
-      output("articles", "https://example.com/1", NOW),
-      output("articles", "https://example.com/2", NOW),
-    ];
-
-    const { articleCount } = toHomeContents({
-      talks: [],
-      outputs: [
-        ...articles,
-        output("media", "https://example.com/3", NOW),
-        output("talks", "https://example.com/4", NOW),
-      ],
-      featuredArticleUrls: [],
-      now: NOW,
-    });
-
-    expect(articleCount).toBe(articles.length);
-  });
-
-  it("returns only the media outputs", () => {
-    expect.hasAssertions();
-
-    const media = output("media", "https://example.com/media", NOW);
-
-    const contents = toHomeContents({
-      talks: [],
-      outputs: [output("articles", "https://example.com/1", NOW), media],
-      featuredArticleUrls: [],
-      now: NOW,
-    });
-
-    expect(contents.media).toStrictEqual([media]);
-  });
-
-  it("returns the featured articles from newest to oldest", () => {
+  it("sorts the featured articles from newest to oldest, not in the order of the URLs", () => {
     expect.hasAssertions();
 
     const older = output(
@@ -110,16 +60,11 @@ describe(toHomeContents, () => {
       "https://example.com/older",
       new Date("2025-01-01T00:00:00Z"),
     );
-    const newer = output(
-      "articles",
-      "https://example.com/newer",
-      new Date("2026-01-01T00:00:00Z"),
-    );
-    const notFeatured = output("articles", "https://example.com/other", NOW);
+    const newer = output("articles", "https://example.com/newer");
 
     const { featuredArticles } = toHomeContents({
       talks: [],
-      outputs: [notFeatured, older, newer],
+      outputs: [older, newer],
       featuredArticleUrls: [older.url, newer.url],
       now: NOW,
     });
@@ -132,7 +77,7 @@ describe(toHomeContents, () => {
     expect(() =>
       toHomeContents({
         talks: [],
-        outputs: [output("media", "https://example.com/media", NOW)],
+        outputs: [output("media", "https://example.com/media")],
         featuredArticleUrls: ["https://example.com/media"],
         now: NOW,
       }),

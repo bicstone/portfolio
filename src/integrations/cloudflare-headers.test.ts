@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  collectStyleHashes,
   extractInlineStyles,
   formatHeaderRules,
   hasExternalStylesheet,
@@ -8,7 +9,25 @@ import {
 } from "./cloudflare-headers";
 
 const CLOUDFLARE_LINE_LIMIT = 2000;
+const CLOUDFLARE_RULE_LIMIT = 100;
+const TOO_LONG_LINE = 2001;
 const TOO_MANY_RULES = 101;
+const HEADER_LINE_PREFIX = "  X-Long: ";
+
+const createRules = (
+  count: number,
+): Array<{ pattern: string; headers: Record<string, string> }> =>
+  Array.from({ length: count }, (_, index) => ({
+    pattern: `/${String(index)}`,
+    headers: { "X-Frame-Options": "DENY" },
+  }));
+
+const createRuleWithLine = (
+  length: number,
+): { pattern: string; headers: Record<string, string> } => ({
+  pattern: "/*",
+  headers: { "X-Long": "a".repeat(length - HEADER_LINE_PREFIX.length) },
+});
 
 describe(extractInlineStyles, () => {
   it("returns the content of every style element as is", () => {
@@ -65,6 +84,38 @@ describe(toCspHash, () => {
   });
 });
 
+describe(collectStyleHashes, () => {
+  it("returns the hashes of the inline styles without duplicates, in a fixed order", () => {
+    expect.hasAssertions();
+
+    const pages = [
+      { file: "a.html", html: "<style>a{}</style><style>b{}</style>" },
+      { file: "b.html", html: "<style>b{}</style>" },
+    ];
+
+    expect(collectStyleHashes(pages)).toStrictEqual(
+      [toCspHash("a{}"), toCspHash("b{}")].toSorted(),
+    );
+  });
+
+  it("throws with the file name when a page links an external stylesheet", () => {
+    expect.hasAssertions();
+    expect(() =>
+      collectStyleHashes([
+        { file: "a.html", html: "<style>a{}</style>" },
+        { file: "b.html", html: '<link rel="stylesheet" href="/b.css">' },
+      ]),
+    ).toThrow("b.html links an external stylesheet");
+  });
+
+  it("throws when no page has an inline style", () => {
+    expect.hasAssertions();
+    expect(() =>
+      collectStyleHashes([{ file: "a.html", html: "<p>hello</p>" }]),
+    ).toThrow("No inline style found");
+  });
+});
+
 describe(formatHeaderRules, () => {
   it("formats the rules in the Cloudflare _headers syntax", () => {
     expect.hasAssertions();
@@ -85,27 +136,26 @@ describe(formatHeaderRules, () => {
     );
   });
 
+  it("accepts the rules up to the Cloudflare limits", () => {
+    expect.hasAssertions();
+    expect(() =>
+      formatHeaderRules([createRuleWithLine(CLOUDFLARE_LINE_LIMIT)]),
+    ).not.toThrow();
+    expect(() =>
+      formatHeaderRules(createRules(CLOUDFLARE_RULE_LIMIT)),
+    ).not.toThrow();
+  });
+
   it("throws when a line exceeds the Cloudflare limit of 2,000 characters", () => {
     expect.hasAssertions();
     expect(() =>
-      formatHeaderRules([
-        {
-          pattern: "/*",
-          headers: { "X-Long": "a".repeat(CLOUDFLARE_LINE_LIMIT) },
-        },
-      ]),
-    ).toThrow("exceeds 2000 characters");
+      formatHeaderRules([createRuleWithLine(TOO_LONG_LINE)]),
+    ).toThrow("exceeds 2000 characters (2001)");
   });
 
   it("throws when there are more rules than the Cloudflare limit of 100", () => {
     expect.hasAssertions();
-
-    const rules = Array.from({ length: TOO_MANY_RULES }, (_, index) => ({
-      pattern: `/${String(index)}`,
-      headers: { "X-Frame-Options": "DENY" },
-    }));
-
-    expect(() => formatHeaderRules(rules)).toThrow(
+    expect(() => formatHeaderRules(createRules(TOO_MANY_RULES))).toThrow(
       "up to 100 rules, but got 101",
     );
   });

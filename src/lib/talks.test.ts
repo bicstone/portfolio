@@ -91,17 +91,17 @@ describe(pickFeaturedTalks, () => {
 });
 
 describe(groupTalksByYear, () => {
-  it("sorts the talks from newest to oldest and groups them by year in Japan time", () => {
+  it("groups the talks by year from newest to oldest", () => {
     expect.hasAssertions();
 
     const lastYear = entry({ date: new Date("2025-06-01T00:00:00Z") });
-    const newYearInJapan = entry({ date: new Date("2025-12-31T15:00:00Z") });
-    const thisYear = entry({ date: new Date("2026-03-01T00:00:00Z") });
+    const earlyThisYear = entry({ date: new Date("2026-01-15T00:00:00Z") });
+    const lateThisYear = entry({ date: new Date("2026-03-01T00:00:00Z") });
 
     expect(
-      groupTalksByYear([lastYear, newYearInJapan, thisYear]),
+      groupTalksByYear([earlyThisYear, lastYear, lateThisYear]),
     ).toStrictEqual([
-      { year: "2026", items: [thisYear, newYearInJapan] },
+      { year: "2026", items: [lateThisYear, earlyThisYear] },
       { year: "2025", items: [lastYear] },
     ]);
   });

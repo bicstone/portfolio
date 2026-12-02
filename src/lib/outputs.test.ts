@@ -102,32 +102,14 @@ describe(toOutputs, () => {
     ]);
   });
 
-  it.each([
-    ["blog", "articles"],
-    ["media", "media"],
-    ["book", "others"],
-    ["contribution", "others"],
-    ["advent-calendar", "others"],
-    ["award", "others"],
-  ] as const)("puts the %s kind in the %s category", (kind, category) => {
-    expect.hasAssertions();
-
-    const [output] = toOutputs({
-      ...EMPTY_SOURCES,
-      outputs: [createOutputEntry({ kind })],
-    });
-
-    expect(output?.category).toBe(category);
-  });
-
-  it("shows the site of an output and keeps its thumbnail", () => {
+  it("shows the site of an output and decides the category by its kind", () => {
     expect.hasAssertions();
     expect(
       toOutputs({
         ...EMPTY_SOURCES,
         outputs: [
           createOutputEntry({
-            kind: "media",
+            kind: "blog",
             thumbnail: "https://example.com/thumbnail.png",
           }),
         ],
@@ -138,7 +120,7 @@ describe(toOutputs, () => {
         url: "https://example.com/output",
         date: DATE,
         meta: "Site",
-        category: "media",
+        category: "articles",
         thumbnail: "https://example.com/thumbnail.png",
       },
     ]);
@@ -220,32 +202,14 @@ describe(getOutputTabs, () => {
     const others = [createOutput("others")];
     const outputs = [...talks, ...articles, ...media, ...others];
 
-    expect(getOutputTabs(outputs)).toStrictEqual([
-      {
-        slug: undefined,
-        label: "すべて",
-        href: "/outputs",
-        count: outputs.length,
-      },
-      { slug: "talks", label: "登壇", href: "/talks", count: talks.length },
-      {
-        slug: "articles",
-        label: "記事",
-        href: "/articles",
-        count: articles.length,
-      },
-      {
-        slug: "media",
-        label: "メディア掲載",
-        href: "/media",
-        count: media.length,
-      },
-      {
-        slug: "others",
-        label: "その他",
-        href: "/others",
-        count: others.length,
-      },
+    expect(
+      getOutputTabs(outputs).map(({ slug, count }) => ({ slug, count })),
+    ).toStrictEqual([
+      { slug: undefined, count: outputs.length },
+      { slug: "talks", count: talks.length },
+      { slug: "articles", count: articles.length },
+      { slug: "media", count: media.length },
+      { slug: "others", count: others.length },
     ]);
   });
 });

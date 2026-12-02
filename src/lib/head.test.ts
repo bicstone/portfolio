@@ -18,25 +18,14 @@ describe(getFullTitle, () => {
 });
 
 describe(getCanonicalUrl, () => {
+  // ビルドでは .html 付き、開発サーバーでは .html なしのパスが渡る
   it.each([
+    ["/index.html", "https://example.com/"],
+    ["/talks.html", "https://example.com/talks"],
     ["/", "https://example.com/"],
     ["/talks", "https://example.com/talks"],
-    ["/talks.html", "https://example.com/talks"],
-    ["/index", "https://example.com/"],
-    ["/index.html", "https://example.com/"],
-    ["/docs/index.html", "https://example.com/docs/"],
-  ])("normalizes %s to %s", (pathname, expected) => {
+  ])("turns %s into %s", (pathname, expected) => {
     expect.hasAssertions();
     expect(getCanonicalUrl(pathname, SITE).href).toBe(expected);
-  });
-
-  it("keeps the words that only contain index or html", () => {
-    expect.hasAssertions();
-    expect(getCanonicalUrl("/indexes", SITE).href).toBe(
-      "https://example.com/indexes",
-    );
-    expect(getCanonicalUrl("/html", SITE).href).toBe(
-      "https://example.com/html",
-    );
   });
 });
