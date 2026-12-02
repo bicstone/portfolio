@@ -53,9 +53,6 @@
   --page-max-width: calc(60rem + var(--page-padding) * 2);
   --prose-max-width: 39.5rem;
 
-  /* 一覧のサムネイルの幅。経歴の年の列も同じ幅にして、2列のときに本文の左端を揃える。 */
   --thumbnail-row-width: 7rem;
-
-  /* タップしやすい高さ。WCAG 2.5.5 の 44px にあわせる。 */
   --tap-target-size: 2.75rem;
 }

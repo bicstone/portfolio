@@ -41,7 +41,6 @@
     font-size: var(--font-size-22);
   }
 
-  /* このサイトのリストは、どれも行頭の記号を付けずに並べる。 */
   ul {
     padding: 0;
     list-style: none;

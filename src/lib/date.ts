@@ -27,7 +27,6 @@ export const formatMonthDay = (date: Date): string => {
   return `${month}.${day}`;
 };
 
-/** Array.prototype.toSorted に渡して、日付の新しい順に並べる。 */
 export const byDateDesc = (a: { date: Date }, b: { date: Date }): number =>
   b.date.getTime() - a.date.getTime();
 
