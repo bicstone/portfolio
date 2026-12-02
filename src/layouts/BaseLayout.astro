@@ -1,5 +1,11 @@
 ---
-import { SITE_DESCRIPTION, SITE_TITLE } from "../lib/site";
+import { X_ACCOUNT } from "../lib/accounts";
+import {
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+  STATIC_ORIGIN,
+  THEME_COLOR,
+} from "../lib/site";
 import "../styles/global.css";
 
 interface Props {
@@ -8,7 +14,7 @@ interface Props {
 }
 
 const siteTitle = SITE_TITLE;
-const ogImage = "https://static.bicstone.me/og_image.png";
+const ogImage = `${STATIC_ORIGIN}/og_image.png`;
 
 const { props } = Astro;
 const { title, description = SITE_DESCRIPTION } = props;
@@ -28,30 +34,26 @@ const canonical = new URL(pathname, Astro.site);
     <meta content="telephone=no" name="format-detection" />
     <meta content="light dark" name="color-scheme" />
     <meta
-      content="#f6f8f5"
+      content={THEME_COLOR.light}
       media="(prefers-color-scheme: light)"
       name="theme-color"
     />
     <meta
-      content="#1d1a18"
+      content={THEME_COLOR.dark}
       media="(prefers-color-scheme: dark)"
       name="theme-color"
     />
     <title>{fullTitle}</title>
     <meta content={description} name="description" />
     <link href={canonical} rel="canonical" />
+    <link href={`${STATIC_ORIGIN}/favicon.ico`} rel="icon" sizes="32x32" />
     <link
-      href="https://static.bicstone.me/favicon.ico"
-      rel="icon"
-      sizes="32x32"
-    />
-    <link
-      href="https://static.bicstone.me/favicon.svg"
+      href={`${STATIC_ORIGIN}/favicon.svg`}
       rel="icon"
       type="image/svg+xml"
     />
     <link
-      href="https://static.bicstone.me/apple-touch-icon.png"
+      href={`${STATIC_ORIGIN}/apple-touch-icon.png`}
       rel="apple-touch-icon"
     />
     <meta content="bicstone" name="apple-mobile-web-app-title" />
@@ -70,7 +72,7 @@ const canonical = new URL(pathname, Astro.site);
       type="application/rss+xml"
     />
     <meta content="summary" name="twitter:card" />
-    <meta content="@bicstone_me" name="twitter:site" />
+    <meta content={X_ACCOUNT.handle} name="twitter:site" />
   </head>
   <body>
     <slot />

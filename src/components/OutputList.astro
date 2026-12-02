@@ -68,14 +68,10 @@ const years = groupByYear(items, (item) => item.date);
 
   .item {
     display: flex;
-    gap: var(--space-14);
+    gap: var(--space-16);
     align-items: baseline;
     color: inherit;
     text-decoration: none;
-  }
-
-  .item:hover .name {
-    text-decoration: underline;
   }
 
   .date {
@@ -95,11 +91,17 @@ const years = groupByYear(items, (item) => item.date);
 
   .name {
     font-size: var(--font-size-16);
-    line-height: 1.65;
+    line-height: var(--line-height-title);
   }
 
   .meta {
     color: var(--color-text-sub);
     font-size: var(--font-size-14);
+  }
+
+  @media (hover: hover) {
+    .item:hover .name {
+      text-decoration: underline;
+    }
   }
 </style>

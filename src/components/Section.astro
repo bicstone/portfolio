@@ -13,7 +13,11 @@ const { title, id, moreHref } = props;
   <div class="header">
     <h2 id={`${id}-heading`}>{title}</h2>
     {moreHref !== undefined && (
-      <a aria-label={`${title}をすべて見る`} class="more" href={moreHref}>
+      <a
+        aria-label={`${title}をすべて見る`}
+        class="more tap-target"
+        href={moreHref}
+      >
         すべて見る
       </a>
     )}
@@ -38,9 +42,6 @@ const { title, id, moreHref } = props;
   }
 
   .more {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap-target-size);
-    font-size: var(--font-size-15);
+    font-size: var(--font-size-14);
   }
 </style>

@@ -2,6 +2,9 @@ import { type CollectionEntry, getCollection } from "astro:content";
 
 import { byDateDesc } from "./date";
 
+// 日付・役割・媒体名などを1行に並べるときの区切り
+export const META_SEPARATOR = " ・ ";
+
 export const OUTPUT_CATEGORIES = [
   { slug: "talks", label: "登壇", href: "/talks" },
   { slug: "articles", label: "記事", href: "/articles" },
@@ -48,7 +51,10 @@ export const getOutputs = async (): Promise<Output[]> => {
         title: title ?? event.name,
         url: event.url,
         date,
-        meta: title === undefined ? roleName : `${roleName} ・ ${event.name}`,
+        meta:
+          title === undefined
+            ? roleName
+            : `${roleName}${META_SEPARATOR}${event.name}`,
         category: "talks" as const,
       };
     }),

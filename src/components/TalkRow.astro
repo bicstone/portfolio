@@ -2,6 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 
 import { formatMonthDay } from "../lib/date";
+import { META_SEPARATOR } from "../lib/outputs";
 import { LIST_THUMBNAIL } from "../lib/thumbnail";
 import TalkLinks from "./TalkLinks.astro";
 import Thumbnail from "./Thumbnail.astro";
@@ -20,7 +21,8 @@ const { title, date, role, event, slides, video, thumbnail } = data;
 
 const heading = title ?? event.name;
 const monthDay = formatMonthDay(date);
-const meta = title === undefined ? monthDay : `${monthDay} ・ ${event.name}`;
+const meta =
+  title === undefined ? monthDay : `${monthDay}${META_SEPARATOR}${event.name}`;
 const roleLabel = role === "organizer" ? "運営" : undefined;
 const label = upcoming ? "次回" : roleLabel;
 ---
@@ -50,7 +52,7 @@ const label = upcoming ? "次回" : roleLabel;
 <style>
   .talk {
     display: flex;
-    gap: var(--space-14);
+    gap: var(--space-16);
     align-items: flex-start;
   }
 
@@ -72,24 +74,26 @@ const label = upcoming ? "次回" : roleLabel;
   .label {
     color: var(--color-text-sub);
     font-size: var(--font-size-14);
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
   }
 
   .title {
     color: inherit;
     font-size: var(--font-size-16);
-    font-weight: 700;
-    line-height: 1.65;
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-title);
     text-decoration: none;
-  }
-
-  .title:hover,
-  .thumb:hover + .body .title {
-    text-decoration: underline;
   }
 
   .meta {
     color: var(--color-text-sub);
     font-size: var(--font-size-14);
+  }
+
+  @media (hover: hover) {
+    .title:hover,
+    .thumb:hover + .body .title {
+      text-decoration: underline;
+    }
   }
 </style>

@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 
+import { GITHUB_ACCOUNT, X_ACCOUNT } from "../lib/accounts";
 import { AVATAR_WIDTH, PHOTO_SIZE, PROFILE_IMAGES } from "../lib/profile";
 
 interface Props {
@@ -86,17 +87,17 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
     </div>
     <ul class="links">
       <li>
-        <a class="link" href="https://x.com/bicstone_me" rel="external me">
+        <a class="tap-target" href={X_ACCOUNT.url} rel="external me">
           Xでフォロー
         </a>
       </li>
       <li>
-        <a class="link" href="https://github.com/bicstone" rel="external me">
+        <a class="tap-target" href={GITHUB_ACCOUNT.url} rel="external me">
           GitHub
         </a>
       </li>
       <li>
-        <a class="link" href="#contact">
+        <a class="tap-target" href="#contact">
           SNS・お問い合わせ
         </a>
       </li>
@@ -108,7 +109,7 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
   .profile {
     display: grid;
     gap: var(--space-48) var(--gutter);
-    padding-block: 2.25rem var(--space-64);
+    padding-block: var(--space-32) var(--space-64);
   }
 
   .text {
@@ -131,7 +132,7 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
     width: 6rem;
     height: 6rem;
     overflow: hidden;
-    border-radius: 50%;
+    border-radius: var(--radius-full);
     background-color: var(--color-avatar);
   }
 
@@ -147,6 +148,7 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
     opacity: 0;
   }
 
+  /* 似顔絵は押せないので、タッチ操作でも笑顔に切り替わるよう (hover: hover) で囲まない。 */
   .avatar:hover img + img {
     opacity: 1;
   }
@@ -159,12 +161,12 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
   .name {
     font-size: var(--font-size-36);
     line-height: var(--line-height-display);
-    letter-spacing: 0.08em;
+    letter-spacing: var(--letter-spacing-name);
   }
 
   .kana {
     color: var(--color-text-sub);
-    font-size: var(--font-size-15);
+    font-size: var(--font-size-14);
   }
 
   .handle {
@@ -175,12 +177,11 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
   .more-body {
     display: flex;
     flex-direction: column;
-    gap: 1.1em;
+    gap: var(--space-paragraph);
   }
 
   .prose {
-    font-size: 1.0625rem;
-    line-height: 2;
+    line-height: var(--line-height-prose);
     text-wrap: pretty;
   }
 
@@ -189,13 +190,13 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
   }
 
   .more-toggle {
-    padding-block: 0.625rem;
+    padding-block: var(--space-8);
     color: var(--color-key);
     cursor: pointer;
   }
 
   .more-body {
-    padding-top: 0.375rem;
+    padding-top: var(--space-8);
   }
 
   .figure {
@@ -225,12 +226,6 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
     min-width: 0;
   }
 
-  .link {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap-target-size);
-  }
-
   @media (prefers-color-scheme: dark) {
     .photo :global(img) {
       filter: brightness(0.86);
@@ -253,7 +248,6 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
 
     .prose {
       font-size: var(--font-size-18);
-      line-height: var(--line-height-prose);
     }
 
     .wide {

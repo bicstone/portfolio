@@ -1,5 +1,6 @@
-export const HAPPY_BUSY_BANNER =
-  "https://static.bicstone.me/banners/happy-busy.png";
+import { STATIC_ORIGIN } from "./site";
+
+export const HAPPY_BUSY_BANNER = `${STATIC_ORIGIN}/banners/happy-busy.png`;
 
 const BANNER_WIDTH = 200;
 const BANNER_HEIGHT = 40;

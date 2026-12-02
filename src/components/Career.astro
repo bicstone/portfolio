@@ -76,12 +76,14 @@ const LICENSES: Array<{ name: string; url?: string }> = [
   .rows {
     display: flex;
     flex-direction: column;
-    gap: var(--space-18);
+    gap: var(--space-16);
   }
 
+  /* 年と題名の1行目を、ベースラインでそろえる。 */
   .row {
     display: flex;
-    gap: var(--space-14);
+    gap: var(--space-16);
+    align-items: baseline;
   }
 
   .label {
@@ -89,30 +91,27 @@ const LICENSES: Array<{ name: string; url?: string }> = [
     width: var(--thumbnail-row-width);
     color: var(--color-text-sub);
     text-align: right;
-    font-size: var(--font-size-15);
-    line-height: 1.8;
+    font-size: var(--font-size-14);
   }
 
   .content {
     display: flex;
     flex-direction: column;
     min-width: 0;
+    line-height: var(--line-height-title);
   }
 
   .title {
     font-size: var(--font-size-16);
-    line-height: 1.7;
   }
 
   .detail {
     color: var(--color-text-sub);
-    font-size: var(--font-size-15);
-    line-height: 1.7;
+    font-size: var(--font-size-14);
   }
 
   .licenses {
-    font-size: var(--font-size-15);
-    line-height: 1.8;
+    font-size: var(--font-size-16);
   }
 
   .license {

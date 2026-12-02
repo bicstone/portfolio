@@ -1,69 +1,8 @@
 ---
+import { ACCOUNTS } from "../lib/accounts";
 import Section from "./Section.astro";
 
 const FORM_URL = "https://forms.gle/kudrxkGxTy51v1zs5";
-
-const ACCOUNTS = [
-  { service: "X", handle: "@bicstone_me", url: "https://x.com/bicstone_me" },
-  {
-    service: "Instagram",
-    handle: "@bicstone_me",
-    url: "https://www.instagram.com/bicstone_me",
-  },
-  {
-    service: "Facebook",
-    handle: "@oishi.takanori",
-    url: "https://www.facebook.com/oishi.takanori",
-  },
-  {
-    service: "LinkedIn",
-    handle: "@bicstone",
-    url: "https://www.linkedin.com/in/bicstone",
-  },
-  {
-    service: "mixi2",
-    handle: "@bicstone",
-    url: "https://mixi.social/@bicstone",
-  },
-  {
-    service: "YOUTRUST",
-    handle: "@bicstone",
-    url: "https://youtrust.jp/users/bicstone",
-  },
-  { service: "Zenn", handle: "@bicstone", url: "https://zenn.dev/bicstone" },
-  {
-    service: "Speaker Deck",
-    handle: "@bicstone",
-    url: "https://speakerdeck.com/bicstone",
-  },
-  { service: "note", handle: "@bicstone", url: "https://note.com/bicstone" },
-  { service: "Qiita", handle: "@bicstone", url: "https://qiita.com/bicstone" },
-  {
-    service: "GitHub",
-    handle: "@bicstone",
-    url: "https://github.com/bicstone",
-  },
-  {
-    service: "npm",
-    handle: "@bicstone",
-    url: "https://www.npmjs.com/~bicstone",
-  },
-  {
-    service: "Bluesky",
-    handle: "@bicstone.me",
-    url: "https://bsky.app/profile/bicstone.me",
-  },
-  {
-    service: "Threads",
-    handle: "@bicstone_me",
-    url: "https://www.threads.net/@bicstone_me",
-  },
-  {
-    service: "Wantedly",
-    handle: "@bicstone",
-    url: "https://www.wantedly.com/id/bicstone",
-  },
-];
 ---
 
 <Section id="contact" title="SNS・お問い合わせ">
@@ -89,7 +28,7 @@ const ACCOUNTS = [
   .contacts {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(8.25rem, 100%), 1fr));
-    gap: var(--space-18) var(--space-16);
+    gap: var(--space-16);
   }
 
   .form {
@@ -101,7 +40,7 @@ const ACCOUNTS = [
     display: flex;
     flex-direction: column;
     color: inherit;
-    line-height: 1.7;
+    line-height: var(--line-height-title);
     text-decoration: none;
   }
 
@@ -109,24 +48,24 @@ const ACCOUNTS = [
     font-size: var(--font-size-16);
   }
 
-  .contact:hover .name {
-    text-decoration-line: underline;
-  }
-
   .detail {
     color: var(--color-text-sub);
-    font-size: var(--font-size-15);
+    font-size: var(--font-size-14);
   }
 
   .form .name {
     color: var(--color-key);
     text-decoration-line: underline;
-    text-decoration-thickness: 1px;
+    text-decoration-thickness: var(--underline-thickness);
   }
 
   @media (hover: hover) {
+    .contact:hover .name {
+      text-decoration-line: underline;
+    }
+
     .form .contact:hover .name {
-      text-decoration-thickness: 2px;
+      text-decoration-thickness: var(--underline-thickness-hover);
     }
   }
 </style>
