@@ -1,11 +1,8 @@
-import avatar from "../assets/profile/avatar.svg";
-import avatarSmile from "../assets/profile/avatar-smile.svg";
-
 import type { ThumbnailSize } from "./thumbnail";
 
 export const PROFILE_IMAGES = {
-  avatar: avatar.src,
-  avatarSmile: avatarSmile.src,
+  avatar: "https://static.bicstone.me/profile/avatar.svg",
+  avatarSmile: "https://static.bicstone.me/profile/avatar-smile.svg",
   photo: "https://static.bicstone.me/profile/tskaigi-mashup-4.jpg",
 } as const;
 
