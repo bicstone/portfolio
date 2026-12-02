@@ -11,12 +11,12 @@ const { slides, video } = props;
 {(slides !== undefined || video !== undefined) && (
   <div class="links">
     {slides !== undefined && (
-      <a class="link" href={slides} rel="external">
+      <a class="tap-target" href={slides} rel="external">
         資料
       </a>
     )}
     {video !== undefined && (
-      <a class="link" href={video} rel="external">
+      <a class="tap-target" href={video} rel="external">
         動画
       </a>
     )}
@@ -29,11 +29,5 @@ const { slides, video } = props;
     flex-wrap: wrap;
     gap: 0 var(--space-24);
     font-size: var(--font-size-14);
-  }
-
-  .link {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap-target-size);
   }
 </style>

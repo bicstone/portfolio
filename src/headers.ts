@@ -2,6 +2,8 @@
 // ビルド後に cloudflareHeaders integration が dist/_headers として書き出す
 // https://developers.cloudflare.com/workers/static-assets/headers/
 
+import { STATIC_ORIGIN } from "./lib/site";
+
 export interface HeaderRule {
   readonly pattern: string;
   readonly detach?: readonly string[];
@@ -101,7 +103,7 @@ export const createHeaderRules = (
       "Content-Security-Policy": [
         "default-src 'none'",
         "connect-src 'self'",
-        "img-src 'self' https://static.bicstone.me",
+        `img-src 'self' ${STATIC_ORIGIN}`,
         `style-src ${styleHashes.join(" ")}`,
         "base-uri 'none'",
         "form-action 'none'",

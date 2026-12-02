@@ -40,7 +40,7 @@ const { title, event, slides, video, thumbnail } = data;
 <style>
   .talk {
     display: flex;
-    gap: var(--space-14);
+    gap: var(--space-16);
     align-items: flex-start;
     min-width: 0;
   }
@@ -62,7 +62,7 @@ const { title, event, slides, video, thumbnail } = data;
 
   .title {
     font-size: var(--font-size-16);
-    line-height: 1.7;
+    line-height: var(--line-height-title);
   }
 
   .title a {
@@ -70,14 +70,16 @@ const { title, event, slides, video, thumbnail } = data;
     text-decoration: none;
   }
 
-  .title a:hover,
-  .thumb:hover + .body .title a {
-    text-decoration: underline;
-  }
-
   .event {
     color: var(--color-text-sub);
     font-size: var(--font-size-14);
+  }
+
+  @media (hover: hover) {
+    .title a:hover,
+    .thumb:hover + .body .title a {
+      text-decoration: underline;
+    }
   }
 
   @media (width >= 40rem) {

@@ -12,7 +12,7 @@ import PageLayout from "../layouts/PageLayout.astro";
       お探しのページは見つかりませんでした。URLが間違っているか、ページが移動または削除された可能性があります。
     </p>
     <p>
-      <a class="link" href="/">
+      <a class="tap-target" href="/">
         トップページへ戻る
       </a>
     </p>
@@ -23,15 +23,9 @@ import PageLayout from "../layouts/PageLayout.astro";
   .prose {
     display: flex;
     flex-direction: column;
-    gap: var(--space-8);
+    gap: var(--space-paragraph);
     max-width: var(--prose-max-width);
     margin-top: var(--space-24);
     text-wrap: pretty;
-  }
-
-  .link {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap-target-size);
   }
 </style>

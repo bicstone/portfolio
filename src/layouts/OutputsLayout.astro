@@ -64,15 +64,16 @@ const tabs = [
     text-decoration: none;
   }
 
-  .tab:hover .label {
-    text-decoration: underline;
+  @media (hover: hover) {
+    .tab:hover .label {
+      text-decoration: underline;
+    }
   }
 
   .tab[aria-current="page"] {
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
   }
 
-  /* 今いるページの文字の下に、蛍光ペンで線を引く。 */
   .tab[aria-current="page"] .label {
     text-decoration-line: underline;
     text-decoration-thickness: 0.4em;
@@ -85,12 +86,12 @@ const tabs = [
     display: none;
     margin-left: var(--space-4);
     color: var(--color-text-sub);
-    font-size: var(--font-size-13);
-    font-weight: 400;
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weight-normal);
     font-variant-numeric: tabular-nums;
   }
 
-  @media (width >= 48rem) {
+  @media (width >= 40rem) {
     .tabs {
       gap: 0 var(--space-24);
     }

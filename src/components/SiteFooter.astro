@@ -12,17 +12,17 @@ const { showPolicyLink = true } = props;
 ---
 
 <footer class="footer">
-  <div class="inner">
+  <div class="inner container">
     <small>© 2026 Oishi Takanori</small>
     <ul class="links">
       <li>
-        <a class="link" href="/rss.xml">
+        <a class="link tap-target" href="/rss.xml">
           RSS
         </a>
       </li>
       {showPolicyLink && (
         <li>
-          <a class="link" href="/policy">
+          <a class="link tap-target" href="/policy">
             サイトポリシー
           </a>
         </li>
@@ -52,9 +52,7 @@ const { showPolicyLink = true } = props;
     gap: var(--space-4) var(--space-24);
     align-items: center;
     justify-content: space-between;
-    max-width: var(--page-max-width);
-    margin-inline: auto;
-    padding: 0 var(--page-padding) var(--space-48);
+    padding-bottom: var(--space-48);
     color: var(--color-text-sub);
     font-size: var(--font-size-14);
   }
@@ -69,9 +67,6 @@ const { showPolicyLink = true } = props;
   }
 
   .link {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap-target-size);
     color: inherit;
   }
 
