@@ -56,8 +56,6 @@ const years = groupByYear(items, (item) => item.date);
   .cards {
     display: flex;
     flex-direction: column;
-    padding: 0;
-    list-style: none;
   }
 
   .list {
@@ -70,7 +68,7 @@ const years = groupByYear(items, (item) => item.date);
 
   .item {
     display: flex;
-    gap: 0.875rem;
+    gap: var(--space-14);
     align-items: baseline;
     color: inherit;
     text-decoration: none;
@@ -91,7 +89,7 @@ const years = groupByYear(items, (item) => item.date);
   .body {
     display: flex;
     flex-direction: column;
-    gap: 0.125rem;
+    gap: var(--space-2);
     min-width: 0;
   }
 

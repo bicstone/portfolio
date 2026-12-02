@@ -20,7 +20,7 @@ import { HEADER_AVATAR_WIDTH, PROFILE_IMAGES } from "../lib/profile";
 
 <style>
   .header {
-    max-width: calc(var(--content-max-width) + var(--page-padding) * 2);
+    max-width: var(--page-max-width);
     margin-inline: auto;
     padding: var(--space-24) var(--page-padding) 0;
   }
@@ -29,7 +29,7 @@ import { HEADER_AVATAR_WIDTH, PROFILE_IMAGES } from "../lib/profile";
     display: inline-flex;
     gap: var(--space-12);
     align-items: center;
-    min-height: 2.75rem;
+    min-height: var(--tap-target-size);
     color: inherit;
     text-decoration: none;
   }

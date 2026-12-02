@@ -1,12 +1,7 @@
 ---
 import { Image } from "astro:assets";
 
-import {
-  AVATAR_WIDTH,
-  PHOTO_SIZE,
-  PROFILE_IMAGES,
-  PROFILE_PHOTO_CAPTION,
-} from "../lib/profile";
+import { AVATAR_WIDTH, PHOTO_SIZE, PROFILE_IMAGES } from "../lib/profile";
 
 interface Props {
   articleCount: number;
@@ -56,7 +51,7 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
         </p>
       </div>
     </div>
-    <p class="tagline">現場の力をテクノロジーで引き出すWebエンジニア</p>
+    <p>現場の力をテクノロジーで引き出すWebエンジニア</p>
     <div class="prose wide">
       <p>{ORIGIN}</p>
       <p>
@@ -89,26 +84,23 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
         widths={PHOTO_SIZE.widths}
       />
     </div>
-    <div class="figure-body">
-      <p class="caption">{PROFILE_PHOTO_CAPTION}</p>
-      <ul class="links">
-        <li>
-          <a class="link" href="https://x.com/bicstone_me" rel="external me">
-            Xでフォロー
-          </a>
-        </li>
-        <li>
-          <a class="link" href="https://github.com/bicstone" rel="external me">
-            GitHub
-          </a>
-        </li>
-        <li>
-          <a class="link" href="#contact">
-            SNS・お問い合わせ
-          </a>
-        </li>
-      </ul>
-    </div>
+    <ul class="links">
+      <li>
+        <a class="link" href="https://x.com/bicstone_me" rel="external me">
+          Xでフォロー
+        </a>
+      </li>
+      <li>
+        <a class="link" href="https://github.com/bicstone" rel="external me">
+          GitHub
+        </a>
+      </li>
+      <li>
+        <a class="link" href="#contact">
+          SNS・お問い合わせ
+        </a>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -179,14 +171,14 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
     margin-left: var(--space-12);
   }
 
-  .tagline {
-    line-height: var(--line-height-body);
-  }
-
-  .prose {
+  .prose,
+  .more-body {
     display: flex;
     flex-direction: column;
     gap: 1.1em;
+  }
+
+  .prose {
     font-size: 1.0625rem;
     line-height: 2;
     text-wrap: pretty;
@@ -203,9 +195,6 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
   }
 
   .more-body {
-    display: flex;
-    flex-direction: column;
-    gap: 1.1em;
     padding-top: 0.375rem;
   }
 
@@ -229,30 +218,17 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
     object-fit: cover;
   }
 
-  .figure-body {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-    min-width: 0;
-  }
-
-  .caption {
-    color: var(--color-text-sub);
-    font-size: var(--font-size-14);
-  }
-
   .links {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding: 0;
-    list-style: none;
+    min-width: 0;
   }
 
   .link {
     display: inline-flex;
     align-items: center;
-    min-height: 2.75rem;
+    min-height: var(--tap-target-size);
   }
 
   @media (prefers-color-scheme: dark) {
