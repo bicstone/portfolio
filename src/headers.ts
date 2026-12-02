@@ -10,9 +10,6 @@ export interface HeaderRule {
   readonly headers: Readonly<Record<string, string>>;
 }
 
-// 遷移先を先読みする Speculation Rules を、public/ に置いた JSON からヘッダーで読み込ませる
-// Chromium はヘッダーで読み込むルールに CSP をかけないので、CSP を変えずに済む
-// https://developer.mozilla.org/docs/Web/HTTP/Headers/Speculation-Rules
 export const SPECULATION_RULES_PATH = "/speculation-rules.json";
 
 const DISABLED_PERMISSIONS = [
@@ -138,7 +135,6 @@ export const createHeaderRules = (
     },
   },
   {
-    // 拡張子からは application/json になるが、ブラウザはこの MIME タイプのときだけルールとして読む
     pattern: SPECULATION_RULES_PATH,
     headers: {
       "Content-Type": "application/speculationrules+json",
