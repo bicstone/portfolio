@@ -2,13 +2,13 @@ import { describe, expect, it } from "vitest";
 
 import {
   extractInlineStyles,
+  formatHeaderRules,
   hasExternalStylesheet,
-  injectStyleHashes,
-  STYLE_HASHES_PLACEHOLDER,
   toCspHash,
-} from "./inline-style-csp";
+} from "./cloudflare-headers";
 
 const CLOUDFLARE_LINE_LIMIT = 2000;
+const TOO_MANY_RULES = 101;
 
 describe(extractInlineStyles, () => {
   it("returns the content of every style element as is", () => {
@@ -65,43 +65,48 @@ describe(toCspHash, () => {
   });
 });
 
-describe(injectStyleHashes, () => {
-  const headers = `/*\n  Content-Security-Policy: default-src 'none'; style-src ${STYLE_HASHES_PLACEHOLDER}; base-uri 'none'\n`;
-
-  it("replaces the placeholder with the hashes separated by spaces", () => {
+describe(formatHeaderRules, () => {
+  it("formats the rules in the Cloudflare _headers syntax", () => {
     expect.hasAssertions();
-    expect(injectStyleHashes(headers, ["'sha256-a'", "'sha256-b'"])).toBe(
-      "/*\n  Content-Security-Policy: default-src 'none'; style-src 'sha256-a' 'sha256-b'; base-uri 'none'\n",
+    expect(
+      formatHeaderRules([
+        {
+          pattern: "/*",
+          headers: { "Cache-Control": "no-cache", "X-Frame-Options": "DENY" },
+        },
+        {
+          pattern: "/_astro/*",
+          detach: ["Cache-Control"],
+          headers: { "Cache-Control": "immutable" },
+        },
+      ]),
+    ).toBe(
+      "/*\n  Cache-Control: no-cache\n  X-Frame-Options: DENY\n\n/_astro/*\n  ! Cache-Control\n  Cache-Control: immutable\n",
     );
-  });
-
-  it("throws when there is no hash", () => {
-    expect.hasAssertions();
-    expect(() => injectStyleHashes(headers, [])).toThrow(
-      "No inline style hashes",
-    );
-  });
-
-  it("throws when the placeholder is missing", () => {
-    expect.hasAssertions();
-    expect(() =>
-      injectStyleHashes("/*\n  X-Frame-Options: DENY\n", ["'sha256-a'"]),
-    ).toThrow(`_headers must contain ${STYLE_HASHES_PLACEHOLDER}`);
-  });
-
-  it("throws when the placeholder appears more than once", () => {
-    expect.hasAssertions();
-    expect(() =>
-      injectStyleHashes(`${headers}${headers}`, ["'sha256-a'"]),
-    ).toThrow("only once");
   });
 
   it("throws when a line exceeds the Cloudflare limit of 2,000 characters", () => {
     expect.hasAssertions();
     expect(() =>
-      injectStyleHashes(headers, [
-        `'sha256-${"a".repeat(CLOUDFLARE_LINE_LIMIT)}'`,
+      formatHeaderRules([
+        {
+          pattern: "/*",
+          headers: { "X-Long": "a".repeat(CLOUDFLARE_LINE_LIMIT) },
+        },
       ]),
     ).toThrow("exceeds 2000 characters");
+  });
+
+  it("throws when there are more rules than the Cloudflare limit of 100", () => {
+    expect.hasAssertions();
+
+    const rules = Array.from({ length: TOO_MANY_RULES }, (_, index) => ({
+      pattern: `/${String(index)}`,
+      headers: { "X-Frame-Options": "DENY" },
+    }));
+
+    expect(() => formatHeaderRules(rules)).toThrow(
+      "up to 100 rules, but got 101",
+    );
   });
 });
