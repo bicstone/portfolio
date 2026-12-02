@@ -1,5 +1,6 @@
 ---
 import { X_ACCOUNT } from "../lib/accounts";
+import { getCanonicalUrl, getFullTitle } from "../lib/head";
 import {
   SITE_DESCRIPTION,
   SITE_TITLE,
@@ -19,11 +20,8 @@ const ogImage = `${STATIC_ORIGIN}/og_image.png`;
 const { props } = Astro;
 const { title, description = SITE_DESCRIPTION } = props;
 
-const fullTitle = title === undefined ? siteTitle : `${title} - ${siteTitle}`;
-const pathname = Astro.url.pathname
-  .replace(/\.html$/v, "")
-  .replace(/\/index$/v, "/");
-const canonical = new URL(pathname, Astro.site);
+const fullTitle = getFullTitle(title);
+const canonical = getCanonicalUrl(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>

@@ -1,8 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 
-import { formatMonthDay } from "../lib/date";
-import { META_SEPARATOR } from "../lib/outputs";
+import { toTalkRow } from "../lib/talks";
 import { LIST_THUMBNAIL } from "../lib/thumbnail";
 import TalkLinks from "./TalkLinks.astro";
 import Thumbnail from "./Thumbnail.astro";
@@ -17,14 +16,8 @@ const {
   talk: { data },
   upcoming,
 } = props;
-const { title, date, role, event, slides, video, thumbnail } = data;
-
-const heading = title ?? event.name;
-const monthDay = formatMonthDay(date);
-const meta =
-  title === undefined ? monthDay : `${monthDay}${META_SEPARATOR}${event.name}`;
-const roleLabel = role === "organizer" ? "運営" : undefined;
-const label = upcoming ? "次回" : roleLabel;
+const { date, event, slides, video, thumbnail } = data;
+const { heading, meta, label } = toTalkRow(data, upcoming);
 ---
 
 <div class="talk">

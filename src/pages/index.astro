@@ -9,47 +9,22 @@ import Profile from "../components/Profile.astro";
 import Section from "../components/Section.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { pickByUrls } from "../lib/articles";
-import { byDateDesc } from "../lib/date";
+import { getOutputs } from "../lib/collections";
+import { toHomeContents } from "../lib/home";
 
-const now = new Date();
-const [talks, outputs, zenn, qiita, note, featuredArticles] = await Promise.all(
-  [
-    getCollection("talks"),
-    getCollection("outputs"),
-    getCollection("zenn"),
-    getCollection("qiita"),
-    getCollection("note"),
-    getCollection("featuredArticles"),
-  ],
-);
+const [talks, outputs, featuredArticleEntries] = await Promise.all([
+  getCollection("talks"),
+  getOutputs(),
+  getCollection("featuredArticles"),
+]);
 
-const { length: talkCount } = talks.filter(
-  ({ data }) => data.role === "speaker" && data.date <= now,
-);
-const articleCount =
-  zenn.length +
-  qiita.length +
-  note.length +
-  outputs.filter(({ data }) => data.kind === "blog").length;
-
-const featuredTalks = talks
-  .filter(({ data }) => data.featured)
-  .toSorted((a, b) => byDateDesc(a.data, b.data));
-
-const media = outputs
-  .filter(({ data }) => data.kind === "media")
-  .map(({ data }) => data)
-  .toSorted(byDateDesc);
-
-const articles = pickByUrls(
-  featuredArticles.map(({ data }) => data.url),
-  [
-    ...zenn.map(({ data }) => ({ ...data, site: "Zenn" })),
-    ...qiita.map(({ data }) => ({ ...data, site: "Qiita" })),
-    ...note.map(({ data }) => ({ ...data, site: "note" })),
-  ],
-).toSorted(byDateDesc);
+const { talkCount, articleCount, featuredTalks, media, featuredArticles } =
+  toHomeContents({
+    talks,
+    outputs,
+    featuredArticleUrls: featuredArticleEntries.map(({ data }) => data.url),
+    now: new Date(),
+  });
 ---
 
 <BaseLayout>
@@ -67,10 +42,10 @@ const articles = pickByUrls(
       </Section>
       <Section id="media" moreHref="/media" title="メディア掲載">
         <ul class="list">
-          {media.map(({ title, url, site, thumbnail }) => (
+          {media.map(({ title, url, meta, thumbnail }) => (
             <li>
               <ListItem
-                meta={site}
+                meta={meta}
                 thumbnail={thumbnail}
                 title={title}
                 url={url}
@@ -81,10 +56,10 @@ const articles = pickByUrls(
       </Section>
       <Section id="articles" moreHref="/articles" title="記事">
         <ul class="list">
-          {articles.map(({ title, url, site, thumbnail }) => (
+          {featuredArticles.map(({ title, url, meta, thumbnail }) => (
             <li>
               <ListItem
-                meta={site}
+                meta={meta}
                 thumbnail={thumbnail}
                 title={title}
                 url={url}

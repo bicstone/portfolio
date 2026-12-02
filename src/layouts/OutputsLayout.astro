@@ -1,9 +1,6 @@
 ---
-import {
-  getOutputs,
-  OUTPUT_CATEGORIES,
-  type OutputCategory,
-} from "../lib/outputs";
+import { getOutputs } from "../lib/collections";
+import { getOutputTabs, type OutputCategory } from "../lib/outputs";
 import PageLayout from "./PageLayout.astro";
 
 interface Props {
@@ -15,17 +12,7 @@ interface Props {
 const { props } = Astro;
 const { title, description, current } = props;
 
-const outputs = await getOutputs();
-const tabs = [
-  { slug: undefined, label: "すべて", href: "/outputs" },
-  ...OUTPUT_CATEGORIES,
-].map((tab) => ({
-  ...tab,
-  count:
-    tab.slug === undefined
-      ? outputs.length
-      : outputs.filter(({ category }) => category === tab.slug).length,
-}));
+const tabs = getOutputTabs(await getOutputs());
 ---
 
 <PageLayout description={description} heading="アウトプット" title={title}>

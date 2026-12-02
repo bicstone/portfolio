@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 
+import { getTalkTitles } from "../lib/talks";
 import { FEATURED_THUMBNAIL } from "../lib/thumbnail";
 import TalkLinks from "./TalkLinks.astro";
 import Thumbnail from "./Thumbnail.astro";
@@ -13,7 +14,8 @@ const { props } = Astro;
 const {
   talk: { data },
 } = props;
-const { title, event, slides, video, thumbnail } = data;
+const { event, slides, video, thumbnail } = data;
+const { heading, eventName } = getTalkTitles(data);
 ---
 
 <article class="talk">
@@ -29,10 +31,10 @@ const { title, event, slides, video, thumbnail } = data;
   <div class="body">
     <h3 class="title">
       <a href={event.url} rel="external">
-        {title ?? event.name}
+        {heading}
       </a>
     </h3>
-    {title !== undefined && <p class="event">{event.name}</p>}
+    {eventName !== undefined && <p class="event">{eventName}</p>}
     <TalkLinks slides={slides} video={video} />
   </div>
 </article>

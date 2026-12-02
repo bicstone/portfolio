@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 
-import type { ThumbnailSize } from "../lib/thumbnail";
+import { getThumbnailDimensions, type ThumbnailSize } from "../lib/thumbnail";
 
 interface Props {
   name: string;
@@ -15,10 +15,7 @@ const {
   src,
   size: { widths, sizes },
 } = props;
-const ASPECT_WIDTH = 16;
-const ASPECT_HEIGHT = 9;
-const width = Math.max(...widths);
-const height = Math.round((width * ASPECT_HEIGHT) / ASPECT_WIDTH);
+const { width, height } = getThumbnailDimensions(widths);
 ---
 
 {src === undefined ? (

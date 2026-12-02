@@ -1,8 +1,8 @@
-import { type CollectionEntry, getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
 
 import { byDateDesc } from "./date";
-
-export const META_SEPARATOR = " ・ ";
+import { joinMeta } from "./meta";
+import { getTalkTitles, ROLE_LABELS, type Talk } from "./talks";
 
 export const OUTPUT_CATEGORIES = [
   { slug: "talks", label: "登壇", href: "/talks" },
@@ -22,10 +22,18 @@ export interface Output {
   thumbnail?: string;
 }
 
-const KIND_CATEGORIES: Record<
-  CollectionEntry<"outputs">["data"]["kind"],
-  OutputCategory
-> = {
+type OutputEntry = CollectionEntry<"outputs">["data"];
+type Article = CollectionEntry<"zenn">["data"];
+
+export interface OutputSources {
+  talks: Talk[];
+  outputs: OutputEntry[];
+  zenn: Article[];
+  qiita: Article[];
+  note: Article[];
+}
+
+const KIND_CATEGORIES: Record<OutputEntry["kind"], OutputCategory> = {
   blog: "articles",
   media: "media",
   book: "others",
@@ -34,57 +42,94 @@ const KIND_CATEGORIES: Record<
   award: "others",
 };
 
-export const getOutputs = async (): Promise<Output[]> => {
-  const [talks, outputs, zenn, qiita, note] = await Promise.all([
-    getCollection("talks"),
-    getCollection("outputs"),
-    getCollection("zenn"),
-    getCollection("qiita"),
-    getCollection("note"),
-  ]);
+const ARTICLE_SITES = {
+  zenn: "Zenn",
+  qiita: "Qiita",
+  note: "note",
+} as const satisfies Record<
+  keyof Omit<OutputSources, "talks" | "outputs">,
+  string
+>;
 
-  return [
-    ...talks.map(({ data: { title, date, role, event } }) => {
-      const roleName = role === "organizer" ? "運営" : "登壇";
-      return {
-        title: title ?? event.name,
-        url: event.url,
-        date,
-        meta:
-          title === undefined
-            ? roleName
-            : `${roleName}${META_SEPARATOR}${event.name}`,
-        category: "talks" as const,
-      };
-    }),
-    ...outputs.map(({ data: { title, date, kind, site, url, thumbnail } }) => ({
-      title,
-      url,
-      date,
-      meta: site,
-      category: KIND_CATEGORIES[kind],
-      ...(thumbnail === undefined ? {} : { thumbnail }),
-    })),
-    ...zenn.map(({ data: { title, date, url } }) => ({
-      title,
-      url,
-      date,
-      meta: "Zenn",
-      category: "articles" as const,
-    })),
-    ...qiita.map(({ data: { title, date, url } }) => ({
-      title,
-      url,
-      date,
-      meta: "Qiita",
-      category: "articles" as const,
-    })),
-    ...note.map(({ data: { title, date, url } }) => ({
-      title,
-      url,
-      date,
-      meta: "note",
-      category: "articles" as const,
-    })),
-  ].toSorted(byDateDesc);
+const withThumbnail = (
+  thumbnail: string | undefined,
+): Pick<Output, "thumbnail"> => (thumbnail === undefined ? {} : { thumbnail });
+
+const fromTalk = (talk: Talk): Output => {
+  const { heading, eventName } = getTalkTitles(talk);
+  return {
+    title: heading,
+    url: talk.event.url,
+    date: talk.date,
+    meta: joinMeta(ROLE_LABELS[talk.role], eventName),
+    category: "talks",
+  };
 };
+
+const fromOutputEntry = ({
+  title,
+  date,
+  kind,
+  site,
+  url,
+  thumbnail,
+}: OutputEntry): Output => ({
+  title,
+  url,
+  date,
+  meta: site,
+  category: KIND_CATEGORIES[kind],
+  ...withThumbnail(thumbnail),
+});
+
+const fromArticles = (articles: Article[], site: string): Output[] =>
+  articles.map(({ title, date, url, thumbnail }) => ({
+    title,
+    url,
+    date,
+    meta: site,
+    category: "articles",
+    ...withThumbnail(thumbnail),
+  }));
+
+export const toOutputs = ({
+  talks,
+  outputs,
+  zenn,
+  qiita,
+  note,
+}: OutputSources): Output[] =>
+  [
+    ...talks.map(fromTalk),
+    ...outputs.map(fromOutputEntry),
+    ...fromArticles(zenn, ARTICLE_SITES.zenn),
+    ...fromArticles(qiita, ARTICLE_SITES.qiita),
+    ...fromArticles(note, ARTICLE_SITES.note),
+  ].toSorted(byDateDesc);
+
+export const filterByCategory = (
+  outputs: Output[],
+  category: OutputCategory,
+): Output[] => outputs.filter((output) => output.category === category);
+
+export interface OutputTab {
+  slug: OutputCategory | undefined;
+  label: string;
+  href: string;
+  count: number;
+}
+
+const ALL_OUTPUTS_TAB = {
+  slug: undefined,
+  label: "すべて",
+  href: "/outputs",
+} as const;
+
+export const getOutputTabs = (outputs: Output[]): OutputTab[] =>
+  [ALL_OUTPUTS_TAB, ...OUTPUT_CATEGORIES].map((tab) => ({
+    ...tab,
+    count:
+      tab.slug === undefined
+        ? outputs.length
+        : filterByCategory(outputs, tab.slug).length,
+  }));
