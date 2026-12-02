@@ -6,8 +6,6 @@ export const PROFILE_IMAGES = {
   photo: "https://static.bicstone.me/profile/tskaigi-mashup-4.jpg",
 } as const;
 
-export const PROFILE_PHOTO_CAPTION = "TSKaigi Mashup #4 にて";
-
 export const AVATAR_WIDTH = 128;
 export const HEADER_AVATAR_WIDTH = 40;
 const PHOTO_CARD_WIDTH = 302;
