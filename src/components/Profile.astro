@@ -51,7 +51,7 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
         </p>
       </div>
     </div>
-    <p class="tagline">現場の力をテクノロジーで引き出すWebエンジニア</p>
+    <p>現場の力をテクノロジーで引き出すWebエンジニア</p>
     <div class="prose wide">
       <p>{ORIGIN}</p>
       <p>
@@ -171,14 +171,14 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
     margin-left: var(--space-12);
   }
 
-  .tagline {
-    line-height: var(--line-height-body);
-  }
-
-  .prose {
+  .prose,
+  .more-body {
     display: flex;
     flex-direction: column;
     gap: 1.1em;
+  }
+
+  .prose {
     font-size: 1.0625rem;
     line-height: 2;
     text-wrap: pretty;
@@ -195,9 +195,6 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
   }
 
   .more-body {
-    display: flex;
-    flex-direction: column;
-    gap: 1.1em;
     padding-top: 0.375rem;
   }
 
@@ -226,14 +223,12 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
     flex-direction: column;
     align-items: flex-start;
     min-width: 0;
-    padding: 0;
-    list-style: none;
   }
 
   .link {
     display: inline-flex;
     align-items: center;
-    min-height: 2.75rem;
+    min-height: var(--tap-target-size);
   }
 
   @media (prefers-color-scheme: dark) {

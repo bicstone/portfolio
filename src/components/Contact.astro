@@ -67,18 +67,18 @@ const ACCOUNTS = [
 ---
 
 <Section id="contact" title="SNS・お問い合わせ">
-  <div class="form">
-    <p>登壇・取材・執筆・技術相談はフォームからお送りください。</p>
-    <a class="form-link" href={FORM_URL} rel="external">
-      お問い合わせフォームを開く
-    </a>
-  </div>
-  <ul class="accounts">
+  <ul class="contacts">
+    <li class="form">
+      <a class="contact" href={FORM_URL} rel="external">
+        <strong class="name">お問い合わせフォームを開く</strong>
+        <span class="detail">登壇・取材・執筆・技術相談はこちら</span>
+      </a>
+    </li>
     {ACCOUNTS.map(({ service, handle, url }) => (
       <li>
-        <a class="account" href={url} rel="external me">
-          <strong class="service">{service}</strong>
-          <span class="handle">{handle}</span>
+        <a class="contact" href={url} rel="external me">
+          <strong class="name">{service}</strong>
+          <span class="detail">{handle}</span>
         </a>
       </li>
     ))}
@@ -86,47 +86,47 @@ const ACCOUNTS = [
 </Section>
 
 <style>
-  .form {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    line-height: 1.8;
-  }
-
-  .form-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-  }
-
-  .accounts {
+  .contacts {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(8.25rem, 100%), 1fr));
-    gap: var(--space-4) var(--space-16);
-    padding: 0;
-    list-style: none;
+    gap: var(--space-18) var(--space-16);
   }
 
-  .account {
+  .form {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .contact {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    min-height: 3.25rem;
     color: inherit;
-    line-height: 1.4;
+    line-height: 1.7;
     text-decoration: none;
   }
 
-  .account:hover .service {
-    text-decoration: underline;
+  .name {
+    font-size: var(--font-size-16);
   }
 
-  .service {
+  .contact:hover .name {
+    text-decoration-line: underline;
+  }
+
+  .detail {
+    color: var(--color-text-sub);
     font-size: var(--font-size-15);
   }
 
-  .handle {
-    color: var(--color-text-sub);
-    font-size: var(--font-size-13);
+  .form .name {
+    color: var(--color-key);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+  }
+
+  @media (hover: hover) {
+    .form .contact:hover .name {
+      text-decoration-thickness: 2px;
+    }
   }
 </style>
