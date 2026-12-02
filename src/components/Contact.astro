@@ -96,15 +96,13 @@ const ACCOUNTS = [
   .form-link {
     display: inline-flex;
     align-items: center;
-    min-height: 2.75rem;
+    min-height: var(--tap-target-size);
   }
 
   .accounts {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(8.25rem, 100%), 1fr));
     gap: var(--space-4) var(--space-16);
-    padding: 0;
-    list-style: none;
   }
 
   .account {

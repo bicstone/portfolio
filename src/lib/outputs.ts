@@ -1,5 +1,7 @@
 import { type CollectionEntry, getCollection } from "astro:content";
 
+import { byDateDesc } from "./date";
+
 export const OUTPUT_CATEGORIES = [
   { slug: "talks", label: "登壇", href: "/talks" },
   { slug: "articles", label: "記事", href: "/articles" },
@@ -79,5 +81,5 @@ export const getOutputs = async (): Promise<Output[]> => {
       meta: "note",
       category: "articles" as const,
     })),
-  ].toSorted((a, b) => b.date.getTime() - a.date.getTime());
+  ].toSorted(byDateDesc);
 };

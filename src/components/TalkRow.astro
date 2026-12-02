@@ -50,14 +50,13 @@ const label = upcoming ? "次回" : roleLabel;
 <style>
   .talk {
     display: flex;
-    gap: 0.875rem;
+    gap: var(--space-14);
     align-items: flex-start;
   }
 
   .thumb {
-    display: block;
     flex: none;
-    width: 7rem;
+    width: var(--thumbnail-row-width);
     margin-top: var(--space-4);
     overflow: hidden;
     border-radius: var(--radius-6);
@@ -66,7 +65,7 @@ const label = upcoming ? "次回" : roleLabel;
   .body {
     display: flex;
     flex-direction: column;
-    gap: 0.125rem;
+    gap: var(--space-2);
     min-width: 0;
   }
 

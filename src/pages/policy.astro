@@ -55,7 +55,7 @@ import PageLayout from "../layouts/PageLayout.astro";
 
 <style>
   .prose {
-    max-width: 39.5rem;
+    max-width: var(--prose-max-width);
     text-wrap: pretty;
   }
 
@@ -65,9 +65,6 @@ import PageLayout from "../layouts/PageLayout.astro";
 
   .heading {
     margin-bottom: var(--space-8);
-    font-size: var(--font-size-22);
-    line-height: var(--line-height-heading);
-    letter-spacing: 0.06em;
   }
 
   .dates {

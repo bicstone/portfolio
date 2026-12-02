@@ -24,7 +24,7 @@ import PageLayout from "../layouts/PageLayout.astro";
     display: flex;
     flex-direction: column;
     gap: var(--space-8);
-    max-width: 39.5rem;
+    max-width: var(--prose-max-width);
     margin-top: var(--space-24);
     text-wrap: pretty;
   }
@@ -32,6 +32,6 @@ import PageLayout from "../layouts/PageLayout.astro";
   .link {
     display: inline-flex;
     align-items: center;
-    min-height: 2.75rem;
+    min-height: var(--tap-target-size);
   }
 </style>

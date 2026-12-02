@@ -27,6 +27,9 @@ export const formatMonthDay = (date: Date): string => {
   return `${month}.${day}`;
 };
 
+export const byDateDesc = (a: { date: Date }, b: { date: Date }): number =>
+  b.date.getTime() - a.date.getTime();
+
 export const groupByYear = <T>(
   items: T[],
   getDate: (item: T) => Date,
