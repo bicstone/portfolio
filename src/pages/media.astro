@@ -1,11 +1,10 @@
 ---
 import OutputList from "../components/OutputList.astro";
 import OutputsLayout from "../layouts/OutputsLayout.astro";
-import { getOutputs } from "../lib/outputs";
+import { getOutputs } from "../lib/collections";
+import { filterByCategory } from "../lib/outputs";
 
-const items = (await getOutputs()).filter(
-  ({ category }) => category === "media",
-);
+const items = filterByCategory(await getOutputs(), "media");
 ---
 
 <OutputsLayout

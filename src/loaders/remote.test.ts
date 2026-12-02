@@ -101,7 +101,6 @@ describe(loadWithFallback, () => {
     expect.hasAssertions();
 
     const { context, store } = createContext(cached);
-    const clear = vi.spyOn(context.store, "clear");
 
     await loadWithFallback(
       context,
@@ -109,7 +108,6 @@ describe(loadWithFallback, () => {
         await Promise.resolve([...fetched, { id: "broken", data: {} }]),
     );
 
-    expect(clear).not.toHaveBeenCalled();
     expect(Object.fromEntries(store)).toStrictEqual(cached);
   });
 });

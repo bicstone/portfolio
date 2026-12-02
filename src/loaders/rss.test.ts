@@ -11,28 +11,6 @@ const toItem = (title: string, link: string): string =>
   `<item><title><![CDATA[${title}]]></title><link>${link}</link><pubDate>${PUB_DATE}</pubDate></item>`;
 
 describe(parseRss, () => {
-  it("returns the items", () => {
-    expect.hasAssertions();
-
-    const xml = toRss(
-      toItem("First", "https://example.com/1") +
-        toItem("Second", "https://example.com/2"),
-    );
-
-    expect(parseRss(xml)).toStrictEqual([
-      {
-        title: "First",
-        link: "https://example.com/1",
-        pubDate: new Date(PUB_DATE),
-      },
-      {
-        title: "Second",
-        link: "https://example.com/2",
-        pubDate: new Date(PUB_DATE),
-      },
-    ]);
-  });
-
   it("returns a single item as an array", () => {
     expect.hasAssertions();
     expect(

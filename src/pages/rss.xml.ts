@@ -1,7 +1,7 @@
 import rss from "@astrojs/rss";
 import type { APIRoute } from "astro";
 
-import { getOutputs } from "../lib/outputs";
+import { getOutputs } from "../lib/collections";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../lib/site";
 
 export const GET: APIRoute = async ({ site }) => {
