@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 
 import {
-  AVATAR_SIZE,
+  AVATAR_WIDTH,
   PHOTO_SIZE,
   PROFILE_IMAGES,
   PROFILE_PHOTO_CAPTION,
@@ -30,23 +30,21 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
   <div class="text">
     <div class="identity">
       <div class="avatar">
-        <Image
+        <img
           alt="大石 貴則の似顔絵"
-          height={AVATAR_SIZE.width}
-          loading="eager"
-          sizes={AVATAR_SIZE.sizes}
+          decoding="async"
+          height={AVATAR_WIDTH}
           src={PROFILE_IMAGES.avatar}
-          width={AVATAR_SIZE.width}
-          widths={AVATAR_SIZE.widths}
+          width={AVATAR_WIDTH}
         />
-        <Image
+        <img
           alt=""
           aria-hidden="true"
-          height={AVATAR_SIZE.width}
-          sizes={AVATAR_SIZE.sizes}
+          decoding="async"
+          height={AVATAR_WIDTH}
+          loading="lazy"
           src={PROFILE_IMAGES.avatarSmile}
-          width={AVATAR_SIZE.width}
-          widths={AVATAR_SIZE.widths}
+          width={AVATAR_WIDTH}
         />
       </div>
       <div class="name-block">
@@ -145,7 +143,7 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
     background-color: var(--color-avatar);
   }
 
-  .avatar :global(img) {
+  .avatar img {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -153,11 +151,11 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
     object-fit: cover;
   }
 
-  .avatar :global(img + img) {
+  .avatar img + img {
     opacity: 0;
   }
 
-  .avatar:hover :global(img + img) {
+  .avatar:hover img + img {
     opacity: 1;
   }
 
