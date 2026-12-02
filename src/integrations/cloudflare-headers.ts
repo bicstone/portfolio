@@ -69,7 +69,6 @@ export const cloudflareHeaders = (): AstroIntegration => ({
     "astro:build:done": async ({ dir, logger }) => {
       const outDir = fileURLToPath(dir);
       const headersPath = join(outDir, "_headers");
-      // public/_headers があると、こちらの生成と食い違うのでビルドを止める
       if (existsSync(headersPath)) {
         throw new Error(
           "dist/_headers already exists. Define headers in src/headers.ts instead of public/_headers.",
@@ -88,7 +87,6 @@ export const cloudflareHeaders = (): AstroIntegration => ({
 
       const hashes = new Set<string>();
       for (const { file, html } of pages) {
-        // style-src に 'self' を入れていないので、外部 CSS が残っていたらビルドを止める
         if (hasExternalStylesheet(html)) {
           throw new Error(
             `${file} links an external stylesheet, which the CSP does not allow. Keep build.inlineStylesheets set to "always".`,

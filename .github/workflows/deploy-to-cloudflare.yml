@@ -42,9 +42,7 @@ jobs:
 
       - run: pnpm run build
 
-      # _headers は cloudflareHeaders integration が生成する。integration が外れると
-      # セキュリティヘッダーがすべて消えるので、CSP にハッシュが入っていることを確かめる
-      - run: grep -q "style-src 'sha256-" dist/_headers
+      - run: pnpm run check:headers
 
       - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:

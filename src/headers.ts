@@ -4,12 +4,10 @@
 
 export interface HeaderRule {
   readonly pattern: string;
-  // 先に当てはまったルールのヘッダーを外す。外さないと値がカンマで連結される
   readonly detach?: readonly string[];
   readonly headers: Readonly<Record<string, string>>;
 }
 
-// すべての機能を無効にする
 const DISABLED_PERMISSIONS = [
   "accelerometer",
   "aria-notify",
@@ -104,7 +102,6 @@ export const createHeaderRules = (
         "default-src 'none'",
         "connect-src 'self'",
         "img-src 'self' https://static.bicstone.me",
-        // CSS はすべてインラインにしているので、<style> のハッシュだけを許可する
         `style-src ${styleHashes.join(" ")}`,
         "base-uri 'none'",
         "form-action 'none'",
