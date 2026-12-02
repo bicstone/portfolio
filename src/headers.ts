@@ -10,6 +10,8 @@ export interface HeaderRule {
   readonly headers: Readonly<Record<string, string>>;
 }
 
+export const SPECULATION_RULES_PATH = "/speculation-rules.json";
+
 const DISABLED_PERMISSIONS = [
   "accelerometer",
   "aria-notify",
@@ -117,6 +119,7 @@ export const createHeaderRules = (
         (feature) => `${feature}=()`,
       ).join(", "),
       "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Speculation-Rules": `"${SPECULATION_RULES_PATH}"`,
       "Strict-Transport-Security":
         "max-age=63072000; includeSubDomains; preload",
       "X-Content-Type-Options": "nosniff",
@@ -129,6 +132,12 @@ export const createHeaderRules = (
     detach: ["Cache-Control"],
     headers: {
       "Cache-Control": "public, max-age=31536000, immutable",
+    },
+  },
+  {
+    pattern: SPECULATION_RULES_PATH,
+    headers: {
+      "Content-Type": "application/speculationrules+json",
     },
   },
 ];
