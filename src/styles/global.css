@@ -24,13 +24,27 @@
   h1,
   h2,
   h3,
-  h4,
   p,
   ul,
-  ol,
   dl,
-  figure {
+  dd {
     margin: 0;
+  }
+
+  h1,
+  h2 {
+    line-height: var(--line-height-heading);
+    letter-spacing: 0.06em;
+  }
+
+  h2 {
+    font-size: var(--font-size-22);
+  }
+
+  /* このサイトのリストは、どれも行頭の記号を付けずに並べる。 */
+  ul {
+    padding: 0;
+    list-style: none;
   }
 
   img {

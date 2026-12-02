@@ -11,9 +11,7 @@ const { title, id, moreHref } = props;
 
 <section aria-labelledby={`${id}-heading`} class="section" id={id}>
   <div class="header">
-    <h2 class="heading" id={`${id}-heading`}>
-      {title}
-    </h2>
+    <h2 id={`${id}-heading`}>{title}</h2>
     {moreHref !== undefined && (
       <a aria-label={`${title}をすべて見る`} class="more" href={moreHref}>
         すべて見る
@@ -39,16 +37,10 @@ const { title, id, moreHref } = props;
     justify-content: space-between;
   }
 
-  .heading {
-    font-size: var(--font-size-22);
-    line-height: var(--line-height-heading);
-    letter-spacing: 0.06em;
-  }
-
   .more {
     display: inline-flex;
     align-items: center;
-    min-height: 2.75rem;
+    min-height: var(--tap-target-size);
     font-size: var(--font-size-15);
   }
 </style>

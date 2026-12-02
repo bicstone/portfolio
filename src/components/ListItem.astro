@@ -33,7 +33,7 @@ const { title, url, meta, thumbnail, date } = props;
 <style>
   .item {
     display: flex;
-    gap: 0.875rem;
+    gap: var(--space-14);
     align-items: flex-start;
     min-width: 0;
     color: inherit;
@@ -46,7 +46,7 @@ const { title, url, meta, thumbnail, date } = props;
 
   .thumb {
     flex: none;
-    width: 7rem;
+    width: var(--thumbnail-row-width);
     margin-top: var(--space-4);
     overflow: hidden;
     border-radius: var(--radius-6);
@@ -55,7 +55,7 @@ const { title, url, meta, thumbnail, date } = props;
   .body {
     display: flex;
     flex-direction: column;
-    gap: 0.125rem;
+    gap: var(--space-2);
     min-width: 0;
   }
 
