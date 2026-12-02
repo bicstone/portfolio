@@ -5,7 +5,6 @@ export interface ThumbnailSize {
   sizes: string;
 }
 
-// tokens.css の --thumbnail-row-width (7rem) と揃える。
 const ROW_WIDTH = 112;
 
 export const LIST_THUMBNAIL: ThumbnailSize = {

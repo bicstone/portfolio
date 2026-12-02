@@ -2,7 +2,6 @@ import { type CollectionEntry, getCollection } from "astro:content";
 
 import { byDateDesc } from "./date";
 
-// 日付・役割・媒体名などを1行に並べるときの区切り
 export const META_SEPARATOR = " ・ ";
 
 export const OUTPUT_CATEGORIES = [

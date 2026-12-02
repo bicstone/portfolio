@@ -1,7 +1,6 @@
 :root {
   color-scheme: light dark;
 
-  /* --color-bg を変えたら、src/lib/site.ts の THEME_COLOR も揃える。 */
   --color-bg: light-dark(#f6f8f5, #1d1a18);
   --color-text: light-dark(#1a1512, #f3efe9);
   --color-text-sub: light-dark(#555b52, #b9b3aa);
@@ -12,7 +11,6 @@
 
   --font-family: "BIZ UDPGothic", system-ui, sans-serif;
 
-  /* 日付・媒体名・補足は 14、本文と一覧の題名は 16 にそろえる。 */
   --font-size-14: 0.875rem;
   --font-size-16: 1rem;
   --font-size-18: 1.125rem;
@@ -27,7 +25,6 @@
   --line-height-dense: 1.3;
   --line-height-display: 1.4;
   --line-height-heading: 1.5;
-  /* 一覧の題名など、2行に折り返しても詰まって見えない程度の行間。 */
   --line-height-title: 1.7;
   --line-height-body: 1.9;
   --line-height-prose: 2.1;
@@ -47,7 +44,6 @@
   --space-64: 4rem;
   --space-80: 5rem;
   --space-88: 5.5rem;
-  /* 段落の間。文字の大きさに合わせて広がるよう em で持つ。 */
   --space-paragraph: 1.1em;
 
   --radius-6: 0.375rem;
@@ -59,17 +55,11 @@
   --underline-thickness-hover: 2px;
   --underline-offset: 4px;
 
-  /*
-   * 画面幅の区切りは 40rem と 57.5rem の2つにする。
-   * CSS 変数は @media の条件に使えないため、各 <style> に値を直接書き、
-   * src/lib/layout.ts の MEDIA_MD と MEDIA_LG に揃える。
-   */
   --gutter: 1.75rem;
   --page-padding: clamp(1.25rem, 5vw, 3.5rem);
   --page-max-width: calc(60rem + var(--page-padding) * 2);
   --prose-max-width: 39.5rem;
 
-  /* src/lib/thumbnail.ts の ROW_WIDTH (112px) と揃える。 */
   --thumbnail-row-width: 7rem;
   --tap-target-size: 2.75rem;
 }
