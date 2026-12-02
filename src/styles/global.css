@@ -64,8 +64,12 @@
   }
 
   a:focus-visible {
+    --color-text: var(--color-focus-text);
+    --color-text-sub: var(--color-focus-text);
+    --color-key: var(--color-focus-text);
+
     border-radius: 4px;
-    background-color: var(--color-focus-ring);
-    color: var(--color-focus-text);
+    background-color: var(--color-focus-ring) !important;
+    color: var(--color-focus-text) !important;
   }
 }
