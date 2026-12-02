@@ -33,6 +33,7 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
         <Image
           alt="大石 貴則の似顔絵"
           height={AVATAR_SIZE.width}
+          loading="eager"
           sizes={AVATAR_SIZE.sizes}
           src={PROFILE_IMAGES.avatar}
           width={AVATAR_SIZE.width}
@@ -83,6 +84,7 @@ const SUMMARY = `機械設計の仕事を経て、Webエンジニアになりま
       <Image
         alt="演台で笑って話す大石 貴則"
         height={PHOTO_SIZE.height}
+        priority
         sizes={PHOTO_SIZE.sizes}
         src={PROFILE_IMAGES.photo}
         width={PHOTO_SIZE.width}
