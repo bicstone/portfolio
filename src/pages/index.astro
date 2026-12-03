@@ -40,9 +40,9 @@ const { talkCount, articleCount, featuredTalks, media, featuredArticles } =
           ))}
         </ul>
       </Section>
-      <Section id="media" moreHref="/media" title="メディア掲載">
+      <Section id="articles" moreHref="/articles" title="記事">
         <ul class="list">
-          {media.map(({ title, url, meta, thumbnail }) => (
+          {featuredArticles.map(({ title, url, meta, thumbnail }) => (
             <li>
               <ListItem
                 meta={meta}
@@ -54,9 +54,9 @@ const { talkCount, articleCount, featuredTalks, media, featuredArticles } =
           ))}
         </ul>
       </Section>
-      <Section id="articles" moreHref="/articles" title="記事">
+      <Section id="media" moreHref="/media" title="メディア掲載">
         <ul class="list">
-          {featuredArticles.map(({ title, url, meta, thumbnail }) => (
+          {media.map(({ title, url, meta, thumbnail }) => (
             <li>
               <ListItem
                 meta={meta}
