@@ -13,7 +13,6 @@ const talks = defineCollection({
   schema: z.object({
     title: z.string().optional(),
     date: z.date(),
-    role: z.enum(["speaker", "organizer"]),
     event: z.object({
       name: z.string(),
       url: z.url(),
@@ -32,14 +31,7 @@ const outputs = defineCollection({
   schema: z.object({
     title: z.string(),
     date: z.date(),
-    kind: z.enum([
-      "media",
-      "blog",
-      "book",
-      "contribution",
-      "advent-calendar",
-      "award",
-    ]),
+    kind: z.enum(["media", "blog"]),
     site: z.string(),
     url: z.url(),
     thumbnail: z.url().optional(),
@@ -90,6 +82,15 @@ const featuredArticles = defineCollection({
   }),
 });
 
+const featuredMedia = defineCollection({
+  loader: file("src/data/featured-media.yaml", {
+    parser: parseWithUrlId((entry) => entry["url"]),
+  }),
+  schema: z.object({
+    url: z.url(),
+  }),
+});
+
 export const collections = {
   talks,
   outputs,
@@ -97,4 +98,5 @@ export const collections = {
   qiita,
   note,
   featuredArticles,
+  featuredMedia,
 };

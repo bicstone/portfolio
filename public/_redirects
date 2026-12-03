@@ -13,6 +13,7 @@
 
 # --- サイト内の旧パス ---
 /blog https://bicstone.me/outputs 301
+/others https://bicstone.me/outputs 301
 
 # --- Zenn ---
 /flex-item-overflow-hidden https://zenn.dev/bicstone/articles/flex-item-overflow-hidden 301

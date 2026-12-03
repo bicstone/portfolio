@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  countSpeakerTalks,
+  countPastTalks,
   getTalkTitles,
   groupTalksByYear,
   isUpcoming,
@@ -14,7 +14,6 @@ const NOW = new Date("2026-06-01T00:00:00Z");
 
 const createTalk = (overrides: Partial<Talk> = {}): Talk => ({
   date: new Date("2026-01-01T00:00:00Z"),
-  role: "speaker",
   event: { name: "Event", url: "https://example.com/event" },
   featured: false,
   ...overrides,
@@ -51,8 +50,8 @@ describe(isUpcoming, () => {
   });
 });
 
-describe(countSpeakerTalks, () => {
-  it("counts the past talks as a speaker", () => {
+describe(countPastTalks, () => {
+  it("counts the past talks", () => {
     expect.hasAssertions();
 
     const pastTalks = [
@@ -62,10 +61,9 @@ describe(countSpeakerTalks, () => {
     const talks = [
       ...pastTalks,
       entry({ date: new Date("2026-07-01T00:00:00Z") }),
-      entry({ date: new Date("2026-05-01T00:00:00Z"), role: "organizer" }),
     ];
 
-    expect(countSpeakerTalks(talks, NOW)).toBe(pastTalks.length);
+    expect(countPastTalks(talks, NOW)).toBe(pastTalks.length);
   });
 });
 
@@ -126,18 +124,8 @@ describe(toTalkRow, () => {
     });
   });
 
-  it("labels a talk as an organizer", () => {
-    expect.hasAssertions();
-    expect(toTalkRow(createTalk({ role: "organizer" }), false).label).toBe(
-      "運営",
-    );
-  });
-
-  it("labels an upcoming talk as the next one, even as an organizer", () => {
+  it("labels an upcoming talk as the next one", () => {
     expect.hasAssertions();
     expect(toTalkRow(createTalk(), true).label).toBe("次回");
-    expect(toTalkRow(createTalk({ role: "organizer" }), true).label).toBe(
-      "次回",
-    );
   });
 });

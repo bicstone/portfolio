@@ -12,19 +12,27 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { getOutputs } from "../lib/collections";
 import { toHomeContents } from "../lib/home";
 
-const [talks, outputs, featuredArticleEntries] = await Promise.all([
-  getCollection("talks"),
-  getOutputs(),
-  getCollection("featuredArticles"),
-]);
+const [talks, outputs, featuredArticleEntries, featuredMediaEntries] =
+  await Promise.all([
+    getCollection("talks"),
+    getOutputs(),
+    getCollection("featuredArticles"),
+    getCollection("featuredMedia"),
+  ]);
 
-const { talkCount, articleCount, featuredTalks, media, featuredArticles } =
-  toHomeContents({
-    talks,
-    outputs,
-    featuredArticleUrls: featuredArticleEntries.map(({ data }) => data.url),
-    now: new Date(),
-  });
+const {
+  talkCount,
+  articleCount,
+  featuredTalks,
+  featuredMedia,
+  featuredArticles,
+} = toHomeContents({
+  talks,
+  outputs,
+  featuredArticleUrls: featuredArticleEntries.map(({ data }) => data.url),
+  featuredMediaUrls: featuredMediaEntries.map(({ data }) => data.url),
+  now: new Date(),
+});
 ---
 
 <BaseLayout>
@@ -54,9 +62,9 @@ const { talkCount, articleCount, featuredTalks, media, featuredArticles } =
           ))}
         </ul>
       </Section>
-      <Section id="media" moreHref="/media" title="メディア掲載">
+      <Section id="media" moreHref="/media" title="メディア寄稿・掲載">
         <ul class="list">
-          {media.map(({ title, url, meta, thumbnail }) => (
+          {featuredMedia.map(({ title, url, meta, thumbnail }) => (
             <li>
               <ListItem
                 meta={meta}
