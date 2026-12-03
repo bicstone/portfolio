@@ -21,7 +21,7 @@ describe(pickByUrls, () => {
   it("throws when an item is not found", () => {
     expect.hasAssertions();
     expect(() => pickByUrls(["https://example.com/3"], items)).toThrow(
-      "Featured article not found: https://example.com/3",
+      "Featured item not found: https://example.com/3",
     );
   });
 });

@@ -2,13 +2,12 @@ import type { CollectionEntry } from "astro:content";
 
 import { byDateDesc } from "./date";
 import { joinMeta } from "./meta";
-import { getTalkTitles, ROLE_LABELS, type Talk } from "./talks";
+import { getTalkTitles, type Talk } from "./talks";
 
 export const OUTPUT_CATEGORIES = [
   { slug: "talks", label: "登壇", href: "/talks" },
   { slug: "articles", label: "記事", href: "/articles" },
-  { slug: "media", label: "メディア掲載", href: "/media" },
-  { slug: "others", label: "その他", href: "/others" },
+  { slug: "media", label: "寄稿・掲載", href: "/media" },
 ] as const;
 
 export type OutputCategory = (typeof OUTPUT_CATEGORIES)[number]["slug"];
@@ -36,10 +35,6 @@ export interface OutputSources {
 const KIND_CATEGORIES: Record<OutputEntry["kind"], OutputCategory> = {
   blog: "articles",
   media: "media",
-  book: "others",
-  contribution: "others",
-  "advent-calendar": "others",
-  award: "others",
 };
 
 const ARTICLE_SITES = {
@@ -55,13 +50,16 @@ const withThumbnail = (
   thumbnail: string | undefined,
 ): Pick<Output, "thumbnail"> => (thumbnail === undefined ? {} : { thumbnail });
 
+// すべてのタブでは記事や寄稿と並ぶので、登壇であることを示す
+const TALK_META_LABEL = "登壇";
+
 const fromTalk = (talk: Talk): Output => {
   const { heading, eventName } = getTalkTitles(talk);
   return {
     title: heading,
     url: talk.event.url,
     date: talk.date,
-    meta: joinMeta(ROLE_LABELS[talk.role], eventName),
+    meta: joinMeta(TALK_META_LABEL, eventName),
     category: "talks",
   };
 };

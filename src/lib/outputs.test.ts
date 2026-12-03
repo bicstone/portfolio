@@ -51,7 +51,7 @@ const createOutput = (
 });
 
 describe(toOutputs, () => {
-  it("shows the role and the event name of a talk with a title", () => {
+  it("shows that it is a talk and the event name of a talk with a title", () => {
     expect.hasAssertions();
     expect(
       toOutputs({
@@ -60,7 +60,6 @@ describe(toOutputs, () => {
           {
             title: "Talk",
             date: DATE,
-            role: "speaker",
             event: { name: "Event", url: "https://example.com/event" },
             featured: false,
           },
@@ -85,7 +84,6 @@ describe(toOutputs, () => {
         talks: [
           {
             date: DATE,
-            role: "organizer",
             event: { name: "Event", url: "https://example.com/event" },
             featured: false,
           },
@@ -96,7 +94,7 @@ describe(toOutputs, () => {
         title: "Event",
         url: "https://example.com/event",
         date: DATE,
-        meta: "運営",
+        meta: "登壇",
         category: "talks",
       },
     ]);
@@ -199,8 +197,7 @@ describe(getOutputTabs, () => {
     const talks = [createOutput("talks")];
     const articles = [createOutput("articles"), createOutput("articles")];
     const media: Output[] = [];
-    const others = [createOutput("others")];
-    const outputs = [...talks, ...articles, ...media, ...others];
+    const outputs = [...talks, ...articles, ...media];
 
     expect(
       getOutputTabs(outputs).map(({ slug, count }) => ({ slug, count })),
@@ -209,7 +206,6 @@ describe(getOutputTabs, () => {
       { slug: "talks", count: talks.length },
       { slug: "articles", count: articles.length },
       { slug: "media", count: media.length },
-      { slug: "others", count: others.length },
     ]);
   });
 });

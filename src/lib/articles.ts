@@ -5,7 +5,7 @@ export const pickByUrls = <T extends { url: string }>(
   urls.map((url) => {
     const item = items.find((candidate) => candidate.url === url);
     if (item === undefined) {
-      throw new Error(`Featured article not found: ${url}`);
+      throw new Error(`Featured item not found: ${url}`);
     }
     return item;
   });

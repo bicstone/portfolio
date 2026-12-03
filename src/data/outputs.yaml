@@ -30,7 +30,7 @@
   url: https://tech.findy.co.jp/entry/2025/09/09/090000
 - title: "技術書典 #18 「テック転生」共著"
   date: 2025-05-31T00:00:00+09:00
-  kind: book
+  kind: media
   site: 技術書典
   url: https://techbookfest.org/product/hSRz7Ks1gD7NPgR8NTkpPL
   thumbnail: https://static.bicstone.me/others/2025-05-31.jpg
@@ -38,41 +38,29 @@
   date: 2025-02-27T08:30:00+09:00
   kind: media
   site: Findy Engineer Lab
-  url: https://findy-code.io/engineer-lab/techtensei-bicstone-me
+  url: https://findy-code.io/media/articles/techtensei-bicstone-me
   thumbnail: https://static.bicstone.me/media/2025-02-27.jpg
 - title: モノづくりを愛する機械設計エンジニアが、趣味で始めたWebエンジニアに転身した理由
   date: 2025-02-12T08:30:00+09:00
   kind: media
   site: Findy Engineer Lab
-  url: https://findy-code.io/engineer-lab/turningpoint-bicstone-me
+  url: https://findy-code.io/media/articles/turningpoint-bicstone-me
   thumbnail: https://static.bicstone.me/media/2025-02-12.png
-- title: Findy Tools 1st Anniversary Top Contributor Award
-  date: 2025-01-23T00:00:00+09:00
-  kind: award
-  site: Findy Tools
-  url: https://note.com/bicstone/n/ncbb30801311d
-  thumbnail: https://static.bicstone.me/others/2025-01-23.jpg
-- title: Agile Advent Calendar 2024
-  date: 2024-12-01T00:00:00+09:00
-  kind: advent-calendar
-  site: Adventar
-  url: https://adventar.org/calendars/10757
-  thumbnail: https://static.bicstone.me/others/2024-12-01.png
 - title: 回帰テストの工数を削減 物流プラットフォーム「ハコベル」におけるMagicPodの活用事例
   date: 2024-07-23T09:00:00+09:00
-  kind: blog
+  kind: media
   site: Findy Tools
   url: https://findy-tools.io/products/magicpod/6/155
   thumbnail: https://static.bicstone.me/others/2024-07-23-magicpod.png
 - title: 認証を任せて価値提供に集中 物流業界向けSaaS「ハコベル配車計画」におけるAuth0の活用事例
   date: 2024-07-23T09:00:00+09:00
-  kind: blog
+  kind: media
   site: Findy Tools
   url: https://findy-tools.io/products/auth0/35/177
   thumbnail: https://static.bicstone.me/others/2024-07-23-auth0.png
 - title: デプロイの属人性解消 物流プラットフォーム「ハコベル」におけるCodemagicの活用事例
   date: 2024-07-23T09:00:00+09:00
-  kind: blog
+  kind: media
   site: Findy Tools
   url: https://findy-tools.io/products/codemagic/337/178
   thumbnail: https://static.bicstone.me/others/2024-07-23-codemagic.png
@@ -80,17 +68,11 @@
   date: 2024-07-09T08:30:00+09:00
   kind: media
   site: Findy Engineer Lab
-  url: https://findy-code.io/engineer-lab/gatsby_bicstone_me
+  url: https://findy-code.io/media/articles/gatsby_bicstone_me
   thumbnail: https://static.bicstone.me/media/2024-07-09.jpg
 - title: 「モノづくり」への憧れがアウトプットの原動力
   date: 2024-02-26T08:30:00+09:00
   kind: media
   site: Findy Engineer Lab
-  url: https://findy-code.io/engineer-lab/bicstone_me
+  url: https://findy-code.io/media/articles/bicstone_me
   thumbnail: https://static.bicstone.me/media/2024-02-26.png
-- title: 全部俺 Webフロントエンドエンジニアのメモ Advent Calendar 2022
-  date: 2022-12-01T00:00:00+09:00
-  kind: advent-calendar
-  site: Qiita
-  url: https://qiita.com/advent-calendar/2022/bicstone
-  thumbnail: https://static.bicstone.me/others/2022-12-01.jpg

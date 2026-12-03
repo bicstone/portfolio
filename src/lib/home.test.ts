@@ -5,7 +5,7 @@ import type { Output } from "./outputs";
 import type { Talk } from "./talks";
 
 interface TalkEntry {
-  data: Pick<Talk, "role" | "date" | "featured">;
+  data: Pick<Talk, "date" | "featured">;
 }
 
 const NOW = new Date("2026-06-01T00:00:00Z");
@@ -13,7 +13,7 @@ const PAST = new Date("2026-01-01T00:00:00Z");
 const FUTURE = new Date("2026-07-01T00:00:00Z");
 
 const talk = (data: Partial<TalkEntry["data"]> = {}): TalkEntry => ({
-  data: { role: "speaker", date: PAST, featured: false, ...data },
+  data: { date: PAST, featured: false, ...data },
 });
 
 const output = (
@@ -31,6 +31,10 @@ describe(toHomeContents, () => {
     const pastTalks = [featuredTalk];
     const articles = [output("articles", "https://example.com/article")];
     const media = output("media", "https://example.com/media");
+    const notFeaturedMedia = output(
+      "media",
+      "https://example.com/not-featured-media",
+    );
 
     expect(
       toHomeContents({
@@ -38,38 +42,41 @@ describe(toHomeContents, () => {
         outputs: [
           ...articles,
           media,
+          notFeaturedMedia,
           output("talks", "https://example.com/talk"),
         ],
         featuredArticleUrls: articles.map(({ url }) => url),
+        featuredMediaUrls: [media.url],
         now: NOW,
       }),
     ).toStrictEqual({
       talkCount: pastTalks.length,
-      articleCount: articles.length,
+      articleCount: articles.length + [media, notFeaturedMedia].length,
       featuredTalks: [featuredTalk],
-      media: [media],
+      featuredMedia: [media],
       featuredArticles: articles,
     });
   });
 
-  it("sorts the featured articles from newest to oldest, not in the order of the URLs", () => {
+  it("sorts the featured articles and media from newest to oldest, not in the order of the URLs", () => {
     expect.hasAssertions();
 
-    const older = output(
-      "articles",
-      "https://example.com/older",
-      new Date("2025-01-01T00:00:00Z"),
-    );
-    const newer = output("articles", "https://example.com/newer");
+    const OLDER = new Date("2025-01-01T00:00:00Z");
+    const olderArticle = output("articles", "https://example.com/a1", OLDER);
+    const newerArticle = output("articles", "https://example.com/a2");
+    const olderMedia = output("media", "https://example.com/m1", OLDER);
+    const newerMedia = output("media", "https://example.com/m2");
 
-    const { featuredArticles } = toHomeContents({
+    const { featuredArticles, featuredMedia } = toHomeContents({
       talks: [],
-      outputs: [older, newer],
-      featuredArticleUrls: [older.url, newer.url],
+      outputs: [olderArticle, newerArticle, olderMedia, newerMedia],
+      featuredArticleUrls: [olderArticle.url, newerArticle.url],
+      featuredMediaUrls: [olderMedia.url, newerMedia.url],
       now: NOW,
     });
 
-    expect(featuredArticles).toStrictEqual([newer, older]);
+    expect(featuredArticles).toStrictEqual([newerArticle, olderArticle]);
+    expect(featuredMedia).toStrictEqual([newerMedia, olderMedia]);
   });
 
   it("does not pick a featured article from the other categories", () => {
@@ -79,8 +86,22 @@ describe(toHomeContents, () => {
         talks: [],
         outputs: [output("media", "https://example.com/media")],
         featuredArticleUrls: ["https://example.com/media"],
+        featuredMediaUrls: [],
         now: NOW,
       }),
-    ).toThrow("Featured article not found: https://example.com/media");
+    ).toThrow("Featured item not found: https://example.com/media");
+  });
+
+  it("does not pick featured media from the other categories", () => {
+    expect.hasAssertions();
+    expect(() =>
+      toHomeContents({
+        talks: [],
+        outputs: [output("articles", "https://example.com/article")],
+        featuredArticleUrls: [],
+        featuredMediaUrls: ["https://example.com/article"],
+        now: NOW,
+      }),
+    ).toThrow("Featured item not found: https://example.com/article");
   });
 });
