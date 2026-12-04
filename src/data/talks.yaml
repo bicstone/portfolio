@@ -51,7 +51,7 @@
   event:
     name: React Tokyo フェス 2026
     url: https://react-tokyo.vercel.app/fes2026
-  slides: https://speakerdeck.com/bicstone/typescript-module-option
+  slides: https://speakerdeck.com/bicstone/typescript-module-option-ts-5-9
   thumbnail: https://static.bicstone.me/talks/2026-02-28.png
 - title: 登壇駆動学習のすすめ — CfPのネタの見つけ方と書くときに意識していること
   date: 2026-02-09T19:30:00+09:00
