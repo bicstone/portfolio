@@ -20,7 +20,7 @@
     name: TSKaigi Sendai 2026
     url: https://sendai.tskaigi.org/talks/8
   slides: https://speakerdeck.com/bicstone/ts7-baseurl-path-alias
-  video: https://www.youtube.com/live/KKxfYscd-GU?t=17278
+  video: https://www.youtube.com/watch?v=tpvP6-XAdic
   thumbnail: https://static.bicstone.me/talks/2026-11-01.png
 - title: '"分からないまま走る"をやめたら不確実性に向き合えるチームになっていった話 ～開発指標で語るプロセス改善～'
   date: 2026-05-28T18:45:00+09:00
@@ -46,10 +46,12 @@
   slides: https://speakerdeck.com/bicstone/tc39-open-process
   video: https://www.youtube.com/live/aZa-S9k_HIs?t=19878
   thumbnail: https://static.bicstone.me/talks/2026-05-09.png
-- date: 2026-02-28T10:00:00+09:00
+- title: TypeScriptのmoduleオプションを改めて整理する (TS 5.9)
+  date: 2026-02-28T10:00:00+09:00
   event:
     name: React Tokyo フェス 2026
-    url: https://react-tokyo.connpass.com/event/366003/
+    url: https://react-tokyo.vercel.app/fes2026
+  slides: https://speakerdeck.com/bicstone/typescript-module-option
   thumbnail: https://static.bicstone.me/talks/2026-02-28.png
 - title: 登壇駆動学習のすすめ — CfPのネタの見つけ方と書くときに意識していること
   date: 2026-02-09T19:30:00+09:00
