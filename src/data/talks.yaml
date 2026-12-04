@@ -20,7 +20,7 @@
     name: TSKaigi Sendai 2026
     url: https://sendai.tskaigi.org/talks/8
   slides: https://speakerdeck.com/bicstone/ts7-baseurl-path-alias
-  video: https://www.youtube.com/live/KKxfYscd-GU?t=17278
+  video: https://www.youtube.com/watch?v=tpvP6-XAdic
   thumbnail: https://static.bicstone.me/talks/2026-11-01.png
 - title: '"分からないまま走る"をやめたら不確実性に向き合えるチームになっていった話 ～開発指標で語るプロセス改善～'
   date: 2026-05-28T18:45:00+09:00
