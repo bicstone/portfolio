@@ -110,6 +110,8 @@ export const createHeaderRules = (
         "base-uri 'none'",
         "form-action 'none'",
         "frame-ancestors 'none'",
+        "require-trusted-types-for 'script'",
+        "trusted-types 'none'",
         "upgrade-insecure-requests",
       ].join("; "),
       "Cross-Origin-Embedder-Policy": "require-corp",
