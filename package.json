@@ -20,9 +20,9 @@
     "preinstall": "npx only-allow pnpm"
   },
   "dependencies": {
-    "@astrojs/rss": "4.0.19",
-    "@astrojs/sitemap": "3.7.6",
-    "astro": "7.4.13",
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.7",
+    "astro": "7.4.14",
     "fast-xml-parser": "5.12.1",
     "yaml": "2.9.1"
   },
