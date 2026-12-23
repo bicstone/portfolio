@@ -11,7 +11,7 @@
     name: JSConf JP 2026
     url: https://jsconf.jp/2026/ja/talks/bicstone
   slides: https://speakerdeck.com/bicstone/tc39-stage3-spec-changes
-  video: https://www.youtube.com/live/8uKpd9EHFeg?t=719
+  video: https://youtu.be/S4zSigz4-po
   featured: true
   thumbnail: https://static.bicstone.me/talks/2026-11-22.png
 - title: TS 7.0 で baseUrl が使えなくなった今、パスエイリアスをどうするか
